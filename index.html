@@ -9,8 +9,11 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Visor 3D Interactivo (<model-viewer> para archivos .glb) -->
+  <!-- Visor 3D Interactivo (<model-viewer> para .glb y Three.js + OpenCascade WASM para .step) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
 
   <!-- Tipografías: Plus Jakarta Sans, Inter y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +82,7 @@
   <!-- =====================================================================
        BLOQUE DE DATOS EDITABLES (PORTFOLIO_DATA)
        Para actualizar la web en el futuro (añadir un nuevo proyecto, premio,
-       modelo 3D .glb o cambiar enlaces), edita este bloque JavaScript.
+       modelo 3D .step/.glb o cambiar enlaces), edita este bloque JavaScript.
        ===================================================================== -->
   <script>
     const PORTFOLIO_DATA = {
@@ -212,7 +215,7 @@
         }
       ],
 
-      /* Proyectos y TFG (Formato entradas de blog técnico modular, con modelo 3D .glb y gráficas) */
+      /* Proyectos y TFG (Cada objeto genera su propia URL compartible ?proyecto=<id>) */
       projects: [
         {
           id: "tfg-multidatalogger",
@@ -225,14 +228,15 @@
           hasInteractiveArchitecture: true,
           hasTelemetryCharts: true,
           model3d: {
-            file: "tfg-datalogger.glb",
+            file: "tfg-datalogger.step",
+            altFile: "tfg-datalogger.glb",
             title: {
               es: "Modelo CAD 3D · Encapsulado y Electrónica del Multi-datalogger IoT",
               en: "3D CAD Model · Enclosure & Electronics of the IoT Multi-Datalogger"
             },
             subtitle: {
-              es: "Arrastra para rotar el conjunto 360°, haz scroll para acercar o pulsa el botón de vista inicial.",
-              en: "Drag to rotate 360°, scroll to zoom, or click reset camera view."
+              es: "Arrastra para rotar el conjunto 360°, haz scroll para acercar o carga un archivo .STEP/.GLB local.",
+              en: "Drag to rotate 360°, scroll to zoom, or load a local .STEP/.GLB file."
             }
           },
           gradeBadge: {
@@ -342,7 +346,8 @@
           coverImage: "pilona.jpg",
           svgType: "pylon",
           model3d: {
-            file: "pilona-telesilla.glb",
+            file: "pilona-telesilla.step",
+            altFile: "pilona-telesilla.glb",
             title: {
               es: "Modelo CAD 3D · Ensamblaje Completo de la Pilona de Telesilla",
               en: "3D CAD Model · Complete Chairlift Pylon Assembly"
@@ -434,7 +439,8 @@
           coverImage: "presa.jpg",
           svgType: "dam",
           model3d: {
-            file: "presa-acequia-cadi.glb",
+            file: "presa-acequia-cadi.step",
+            altFile: "presa-acequia-cadi.glb",
             title: {
               es: "Modelo CAD 3D · Presa de la Acequia del Cadí y Mecanismos de Compuertas",
               en: "3D CAD Model · Acequia del Cadí Dam & Gate Lifting Mechanisms"
@@ -715,16 +721,16 @@
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <!-- Columna izquierda: Presentación editorial -->
+          <!-- Columna izquierda: Presentación e identidad técnica -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2.5">
-              <span class="w-6 h-[2px] bg-rose-600 inline-block"></span>
-              <span id="hero-eyebrow" class="font-mono text-xs font-semibold tracking-[0.14em] text-rose-700 uppercase">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-rose-600 live-dot"></span>
+              <span id="hero-eyebrow" class="font-mono text-[11px] font-semibold tracking-[0.14em] text-rose-700 uppercase">
                 INGENIERÍA ELECTRÓNICA INDUSTRIAL · UNIVERSIDAD DE GRANADA
               </span>
             </div>
 
-            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-slate-900 tracking-tight leading-[1.12]">
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] text-slate-900 tracking-tight leading-[1.13]">
               <span id="hero-title-start">Diseño electrónico, </span>
               <span id="hero-title-highlight" class="text-rose-600">sistemas embebidos e IoT</span>
               <span id="hero-title-end"> para entornos industriales</span>
@@ -734,53 +740,50 @@
               Estudiante de último curso de Ingeniería Electrónica Industrial en la Universidad de Granada (UGR, promoción 2027). Enfocado en la adquisición de datos multicanal, desarrollo de firmware embebido, instrumentación electrónica y visualización remota en tiempo real.
             </p>
 
-            <!-- Botones de acción -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-mono text-xs font-semibold tracking-wider uppercase shadow-sm transition-all">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="?proyecto=tfg-multidatalogger" onclick="event.preventDefault(); openArticleView('tfg-multidatalogger')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-mono text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors">
                 <span id="hero-cta-primary">Explorar TFG Premiado</span>
                 <span>→</span>
               </a>
-              <a href="#premios" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-mono text-xs font-semibold tracking-wider uppercase transition-all">
+              <a href="#premios" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
                 <span id="hero-cta-secondary">Ver Diplomas y Premios</span>
-                <span>↗</span>
               </a>
-              <button onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg text-slate-600 hover:text-sky-700 hover:bg-sky-50 font-mono text-xs font-medium transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              <button onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-slate-600 hover:text-sky-700 font-mono text-xs font-medium transition-colors">
+                <span>⚙</span>
                 <span id="hero-cta-guide">Cómo actualizar esta web</span>
               </button>
             </div>
           </div>
 
-          <!-- Columna derecha: Tarjeta elegante con fotografía profesional -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden p-3">
-              <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/4.2] border border-slate-200/80">
+          <!-- Columna derecha: Tarjeta de perfil con fotografía -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 p-5 sm:p-6 shadow-md max-w-md mx-auto lg:ml-auto">
+              <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/3] border border-slate-200/80">
                 <img
                   id="hero-profile-photo"
                   src="foto.jpg"
-                  alt="Pablo López Fernández — Ingeniero Electrónico Industrial"
-                  class="w-full h-full object-cover object-top"
+                  alt="Pablo López Fernández"
+                  class="w-full h-full object-cover object-center"
                   onerror="handlePhotoFallback(this)"
                 />
-                <div id="hero-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-b from-slate-100 to-slate-200 text-slate-500 p-6 text-center">
-                  <svg class="w-20 h-20 text-slate-400 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke-linecap="round" />
-                  </svg>
-                  <span class="font-display font-bold text-sm text-slate-700">Pablo López Fernández</span>
-                  <span class="font-mono text-[11px] text-slate-500 mt-1">Sube tu archivo como <strong class="text-rose-600">foto.jpg</strong></span>
+                <div id="hero-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-rose-50 via-white to-sky-50 p-6 text-center">
+                  <div class="w-16 h-16 rounded-2xl bg-rose-600 text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-sm mb-3">
+                    PL
+                  </div>
+                  <div class="font-display font-bold text-base text-slate-900">Pablo López Fernández</div>
+                  <div class="font-mono text-xs text-slate-500 mt-1">Ing. Electrónico Industrial · UGR</div>
                 </div>
               </div>
 
-              <div class="pt-3.5 pb-1 px-2 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
-                  <span id="hero-photo-caption" class="font-display font-semibold text-xs sm:text-sm text-slate-800">
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <div id="hero-photo-caption" class="font-display font-bold text-sm text-slate-900">
                     Pablo López Fernández · Ing. Electrónico Industrial
-                  </span>
+                  </div>
+                  <div class="font-mono text-[11px] text-slate-500 mt-0.5">Granada, España · UGR (2027)</div>
                 </div>
-                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
-                  UGR
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700 uppercase shrink-0">
+                  DISPONIBLE
                 </span>
               </div>
             </div>
@@ -870,7 +873,7 @@
   </main>
 
   <!-- =====================================================================
-       VISTA COMPLETA DE ARTÍCULO / ENTRADA DE PROYECTO
+       VISTA COMPLETA DE ARTÍCULO / ENTRADA DE PROYECTO (URL COMPARTIBLE)
        ===================================================================== -->
   <section id="article-full-view" class="hidden bg-[#F8FAFC] border-b border-slate-200">
     <!-- Barra superior de navegación del artículo -->
@@ -881,10 +884,16 @@
           <span id="article-back-label">Volver a TFG y Proyectos</span>
         </button>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span id="article-view-date" class="font-mono text-xs font-semibold text-rose-600 uppercase"></span>
           <span class="text-slate-300">•</span>
           <span id="article-view-readtime" class="font-mono text-xs text-slate-500"></span>
+          <button onclick="copyArticleUrl()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-slate-700 font-mono text-[11px] font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+            <span id="article-share-top-label">Compartir URL</span>
+          </button>
         </div>
       </div>
     </div>
@@ -951,19 +960,23 @@
           <!-- Secciones dinámicas del proyecto -->
           <div id="article-sections-container" class="space-y-10"></div>
 
-          <!-- VISOR CAD 3D INTERACTIVO (.glb) -->
+          <!-- VISOR CAD 3D INTERACTIVO (.step / .glb) -->
           <div id="article-3d-widget" class="hidden bg-white rounded-2xl border border-slate-200 border-t-4 border-t-sky-600 p-6 sm:p-8 shadow-xs">
             <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
               <div>
                 <div class="inline-flex items-center gap-2 mb-1.5">
                   <span class="w-2 h-2 rounded-full bg-sky-600 live-dot"></span>
-                  <span class="font-mono text-[11px] font-semibold text-sky-700 uppercase tracking-wider">VISOR CAD 3D INTERACTIVO · GLTF / GLB</span>
+                  <span class="font-mono text-[11px] font-semibold text-sky-700 uppercase tracking-wider">VISOR CAD 3D INTERACTIVO · STEP / GLB</span>
                 </div>
                 <h3 id="article-3d-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900"></h3>
                 <p id="article-3d-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
               </div>
 
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-[11px] font-semibold transition-colors">
+                  <span>📂 Probar .STEP / .GLB</span>
+                  <input type="file" accept=".step,.stp,.glb,.gltf" onchange="handleLocal3DFile(event)" class="hidden" />
+                </label>
                 <button onclick="reset3DCamera()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] font-semibold transition-colors">
                   ↺ Centrar vista
                 </button>
@@ -974,6 +987,10 @@
             </div>
 
             <div class="relative w-full h-[22rem] sm:h-[26rem] rounded-xl overflow-hidden border border-slate-200 bg-tech-grid">
+              <!-- Contenedor Three.js para archivos CAD .STEP / .STP -->
+              <div id="step-three-container" class="hidden w-full h-full"></div>
+
+              <!-- Visor nativo para archivos .GLB / .GLTF -->
               <model-viewer
                 id="project-model-viewer"
                 alt="Modelo CAD 3D"
@@ -984,7 +1001,14 @@
                 touch-action="pan-y"
               ></model-viewer>
 
-              <!-- Aviso elegante si el archivo .glb aún no está subido en el repositorio -->
+              <!-- Indicador de triangulación CAD WebAssembly -->
+              <div id="model-3d-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-50/90 backdrop-blur-xs p-6 text-center z-10">
+                <div class="w-10 h-10 border-4 border-sky-200 border-t-sky-600 rounded-full animate-spin mb-3"></div>
+                <div class="font-display font-bold text-sm text-slate-900">Procesando geometría CAD (.STEP)...</div>
+                <p class="font-mono text-xs text-slate-500 mt-1">Triangulando superficies B-Rep mediante OpenCascade WebAssembly</p>
+              </div>
+
+              <!-- Aviso elegante si el archivo .step/.glb aún no está subido en el repositorio -->
               <div id="model-3d-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-50/95 p-6 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mb-3">
                   <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -997,8 +1021,12 @@
                   Visor 3D preparado para <span id="model-3d-filename" class="font-mono text-sky-700"></span>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600 max-w-md mt-1.5 leading-relaxed">
-                  Exporta tu ensamblaje CAD desde SolidWorks (vía STEP/Blender o FreeCAD) en formato <strong>.glb</strong> y súbelo a tu repositorio de GitHub con ese nombre para interactuar con él aquí.
+                  Guarda tu pieza o ensamblaje desde SolidWorks como <strong>.STEP</strong> (o <strong>.GLB</strong>) y súbelo a tu repositorio de GitHub con ese nombre, o pruébalo ahora mismo desde tu equipo:
                 </p>
+                <label class="mt-4 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-mono text-xs font-semibold shadow-xs transition-colors">
+                  <span>📂 Seleccionar archivo .STEP o .GLB de mi ordenador</span>
+                  <input type="file" accept=".step,.stp,.glb,.gltf" onchange="handleLocal3DFile(event)" class="hidden" />
+                </label>
               </div>
             </div>
           </div>
@@ -1176,11 +1204,18 @@
             <ul id="article-view-highlights" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></ul>
           </div>
 
-          <!-- Botón inferior de retorno -->
-          <div class="pt-2 flex items-center justify-between">
+          <!-- Barra inferior de retorno y enlace compartible -->
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
             <button onclick="closeArticleView()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
               <span>←</span>
               <span id="article-bottom-back">Volver a todos los proyectos</span>
+            </button>
+
+            <button onclick="copyArticleUrl()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+              <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+              </svg>
+              <span id="article-share-bottom-label">Copiar enlace del artículo</span>
             </button>
           </div>
         </div>
@@ -1251,23 +1286,30 @@
   <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white">
-        <span class="font-mono text-xs font-semibold text-rose-600 uppercase tracking-wider">GUÍA RÁPIDA DE MANTENIMIENTO Y MODELOS 3D</span>
+        <span class="font-mono text-xs font-semibold text-rose-600 uppercase tracking-wider">GUÍA RÁPIDA DE MANTENIMIENTO, URLS Y MODELOS 3D</span>
         <button onclick="closeGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Cerrar">
           ✕
         </button>
       </div>
       <div class="p-6 space-y-5 text-sm text-slate-600 leading-relaxed">
         <div>
-          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Archivos en tu repositorio pablolfz.github.io</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Nuevos artículos y URLs automáticas</h3>
+          <p>
+            Cada entrada del array <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">PORTFOLIO_DATA.projects</code> genera automáticamente su propia URL directa usando su campo <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">id</code>. Por ejemplo, si añades un proyecto con <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">id: "brazo-robotico"</code>, podrás compartir directamente <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">https://pablolfz.github.io/?proyecto=brazo-robotico</code>.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">2. Archivos en tu repositorio pablolfz.github.io</h3>
           <p>
             Sube a la carpeta raíz de tu repositorio este <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">index.html</code> junto con tus imágenes: <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">foto.jpg</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">tfg.jpg</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">pilona.jpg</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">presa.jpg</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">diploma-atis.jpg</code> y <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">diploma-cogiti.jpg</code>.
           </p>
         </div>
 
         <div>
-          <h3 class="font-display font-bold text-base text-slate-900 mb-1">2. Cómo subir tus modelos CAD 3D (.glb)</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">3. Cómo subir tus modelos CAD 3D (.step o .glb)</h3>
           <p>
-            Exporta tus ensamblajes desde SolidWorks en formato <strong>.STEP</strong> o <strong>.STL</strong>, ábrelos en <strong>Blender</strong> o <strong>FreeCAD</strong> (gratuitos) y expórtalos como <strong>glTF Binary (.glb)</strong>. Súbelos a GitHub con los nombres <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">tfg-datalogger.glb</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">pilona-telesilla.glb</code> y <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">presa-acequia-cadi.glb</code> para que se activen automáticamente dentro de cada artículo.
+            Exporta tus piezas o ensamblajes directamente desde SolidWorks en formato <strong>.STEP</strong> (AP203 / AP214) y súbelos a la raíz de tu repositorio en GitHub con los nombres <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">tfg-datalogger.step</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">pilona-telesilla.step</code> y <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">presa-acequia-cadi.step</code>. El visor los renderiza automáticamente en el navegador.
           </p>
         </div>
       </div>
@@ -1281,11 +1323,11 @@
 
   <!-- Notificación flotante (Toast sin alert()) -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white font-mono text-xs px-4 py-3 rounded-xl shadow-lg border border-slate-700">
-    Correo copiado al portapapeles
+    Copiado al portapapeles
   </div>
 
   <!-- =====================================================================
-       LÓGICA DE RENDERIZADO, VISOR 3D Y GRÁFICAS INTERACTIVAS
+       LÓGICA DE RENDERIZADO, RUTAS POR URL, VISOR 3D Y GRÁFICAS INTERACTIVAS
        ===================================================================== -->
   <script>
     let currentLang = 'es';
@@ -1316,7 +1358,7 @@
 
     function navigateFromHeader(sectionId) {
       if (activeArticleId) {
-        closeArticleView(false);
+        closeArticleView(false, true);
       }
       setTimeout(() => {
         const target = document.getElementById(sectionId);
@@ -1424,7 +1466,7 @@
           : `<svg class="w-16 h-12 text-rose-600/70" viewBox="0 0 64 48" fill="none"><rect x="10" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><rect x="42" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M22 24H26M38 24H42" stroke="currentColor" stroke-width="2"/></svg>`);
 
       return `
-        <div onclick="openArticleView('${project.id}')" class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/9] cursor-pointer">
+        <a href="?proyecto=${project.id}" onclick="event.preventDefault(); openArticleView('${project.id}')" class="block group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/9] cursor-pointer">
           <img
             src="${project.coverImage}"
             alt="${project.title[currentLang]}"
@@ -1435,7 +1477,7 @@
             ${svgFallback}
             <span class="font-mono text-[11px] text-slate-500 mt-2">${project.coverImage}</span>
           </div>
-        </div>
+        </a>
       `;
     }
 
@@ -1447,8 +1489,8 @@
         ? 'Proyectos técnicos y trabajos desarrollados'
         : 'Technical projects and engineering work';
       document.getElementById('sec-proj-desc').textContent = currentLang === 'es'
-        ? 'Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para leer la explicación completa e inspeccionar los modelos 3D.'
-        : 'Detailed posts covering my Bachelor’s Thesis and engineering projects developed at the University of Granada. Click any entry to read the full technical breakdown and inspect 3D models.';
+        ? 'Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para abrir su URL propia, leer la explicación completa e inspeccionar los modelos 3D.'
+        : 'Detailed posts covering my Bachelor’s Thesis and engineering projects developed at the University of Granada. Click any entry to open its dedicated URL, read the full technical breakdown, and inspect 3D models.';
 
       const container = document.getElementById('projects-container');
       const featured = PORTFOLIO_DATA.projects.filter(p => p.featured);
@@ -1478,8 +1520,10 @@
 
                 ${getProjectThumbnailHTML(p)}
                 
-                <h3 onclick="openArticleView('${p.id}')" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 hover:text-rose-600 transition-colors cursor-pointer leading-tight">
-                  ${p.title[currentLang]}
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
+                  <a href="?proyecto=${p.id}" onclick="event.preventDefault(); openArticleView('${p.id}')" class="hover:text-rose-600 transition-colors">
+                    ${p.title[currentLang]}
+                  </a>
                 </h3>
 
                 <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
@@ -1502,10 +1546,10 @@
                     `).join('')}
                   </div>
 
-                  <button onclick="openArticleView('${p.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+                  <a href="?proyecto=${p.id}" onclick="event.preventDefault(); openArticleView('${p.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
                     <span>${currentLang === 'es' ? 'Leer entrada completa' : 'Read full entry'}</span>
                     <span>→</span>
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -1561,8 +1605,10 @@
 
                 ${getProjectThumbnailHTML(p)}
 
-                <h3 onclick="openArticleView('${p.id}')" class="font-display font-bold text-xl sm:text-2xl text-slate-900 ${btnHover} transition-colors cursor-pointer leading-snug">
-                  ${p.title[currentLang]}
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+                  <a href="?proyecto=${p.id}" onclick="event.preventDefault(); openArticleView('${p.id}')" class="${btnHover} transition-colors">
+                    ${p.title[currentLang]}
+                  </a>
                 </h3>
 
                 <p class="text-slate-600 text-sm leading-relaxed">
@@ -1588,10 +1634,10 @@
 
                 <div class="flex items-center justify-between pt-1">
                   <span class="font-mono text-[11px] text-slate-400">${p.readTime ? p.readTime[currentLang] : ''}</span>
-                  <button onclick="openArticleView('${p.id}')" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 ${btnHover} transition-colors">
+                  <a href="?proyecto=${p.id}" onclick="event.preventDefault(); openArticleView('${p.id}')" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 ${btnHover} transition-colors">
                     <span>${currentLang === 'es' ? 'Leer artículo y ver 3D' : 'Read entry & 3D'}</span>
                     <span>→</span>
-                  </button>
+                  </a>
                 </div>
               </div>
             </article>
@@ -1759,19 +1805,50 @@
         : 'Free static hosting · Ad-free · GitHub Pages';
     }
 
-    function copyEmail() {
-      const email = PORTFOLIO_DATA.profile.email;
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
       const tempInput = document.createElement('input');
-      tempInput.value = email;
+      tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(currentLang === 'es' ? `Correo copiado: ${email}` : `Email copied: ${email}`);
+        showToast(successMsg);
       } catch (err) {
-        showToast(email);
+        showToast(text);
       }
       document.body.removeChild(tempInput);
+    }
+
+    function copyEmail() {
+      const email = PORTFOLIO_DATA.profile.email;
+      const msg = currentLang === 'es' ? `Correo copiado: ${email}` : `Email copied: ${email}`;
+      copyTextToClipboard(email, msg);
+    }
+
+    function getShareableArticleUrl(projectId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?proyecto=${encodeURIComponent(projectId)}`;
+    }
+
+    function copyArticleUrl() {
+      if (!activeArticleId) return;
+      const url = getShareableArticleUrl(activeArticleId);
+      const msg = currentLang === 'es'
+        ? `Enlace copiado: ?proyecto=${activeArticleId}`
+        : `Link copied: ?proyecto=${activeArticleId}`;
+      copyTextToClipboard(url, msg);
     }
 
     function showToast(msg) {
@@ -1780,7 +1857,7 @@
       toast.classList.remove('hidden');
       setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2800);
+      }, 3000);
     }
 
     function toggleMobileMenu() {
@@ -1801,12 +1878,231 @@
     }
 
     /* =====================================================================
-       VISOR CAD 3D INTERACTIVO (.GLB)
+       VISOR CAD 3D INTERACTIVO (.STEP / .STP CON THREE.JS Y .GLB)
        ===================================================================== */
+    let stepViewerState = {
+      renderer: null,
+      scene: null,
+      camera: null,
+      controls: null,
+      modelGroup: null,
+      animId: null,
+      autoRotate: true,
+      defaultCamPos: null
+    };
+    let occtInstancePromise = null;
+
+    function getOcctInstance() {
+      if (!occtInstancePromise && typeof occtimportjs === 'function') {
+        occtInstancePromise = occtimportjs({
+          locateFile: (path) => `https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/${path}`
+        });
+      }
+      return occtInstancePromise;
+    }
+
+    function disposeStepViewer() {
+      if (stepViewerState.animId) {
+        cancelAnimationFrame(stepViewerState.animId);
+        stepViewerState.animId = null;
+      }
+      const container = document.getElementById('step-three-container');
+      if (container) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+      }
+      if (stepViewerState.renderer) {
+        stepViewerState.renderer.dispose();
+        stepViewerState.renderer = null;
+      }
+      stepViewerState.scene = null;
+      stepViewerState.camera = null;
+      stepViewerState.controls = null;
+      stepViewerState.modelGroup = null;
+    }
+
+    async function renderStepBufferInThree(arrayBuffer) {
+      const container = document.getElementById('step-three-container');
+      const mv = document.getElementById('project-model-viewer');
+      const fallback = document.getElementById('model-3d-fallback');
+      const loading = document.getElementById('model-3d-loading');
+
+      fallback.classList.add('hidden');
+      mv.classList.add('hidden');
+      loading.classList.remove('hidden');
+
+      try {
+        const occt = await getOcctInstance();
+        if (!occt) throw new Error('OCCT WASM no disponible');
+
+        const fileBuffer = new Uint8Array(arrayBuffer);
+        const result = occt.ReadStepFile(fileBuffer, null);
+        if (!result || !result.success || !result.meshes || result.meshes.length === 0) {
+          throw new Error('No se pudo leer la geometría STEP');
+        }
+
+        disposeStepViewer();
+        container.classList.remove('hidden');
+
+        const width = container.clientWidth || 720;
+        const height = container.clientHeight || 400;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100000);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        container.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.55));
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
+        dirLight1.position.set(1, 1.5, 1.2);
+        scene.add(dirLight1);
+        const dirLight2 = new THREE.DirectionalLight(0xe2e8f0, 0.45);
+        dirLight2.position.set(-1, -0.8, -1);
+        scene.add(dirLight2);
+
+        const group = new THREE.Group();
+
+        result.meshes.forEach(meshData => {
+          const geometry = new THREE.BufferGeometry();
+          const posArr = meshData.attributes.position.array;
+          geometry.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
+
+          if (meshData.attributes.normal && meshData.attributes.normal.array) {
+            geometry.setAttribute('normal', new THREE.Float32BufferAttribute(meshData.attributes.normal.array, 3));
+          } else {
+            geometry.computeVertexNormals();
+          }
+
+          if (meshData.index && meshData.index.array) {
+            geometry.setIndex(new THREE.Uint32BufferAttribute(meshData.index.array, 1));
+          }
+
+          let baseColor = new THREE.Color(0x64748b);
+          if (meshData.color && meshData.color.length >= 3) {
+            baseColor = new THREE.Color(meshData.color[0], meshData.color[1], meshData.color[2]);
+          }
+
+          const material = new THREE.MeshStandardMaterial({
+            color: baseColor,
+            metalness: 0.25,
+            roughness: 0.42,
+            side: THREE.DoubleSide
+          });
+
+          const mesh = new THREE.Mesh(geometry, material);
+          group.add(mesh);
+
+          const edges = new THREE.EdgesGeometry(geometry, 32);
+          const line = new THREE.LineSegments(
+            edges,
+            new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.22 })
+          );
+          group.add(line);
+        });
+
+        const box = new THREE.Box3().setFromObject(group);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        group.position.sub(center);
+        scene.add(group);
+
+        const maxDim = Math.max(size.x, size.y, size.z) || 10;
+        const fovRad = camera.fov * (Math.PI / 180);
+        const dist = (maxDim / (2 * Math.tan(fovRad / 2))) * 1.55;
+
+        camera.near = Math.max(0.01, maxDim / 1000);
+        camera.far = Math.max(1000, maxDim * 100);
+        camera.position.set(dist * 0.85, dist * 0.65, dist * 0.95);
+        camera.updateProjectionMatrix();
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.6;
+        controls.target.set(0, 0, 0);
+        controls.update();
+
+        stepViewerState = {
+          renderer,
+          scene,
+          camera,
+          controls,
+          modelGroup: group,
+          animId: null,
+          autoRotate: true,
+          defaultCamPos: camera.position.clone()
+        };
+
+        document.getElementById('btn-3d-rotate').textContent = 'Rotación: ON';
+
+        const animate = () => {
+          if (!stepViewerState.renderer) return;
+          stepViewerState.animId = requestAnimationFrame(animate);
+          controls.update();
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        const onResize = () => {
+          if (!stepViewerState.renderer || container.classList.contains('hidden')) return;
+          const w = container.clientWidth || 720;
+          const h = container.clientHeight || 400;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        };
+        window.addEventListener('resize', onResize, { passive: true });
+      } finally {
+        loading.classList.add('hidden');
+      }
+    }
+
+    function renderGlbUrlInModelViewer(url) {
+      disposeStepViewer();
+      const mv = document.getElementById('project-model-viewer');
+      const fallback = document.getElementById('model-3d-fallback');
+      fallback.classList.add('hidden');
+      mv.classList.remove('hidden');
+      mv.setAttribute('auto-rotate', '');
+      document.getElementById('btn-3d-rotate').textContent = 'Rotación: ON';
+      mv.src = url;
+    }
+
+    async function handleLocal3DFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const fileName = file.name.toLowerCase();
+      try {
+        if (fileName.endsWith('.step') || fileName.endsWith('.stp')) {
+          const buffer = await file.arrayBuffer();
+          await renderStepBufferInThree(buffer);
+          showToast(currentLang === 'es' ? `Modelo STEP cargado: ${file.name}` : `STEP model loaded: ${file.name}`);
+        } else if (fileName.endsWith('.glb') || fileName.endsWith('.gltf')) {
+          const blobUrl = URL.createObjectURL(file);
+          renderGlbUrlInModelViewer(blobUrl);
+          showToast(currentLang === 'es' ? `Modelo 3D cargado: ${file.name}` : `3D model loaded: ${file.name}`);
+        } else {
+          showToast(currentLang === 'es' ? 'Formato no compatible. Usa .step, .stp o .glb' : 'Unsupported format. Use .step, .stp or .glb');
+        }
+      } catch (err) {
+        showToast(currentLang === 'es' ? 'Error al procesar el archivo CAD' : 'Error parsing CAD file');
+      }
+      event.target.value = '';
+    }
+
     async function setup3DViewer(project) {
       const widgetEl = document.getElementById('article-3d-widget');
       const mv = document.getElementById('project-model-viewer');
       const fallback = document.getElementById('model-3d-fallback');
+
+      disposeStepViewer();
 
       if (!project.model3d) {
         widgetEl.classList.add('hidden');
@@ -1819,6 +2115,7 @@
       document.getElementById('model-3d-filename').textContent = project.model3d.file;
 
       const showFallback = () => {
+        disposeStepViewer();
         mv.removeAttribute('src');
         mv.classList.add('hidden');
         fallback.classList.remove('hidden');
@@ -1831,25 +2128,43 @@
           return;
         }
 
-        const resolvedUrl = new URL(project.model3d.file, window.location.href).href;
-        const response = await fetch(resolvedUrl, { method: 'HEAD' });
-        if (!response.ok) {
+        const candidates = [project.model3d.file, project.model3d.altFile].filter(Boolean);
+        let foundUrl = null;
+
+        for (const candidate of candidates) {
+          const resolved = new URL(candidate, window.location.href).href;
+          const res = await fetch(resolved, { method: 'HEAD' });
+          if (res.ok) {
+            foundUrl = resolved;
+            break;
+          }
+        }
+
+        if (!foundUrl) {
           showFallback();
           return;
         }
 
-        fallback.classList.add('hidden');
-        mv.classList.remove('hidden');
-        mv.setAttribute('auto-rotate', '');
-        document.getElementById('btn-3d-rotate').textContent = 'Rotación: ON';
-        mv.onerror = showFallback;
-        mv.src = resolvedUrl;
+        if (foundUrl.toLowerCase().endsWith('.step') || foundUrl.toLowerCase().endsWith('.stp')) {
+          const res = await fetch(foundUrl);
+          const buffer = await res.arrayBuffer();
+          await renderStepBufferInThree(buffer);
+        } else {
+          mv.onerror = showFallback;
+          renderGlbUrlInModelViewer(foundUrl);
+        }
       } catch (err) {
         showFallback();
       }
     }
 
     function reset3DCamera() {
+      if (stepViewerState.camera && stepViewerState.controls && stepViewerState.defaultCamPos) {
+        stepViewerState.camera.position.copy(stepViewerState.defaultCamPos);
+        stepViewerState.controls.target.set(0, 0, 0);
+        stepViewerState.controls.update();
+        return;
+      }
       const mv = document.getElementById('project-model-viewer');
       if (mv) {
         mv.cameraOrbit = 'auto auto auto';
@@ -1858,8 +2173,14 @@
     }
 
     function toggle3DRotation() {
-      const mv = document.getElementById('project-model-viewer');
       const btn = document.getElementById('btn-3d-rotate');
+      if (stepViewerState.controls) {
+        stepViewerState.autoRotate = !stepViewerState.autoRotate;
+        stepViewerState.controls.autoRotate = stepViewerState.autoRotate;
+        btn.textContent = stepViewerState.autoRotate ? 'Rotación: ON' : 'Rotación: OFF';
+        return;
+      }
+      const mv = document.getElementById('project-model-viewer');
       if (!mv) return;
       if (mv.hasAttribute('auto-rotate')) {
         mv.removeAttribute('auto-rotate');
@@ -2001,7 +2322,6 @@
 
       const mapX = (t) => padL + (t / 4.0) * plotW;
       const mapY = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
-      const zeroY = mapY(0);
 
       let gridHTML = '';
       [-4, -2, 0, 2, 4].forEach(val => {
@@ -2013,7 +2333,6 @@
       });
 
       let highlightsHTML = '';
-      // En vista completa ('all') se marcan simultáneamente los 3 hitos: Bogie doble, Bogie simple y Rueda deformada
       if (railMode === 'all' || railMode === 'double') {
         const x1 = mapX(0.06), x2 = mapX(0.64);
         highlightsHTML += `
@@ -2225,9 +2544,24 @@
     }
 
     /* =====================================================================
-       VISTA COMPLETA DE ARTÍCULO DE PROYECTO
+       VISTA COMPLETA DE ARTÍCULO DE PROYECTO + RUTAS POR URL (?proyecto=<id>)
        ===================================================================== */
-    function openArticleView(projectId) {
+    function updateBrowserUrlForProject(projectId) {
+      if (!window.history || !window.history.pushState) return;
+      try {
+        const url = new URL(window.location.href);
+        if (projectId) {
+          url.searchParams.set('proyecto', projectId);
+        } else {
+          url.searchParams.delete('proyecto');
+        }
+        window.history.pushState({ projectId: projectId || null }, '', url.toString());
+      } catch (e) {
+        // Ignorar en entornos sin historial mutable
+      }
+    }
+
+    function openArticleView(projectId, updateUrl = true) {
       const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
       if (!project) return;
 
@@ -2235,15 +2569,24 @@
       document.getElementById('portfolio-main-view').classList.add('hidden');
       document.getElementById('article-full-view').classList.remove('hidden');
 
+      if (updateUrl) {
+        updateBrowserUrlForProject(projectId);
+      }
+
       renderNavigation();
       renderArticleFullView(projectId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeArticleView(scrollToProjects = true) {
+    function closeArticleView(scrollToProjects = true, updateUrl = true) {
       activeArticleId = null;
       document.getElementById('article-full-view').classList.add('hidden');
       document.getElementById('portfolio-main-view').classList.remove('hidden');
+
+      if (updateUrl) {
+        updateBrowserUrlForProject(null);
+      }
+
       renderNavigation();
 
       if (scrollToProjects) {
@@ -2298,6 +2641,12 @@
       document.getElementById('article-bottom-back').textContent = currentLang === 'es'
         ? 'Volver a todos los proyectos'
         : 'Back to all projects';
+      document.getElementById('article-share-top-label').textContent = currentLang === 'es'
+        ? 'Compartir URL'
+        : 'Share URL';
+      document.getElementById('article-share-bottom-label').textContent = currentLang === 'es'
+        ? 'Copiar enlace del artículo'
+        : 'Copy article link';
 
       document.getElementById('article-view-date').textContent = project.date || '';
       document.getElementById('article-view-readtime').textContent = project.readTime ? project.readTime[currentLang] : '';
@@ -2351,12 +2700,12 @@
       document.getElementById('article-other-list').innerHTML = PORTFOLIO_DATA.projects
         .filter(p => p.id !== projectId)
         .map(other => `
-          <button onclick="openArticleView('${other.id}')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/40 transition-all group">
+          <a href="?proyecto=${other.id}" onclick="event.preventDefault(); openArticleView('${other.id}')" class="block w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/40 transition-all group">
             <div class="font-mono text-[10px] text-slate-400 uppercase">${other.date}</div>
             <div class="font-display font-bold text-xs text-slate-800 group-hover:text-rose-600 line-clamp-2 mt-0.5">
               ${other.title[currentLang]}
             </div>
-          </button>
+          </a>
         `).join('');
 
       const articleBorderTop = project.accent === 'blue' ? 'border-t-sky-600' : 'border-t-rose-600';
@@ -2407,10 +2756,8 @@
         </div>
       `).join('');
 
-      // Configurar visor CAD 3D (.glb)
       setup3DViewer(project);
 
-      // Configurar explorador interactivo de etapas (TFG)
       const widgetEl = document.getElementById('article-interactive-widget');
       if (project.hasInteractiveArchitecture) {
         widgetEl.classList.remove('hidden');
@@ -2422,7 +2769,6 @@
         widgetEl.classList.add('hidden');
       }
 
-      // Configurar gráficas de telemetría (TFG)
       const telemetryEl = document.getElementById('article-telemetry-widget');
       if (project.hasTelemetryCharts) {
         telemetryEl.classList.remove('hidden');
@@ -2432,7 +2778,6 @@
         telemetryEl.classList.add('hidden');
       }
 
-      // Puntos clave finales
       document.getElementById('article-keys-heading').textContent = currentLang === 'es'
         ? 'Puntos clave y resultados obtenidos'
         : 'Key engineering highlights & outcomes';
@@ -2445,6 +2790,17 @@
       `).join('');
     }
 
+    function getProjectIdFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const byQuery = params.get('proyecto');
+        if (byQuery && PORTFOLIO_DATA.projects.some(p => p.id === byQuery)) {
+          return byQuery;
+        }
+      } catch (e) {}
+      return null;
+    }
+
     function renderAll() {
       renderNavigation();
       renderHero();
@@ -2455,8 +2811,21 @@
       renderFooter();
     }
 
+    window.addEventListener('popstate', () => {
+      const targetId = getProjectIdFromUrl();
+      if (targetId) {
+        openArticleView(targetId, false);
+      } else if (activeArticleId) {
+        closeArticleView(false, false);
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      const initialProject = getProjectIdFromUrl();
+      if (initialProject) {
+        openArticleView(initialProject, false);
+      }
     });
   </script>
 </body>
