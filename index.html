@@ -757,13 +757,13 @@
 
           <!-- Columna derecha: Tarjeta de perfil con fotografía -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 p-5 sm:p-6 shadow-md max-w-md mx-auto lg:ml-auto">
-              <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/3] border border-slate-200/80">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-md max-w-md mx-auto lg:ml-auto">
+              <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/5] border border-slate-200/80">
                 <img
                   id="hero-profile-photo"
                   src="foto.jpg"
                   alt="Pablo López Fernández"
-                  class="w-full h-full object-cover object-center"
+                  class="w-full h-full object-cover object-top"
                   onerror="handlePhotoFallback(this)"
                 />
                 <div id="hero-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-rose-50 via-white to-sky-50 p-6 text-center">
@@ -775,16 +775,10 @@
                 </div>
               </div>
 
-              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <div>
-                  <div id="hero-photo-caption" class="font-display font-bold text-sm text-slate-900">
-                    Pablo López Fernández · Ing. Electrónico Industrial
-                  </div>
-                  <div class="font-mono text-[11px] text-slate-500 mt-0.5">Granada, España · UGR (2027)</div>
+              <div class="mt-4 pt-4 border-t border-slate-100">
+                <div id="hero-photo-caption" class="font-display font-bold text-sm text-slate-900">
+                  Pablo López Fernández · Ing. Electrónico Industrial
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700 uppercase shrink-0">
-                  DISPONIBLE
-                </span>
               </div>
             </div>
           </div>
