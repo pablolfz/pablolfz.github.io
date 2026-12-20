@@ -40,8 +40,8 @@
     .bg-tech-grid {
       background-size: 32px 32px;
       background-image: 
-        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+        linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
     }
 
     /* Transiciones suaves para bloques interactivos */
@@ -122,7 +122,7 @@
           titleStart: "Electronic design, ",
           titleHighlight: "embedded systems & IoT",
           titleEnd: " for industrial environments",
-          subtitle: "Final-year Industrial Electronic Engineering student at the University of Granada (UGR, class of 2027). Focused on multi-channel data acquisition, embedded firmware development, electronic instrumentation, and real-time remote visualization.",
+          subtitle: "Final-year Industrial Electronic Engineering student at the University of Granada (UGR, Class of 2027). Focused on multi-channel data acquisition, embedded firmware development, electronic instrumentation, and real-time remote visualization.",
           ctaPrimary: "Explore Award-Winning Thesis",
           ctaSecondary: "View Awards & Honors",
           ctaGuide: "How to update this site"
@@ -201,7 +201,7 @@
         }
       ],
 
-      /* Proyectos y TFG (Formato entradas de blog técnico: edita 'article' para escribir todo lo que quieras) */
+      /* Proyectos y TFG (Formato entradas de blog técnico modular e interactivo) */
       projects: [
         {
           id: "tfg-multidatalogger",
@@ -211,6 +211,8 @@
           readTime: { es: "5 min lectura", en: "5 min read" },
           coverImage: "tfg.jpg",
           svgType: "iot",
+          hasInteractiveArchitecture: true,
+          hasTelemetryCharts: true,
           gradeBadge: {
             es: "NOTA: 9.8 · MATRÍCULA DE HONOR",
             en: "GRADE: 9.8/10 · WITH HONORS"
@@ -227,6 +229,12 @@
             es: "Trabajo Fin de Grado realizado bajo la tutorización de Guillermo R. Iglesias, calificado con un 9.8 (Matrícula de Honor) y galardonado con dos premios (ATIS Soluciones y COGITI Granada). Desarrollo integral desde la captación de señales físicas hasta su supervisión en tiempo real desde navegador.",
             en: "Bachelor's Thesis supervised by Guillermo R. Iglesias, graded 9.8/10 (With Honors) and honored with two awards (ATIS Soluciones & COGITI Granada). End-to-end development from physical signal acquisition to real-time browser supervision."
           },
+          projectStats: [
+            { value: "9.8", label: { es: "Calificación UGR", en: "UGR Grade" }, sub: { es: "Matrícula de Honor", en: "With Honors" } },
+            { value: "2", label: { es: "Premios Obtenidos", en: "Awards Won" }, sub: { es: "ATIS & COGITI Granada", en: "ATIS & COGITI Granada" } },
+            { value: "4", label: { es: "Etapas del Sistema", en: "System Stages" }, sub: { es: "Sensor → MCU → IoT → Web", en: "Sensor → MCU → IoT → Web" } },
+            { value: "24/7", label: { es: "Registro Autónomo", en: "Autonomous Logging" }, sub: { es: "Buffer local + Nube", en: "Local buffer + Cloud" } }
+          ],
           highlights: {
             es: [
               "Calificación académica de 9.8 sobre 10 (Matrícula de Honor) en la Universidad de Granada.",
@@ -241,18 +249,66 @@
               "Remote web interface for graphical trend inspection and data export."
             ]
           },
-          article: {
-            es: [
-              "Este Trabajo de Fin de Grado nació con el objetivo de resolver una necesidad habitual tanto en laboratorio como en entornos industriales: disponer de un sistema autónomo capaz de registrar simultáneamente múltiples variables físicas y consultarlas a distancia sin depender de software propietario.",
-              "En la parte electrónica y de firmware embebido se diseñó una etapa de acondicionamiento y muestreo multicanal gobernada por microcontrolador, incorporando sellado temporal (timestamp) y almacenamiento local de respaldo para garantizar la integridad de los datos incluso ante caídas temporales de red.",
-              "Finalmente, la capa de telemetría IoT envía las tramas de forma periódica hacia una página web diseñada a medida, donde cualquier usuario autorizado puede monitorizar las gráficas en tiempo real, revisar el histórico y exportar los registros para su análisis."
-            ],
-            en: [
-              "This Bachelor's Thesis was conceived to address a common challenge in both laboratory and industrial settings: having an autonomous system capable of simultaneously logging multiple physical variables and monitoring them remotely without relying on proprietary software.",
-              "On the hardware and embedded firmware side, a microcontroller-driven multi-channel conditioning and sampling architecture was implemented, incorporating accurate time-stamping and local buffer storage to guarantee data integrity even during temporary network outages.",
-              "Finally, the IoT telemetry layer periodically transmits data packets to a custom-built web dashboard, allowing authorized users to inspect live trends, review historical logs, and export datasets for analysis."
-            ]
-          },
+          sections: [
+            {
+              id: "contexto-objetivos",
+              eyebrow: { es: "01 · MOTIVACIÓN Y OBJETIVOS", en: "01 · MOTIVATION & GOALS" },
+              title: { es: "El reto de la monitorización multicanal autónoma", en: "The challenge of autonomous multi-channel monitoring" },
+              paragraphs: {
+                es: [
+                  "Este Trabajo de Fin de Grado nació con el objetivo de resolver una necesidad habitual tanto en laboratorio como en entornos industriales: disponer de un sistema autónomo capaz de registrar simultáneamente múltiples variables físicas y consultarlas a distancia sin depender de software propietario ni costosas licencias.",
+                  "El diseño se planteó bajo tres pilares fundamentales: robustez eléctrica en la captación de señales, cero pérdida de información ante cortes de red y una experiencia de visualización clara desde cualquier ordenador o dispositivo móvil."
+                ],
+                en: [
+                  "This Bachelor's Thesis was conceived to address a common challenge in both laboratory and industrial settings: having an autonomous system capable of simultaneously logging multiple physical variables and monitoring them remotely without relying on proprietary software.",
+                  "The design was built upon three core pillars: electrical robustness in signal acquisition, zero data loss during network outages, and a clear visualization experience from any desktop or mobile browser."
+                ]
+              },
+              cards: [
+                { title: { es: "Adquisición Simultánea", en: "Simultaneous Acquisition" }, desc: { es: "Lectura coordinada de sensores analógicos y digitales con filtrado de ruido.", en: "Coordinated reading of analog and digital sensors with noise filtering." } },
+                { title: { es: "Tolerancia a Fallos", en: "Fault Tolerance" }, desc: { es: "Almacenamiento local con sello temporal (RTC) y reconexión automática.", en: "Local storage with time-stamping (RTC) and automatic reconnection." } }
+              ]
+            },
+            {
+              id: "hardware-firmware",
+              eyebrow: { es: "02 · ELECTRÓNICA Y FIRMWARE", en: "02 · ELECTRONICS & FIRMWARE" },
+              title: { es: "Diseño del Multi-datalogger y encapsulado", en: "Multi-datalogger hardware and enclosure design" },
+              paragraphs: {
+                es: [
+                  "En la parte electrónica y de firmware embebido se desarrolló una etapa de acondicionamiento y muestreo multicanal gobernada por microcontrolador, integrada en un encapsulado compacto pensado para facilitar las conexiones en campo y laboratorio.",
+                  "El firmware gestiona los intervalos de muestreo de forma determinista, estructura las tramas de datos y asegura su escritura en memoria local antes de delegar el envío inalámbrico al módulo de telemetría."
+                ],
+                en: [
+                  "On the hardware and embedded firmware side, a microcontroller-driven multi-channel conditioning and sampling stage was developed and housed in a compact enclosure designed for straightforward field and lab wiring.",
+                  "The firmware manages sampling intervals deterministically, structures data frames, and secures local memory writes before delegating wireless transmission to the telemetry module."
+                ]
+              },
+              image: "tfg.jpg",
+              imageCaption: {
+                es: "Prototipo físico del Multi-datalogger IoT desarrollado en colaboración con el Laboratorio de Ingeniería de la Construcción (LabIC.UGR).",
+                en: "Physical prototype of the IoT Multi-Datalogger developed in collaboration with the Construction Engineering Laboratory (LabIC.UGR)."
+              }
+            },
+            {
+              id: "plataforma-web",
+              eyebrow: { es: "03 · TELEMETRÍA Y PÁGINA WEB", en: "03 · TELEMETRY & WEB DASHBOARD" },
+              title: { es: "Visualización remota en tiempo real y exportación", en: "Real-time remote visualization and data export" },
+              paragraphs: {
+                es: [
+                  "La capa de comunicación transmite periódicamente las mediciones hacia el servidor remoto mediante protocolos estándar IoT. Desde la interfaz web desarrollada a medida, el usuario puede supervisar la evolución temporal de cada canal mediante gráficas interactivas.",
+                  "Además de la monitorización en vivo, la plataforma permite filtrar rangos de fechas y exportar los registros históricos en formatos estándar para su posterior tratamiento científico o técnico."
+                ],
+                en: [
+                  "The communication layer periodically transmits measurements to the remote server over standard IoT protocols. Through the custom-built web interface, users can monitor the time evolution of each channel via interactive charts.",
+                  "Alongside live monitoring, the platform allows filtering date ranges and exporting historical logs in standard formats for further scientific or technical analysis."
+                ]
+              },
+              cards: [
+                { title: { es: "Gráficas Interactivas", en: "Interactive Charts" }, desc: { es: "Inspección de curvas históricas y valores instantáneos por canal.", en: "Inspection of historical trends and instantaneous per-channel values." } },
+                { title: { es: "Exportación Directa", en: "Direct Export" }, desc: { es: "Descarga rápida de series temporales listas para análisis.", en: "Quick download of time-series datasets ready for analysis." } }
+              ]
+            }
+          ],
           tags: ["Sistemas Embebidos", "Adquisición de Datos", "IoT / Telemetría", "Desarrollo Web", "UGR"]
         },
         {
@@ -275,6 +331,12 @@
             es: "En la asignatura de Resistencia de Materiales desarrollamos el modelado 3D, dimensionamiento estructural y análisis de esfuerzos y deformaciones de una pilona de telesilla sometida a cargas estáticas y dinámicas de operación.",
             en: "In the Strength of Materials course, we carried out the 3D modeling, structural sizing, and stress/deformation analysis of a chairlift pylon subjected to static and dynamic operational loads."
           },
+          projectStats: [
+            { value: "CAD 3D", label: { es: "Modelado Completo", en: "Full Modeling" }, sub: { es: "Fuste, cruceta y balancines", en: "Tower, crossarm & sheaves" } },
+            { value: "FEM", label: { es: "Análisis Estructural", en: "Structural Analysis" }, sub: { es: "Esfuerzos y flechas", en: "Stresses & deflections" } },
+            { value: "UGR", label: { es: "Asignatura", en: "Course" }, sub: { es: "Resistencia de Materiales", en: "Strength of Materials" } },
+            { value: "2024", label: { es: "Curso Académico", en: "Academic Year" }, sub: { es: "Ing. Electrónica Industrial", en: "Industrial Electronic Eng." } }
+          ],
           highlights: {
             es: [
               "Modelado tridimensional completo de la estructura metálica y balancines de poleas.",
@@ -287,18 +349,47 @@
               "Structural behavior validation under wind loads and maximum carrier capacity."
             ]
           },
-          article: {
-            es: [
-              "En el marco de la asignatura de Resistencia de Materiales de la Universidad de Granada, abordamos el reto de diseñar y verificar estructuralmente una pilona intermedia de telesilla.",
-              "El trabajo partió de la definición geométrica en CAD 3D del fuste tubular, la cruceta superior y el conjunto de balancines encargados de guiar el cable tractor-portador.",
-              "A partir de las hipótesis de carga más desfavorables (peso propio, tensión del cable, carga de pasajeros y ráfagas de viento lateral), calculamos los diagramas de esfuerzos y verificamos las tensiones admisibles y flechas máximas para asegurar la rigidez y seguridad de la instalación."
-            ],
-            en: [
-              "Within the Strength of Materials course at the University of Granada, we tackled the structural design and verification of an intermediate chairlift support tower.",
-              "The project began with the 3D CAD geometric definition of the tubular shaft, upper crossarm, and sheave battery assemblies guiding the haul-track rope.",
-              "Based on worst-case load combinations (dead weight, cable tension, passenger load, and lateral wind gusts), we computed internal stress distributions and verified allowable stresses and maximum deflections to ensure structural safety."
-            ]
-          },
+          sections: [
+            {
+              id: "modelado-geometria",
+              eyebrow: { es: "01 · DEFINICIÓN GEOMÉTRICA", en: "01 · GEOMETRIC DEFINITION" },
+              title: { es: "Modelado 3D del fuste, cruceta y tren de poleas", en: "3D modeling of shaft, crossarm, and sheave battery" },
+              paragraphs: {
+                es: [
+                  "En el marco de la asignatura de Resistencia de Materiales de la Universidad de Granada, abordamos el reto de diseñar y verificar estructuralmente una pilona intermedia de telesilla.",
+                  "El trabajo partió de la definición geométrica en CAD 3D del fuste tubular, la cruceta superior, las pasarelas de mantenimiento y el conjunto de balancines encargados de guiar el cable tractor-portador."
+                ],
+                en: [
+                  "Within the Strength of Materials course at the University of Granada, we tackled the structural design and verification of an intermediate chairlift support tower.",
+                  "The project began with the 3D CAD geometric definition of the tubular shaft, upper crossarm, maintenance catwalks, and sheave battery assemblies guiding the haul-track rope."
+                ]
+              },
+              image: "pilona.jpg",
+              imageCaption: {
+                es: "Render del ensamblaje 3D de la cruceta superior, pasarelas de inspección y balancines de poleas.",
+                en: "3D assembly render of the upper crossarm, inspection catwalks, and sheave batteries."
+              }
+            },
+            {
+              id: "calculo-esfuerzos",
+              eyebrow: { es: "02 · CÁLCULO DE SOLICITACIONES", en: "02 · LOAD & STRESS CALCULATION" },
+              title: { es: "Hipótesis de carga y verificación de coeficientes de seguridad", en: "Load combinations and safety factor verification" },
+              paragraphs: {
+                es: [
+                  "A partir de las hipótesis de carga más desfavorables —combinando peso propio, tensión del cable, carga máxima de pasajeros y ráfagas de viento lateral—, calculamos los diagramas de esfuerzos axiles, cortantes y momentos flectores.",
+                  "Finalmente se verificaron las tensiones admisibles del acero estructural y las flechas máximas en cabeza de pilona para garantizar la rigidez y seguridad de la instalación."
+                ],
+                en: [
+                  "Based on worst-case load combinations—combining dead weight, cable tension, maximum passenger load, and lateral wind gusts—we computed axial, shear, and bending moment diagrams.",
+                  "Finally, allowable structural steel stresses and peak tower-head deflections were verified to ensure installation stiffness and operational safety."
+                ]
+              },
+              cards: [
+                { title: { es: "Cargas Combinadas", en: "Combined Loads" }, desc: { es: "Evaluación simultánea de peso propio, cableado y viento lateral.", en: "Simultaneous evaluation of dead load, cable tension, and crosswind." } },
+                { title: { es: "Rigidez y Flecha", en: "Stiffness & Deflection" }, desc: { es: "Control de desplazamientos máximos dentro de normativa.", en: "Maximum displacement control within engineering standards." } }
+              ]
+            }
+          ],
           tags: ["Resistencia de Materiales", "Diseño Mecánico", "Cálculo Estructural", "CAD 3D", "UGR"]
         },
         {
@@ -321,6 +412,12 @@
             es: "En el marco de la asignatura Máquinas y Mecanismos estudiamos, modelamos y calculamos cinemática y dinámicamente los mecanismos de accionamiento y regulación de compuertas implementados en la Presa de la Acequia del Cadí (Pinos Genil).",
             en: "Within the Machines and Mechanisms course, we studied, modeled, and performed kinematic and dynamic calculations on the gate actuation and regulation mechanisms at the Acequia del Cadí Dam (Pinos Genil)."
           },
+          projectStats: [
+            { value: "CAD 3D", label: { es: "Reconstrucción Digital", en: "Digital Reconstruction" }, sub: { es: "Obra civil y compuertas", en: "Civil works & sluice gates" } },
+            { value: "Pinos Genil", label: { es: "Ubicación Real", en: "Real Location" }, sub: { es: "Acequia del Cadí (Granada)", en: "Acequia del Cadí (Granada)" } },
+            { value: "UGR", label: { es: "Asignatura", en: "Course" }, sub: { es: "Máquinas y Mecanismos", en: "Machines & Mechanisms" } },
+            { value: "2023", label: { es: "Curso Académico", en: "Academic Year" }, sub: { es: "Análisis cinemático", en: "Kinematic analysis" } }
+          ],
           highlights: {
             es: [
               "Levantamiento técnico y modelado 3D de la obra hidráulica y sus compuertas.",
@@ -333,18 +430,47 @@
               "Mechanical assessment of mechanism performance under hydrostatic pressure."
             ]
           },
-          article: {
-            es: [
-              "Este proyecto, desarrollado para la asignatura de Máquinas y Mecanismos de la UGR, se centró en el análisis real de los sistemas mecánicos instalados en la Presa de la Acequia del Cadí, ubicada en Pinos Genil (Granada).",
-              "Realizamos el modelado tridimensional detallado de la estructura de hormigón y de cada uno de los mecanismos de husillo y transmisión encargados de regular el caudal de agua mediante la apertura y cierre de compuertas.",
-              "Posteriormente calculamos las fuerzas hidrostáticas actuantes sobre los tableros, el rozamiento en las guías y el par necesario en los accionamientos para evaluar la eficiencia mecánica y el comportamiento en servicio de toda la instalación."
-            ],
-            en: [
-              "Developed for the Machines and Mechanisms course at UGR, this project focused on the real-world analysis of the mechanical systems installed at the Acequia del Cadí Dam in Pinos Genil (Granada).",
-              "We created a detailed 3D model of the concrete structure and each lead-screw and transmission mechanism responsible for regulating water flow via gate actuation.",
-              "We then calculated the hydrostatic forces acting on the gates, guide friction, and required actuation torque to evaluate mechanical efficiency and operational behavior."
-            ]
-          },
+          sections: [
+            {
+              id: "levantamiento-modelado",
+              eyebrow: { es: "01 · ESTUDIO DE CAMPO Y MODELADO 3D", en: "01 · FIELD SURVEY & 3D MODELING" },
+              title: { es: "Reconstrucción tridimensional de la Presa de la Acequia del Cadí", en: "3D reconstruction of the Acequia del Cadí Dam" },
+              paragraphs: {
+                es: [
+                  "Este proyecto, desarrollado para la asignatura de Máquinas y Mecanismos de la UGR, se centró en el análisis real de los sistemas mecánicos instalados en la Presa de la Acequia del Cadí, ubicada en Pinos Genil (Granada).",
+                  "Realizamos el modelado tridimensional detallado de la estructura de hormigón, los aliviaderos y cada uno de los mecanismos de husillo y transmisión encargados de regular el caudal de agua mediante la apertura y cierre de compuertas."
+                ],
+                en: [
+                  "Developed for the Machines and Mechanisms course at UGR, this project focused on the real-world analysis of the mechanical systems installed at the Acequia del Cadí Dam in Pinos Genil (Granada).",
+                  "We created a detailed 3D model of the concrete structure, spillways, and each lead-screw and transmission mechanism responsible for regulating water flow via gate actuation."
+                ]
+              },
+              image: "presa.jpg",
+              imageCaption: {
+                es: "Modelo tridimensional completo de la presa, pilares de hormigón y mecanismos de elevación de compuertas.",
+                en: "Complete 3D model of the dam, concrete piers, and gate lifting mechanisms."
+              }
+            },
+            {
+              id: "analisis-mecanico",
+              eyebrow: { es: "02 · CINEMÁTICA Y DINÁMICA", en: "02 · KINEMATICS & DYNAMICS" },
+              title: { es: "Cálculo de fuerzas hidrostáticas y par de accionamiento", en: "Hydrostatic force and actuation torque calculation" },
+              paragraphs: {
+                es: [
+                  "Posteriormente calculamos las fuerzas hidrostáticas actuantes sobre los tableros de las compuertas para distintas cotas de lámina de agua, junto con el rozamiento en las guías laterales.",
+                  "Con estos datos determinamos la relación de transmisión y el par necesario en los accionamientos para evaluar la eficiencia mecánica y el comportamiento en servicio de toda la instalación."
+                ],
+                en: [
+                  "We then calculated the hydrostatic forces acting on the gate leaves across different water levels, along with friction losses in the lateral guide channels.",
+                  "From these results, we determined the transmission ratio and required actuation torque to evaluate mechanical efficiency and operational behavior."
+                ]
+              },
+              cards: [
+                { title: { es: "Empuje Hidrostático", en: "Hydrostatic Thrust" }, desc: { es: "Cálculo de esfuerzos sobre compuertas en función del nivel de embalse.", en: "Calculation of gate loads as a function of water level." } },
+                { title: { es: "Transmisión por Husillo", en: "Lead-Screw Transmission" }, desc: { es: "Determinación de pares de maniobra y rendimiento mecánico.", en: "Determination of operating torques and mechanical efficiency." } }
+              ]
+            }
+          ],
           tags: ["Máquinas y Mecanismos", "Cinemática y Dinámica", "Modelado 3D", "Ingeniería Hidráulica", "UGR"]
         }
       ],
@@ -472,6 +598,15 @@
         }
       ]
     };
+
+    function handlePhotoFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('hero-photo-fallback');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
   </script>
 
   <!-- =====================================================================
@@ -481,7 +616,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
       <!-- Identidad visual (Logo SVG técnico + Nombre) -->
-      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+      <a href="#inicio" onclick="closeArticleView()" class="flex items-center gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center group-hover:bg-rose-600 transition-colors">
           <svg class="w-6 h-6 text-rose-600 group-hover:text-white transition-colors" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="7" y="7" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2.2"/>
@@ -531,11 +666,11 @@
     </div>
   </header>
 
-  <main>
+  <main id="portfolio-main-view">
     <!-- =====================================================================
          1. SECCIÓN HERO / CABECERA CON FOTO DE PERFIL
          ===================================================================== -->
-    <section id="inicio" class="relative bg-tech-grid border-b border-slate-200 overflow-hidden">
+    <section id="inicio" class="relative bg-tech-grid bg-gradient-to-br from-rose-50/45 via-[#F8FAFC] to-sky-50/45 border-b border-slate-200 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -544,7 +679,7 @@
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5">
               <span class="w-6 h-[2px] bg-rose-600 inline-block"></span>
-              <span id="hero-eyebrow" class="font-mono text-xs font-medium tracking-[0.14em] text-slate-600 uppercase">
+              <span id="hero-eyebrow" class="font-mono text-xs font-semibold tracking-[0.14em] text-rose-700 uppercase">
                 INGENIERÍA ELECTRÓNICA INDUSTRIAL · UNIVERSIDAD DE GRANADA
               </span>
             </div>
@@ -638,7 +773,7 @@
           <div class="lg:col-span-6">
             <div class="inline-flex items-center gap-2.5 mb-3">
               <span class="w-6 h-[2px] bg-rose-600 inline-block"></span>
-              <span id="sec-proj-eyebrow" class="font-mono text-xs font-medium tracking-[0.14em] text-slate-500 uppercase">
+              <span id="sec-proj-eyebrow" class="font-mono text-xs font-semibold tracking-[0.14em] text-rose-600 uppercase">
                 BITÁCORA DE PROYECTOS & TFG
               </span>
             </div>
@@ -669,8 +804,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div class="lg:col-span-6">
             <div class="inline-flex items-center gap-2.5 mb-3">
-              <span class="w-6 h-[2px] bg-rose-600 inline-block"></span>
-              <span id="sec-awards-eyebrow" class="font-mono text-xs font-medium tracking-[0.14em] text-slate-500 uppercase">
+              <span class="w-6 h-[2px] bg-sky-600 inline-block"></span>
+              <span id="sec-awards-eyebrow" class="font-mono text-xs font-semibold tracking-[0.14em] text-sky-700 uppercase">
                 MÉRITOS Y DISTINCIONES
               </span>
             </div>
@@ -703,6 +838,233 @@
       </div>
     </section>
   </main>
+
+  <!-- =====================================================================
+       VISTA COMPLETA DE ARTÍCULO / ENTRADA DE PROYECTO (Sustituye al modal)
+       Mantiene visible la barra superior y el pie de página para navegar igual
+       que en la web principal.
+       ===================================================================== -->
+  <section id="article-full-view" class="hidden bg-[#F8FAFC] border-b border-slate-200">
+    <!-- Barra superior de navegación del artículo -->
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <button onclick="closeArticleView()" class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 hover:text-rose-600 transition-colors">
+          <span>←</span>
+          <span id="article-back-label">Volver a TFG y Proyectos</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="article-view-date" class="font-mono text-xs font-semibold text-rose-600 uppercase"></span>
+          <span class="text-slate-300">•</span>
+          <span id="article-view-readtime" class="font-mono text-xs text-slate-500"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cabecera editorial del proyecto -->
+    <div class="bg-tech-grid bg-gradient-to-br from-rose-50/40 via-[#F8FAFC] to-sky-50/40 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="article-view-badge" class="inline-flex items-center px-3 py-1 rounded-md bg-rose-50 border border-rose-200 font-mono text-[11px] font-semibold text-rose-700 uppercase tracking-wider"></span>
+              <span id="article-view-grade" class="hidden inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-[11px] font-semibold text-emerald-700 uppercase tracking-wider"></span>
+            </div>
+
+            <h1 id="article-view-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-slate-900 tracking-tight leading-[1.14]"></h1>
+
+            <p id="article-view-summary" class="text-base sm:text-lg text-slate-600 leading-relaxed"></p>
+
+            <div id="article-view-tags" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div id="article-view-cover-wrap" class="bg-white rounded-2xl border border-slate-200 shadow-md p-3">
+              <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[16/10] border border-slate-200/80">
+                <img id="article-view-cover" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Franja de indicadores del proyecto -->
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="article-view-stats" class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <!-- Indicadores específicos del proyecto -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Cuerpo interactivo del artículo: Índice lateral + Secciones visuales -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Columna izquierda: Índice navegable de secciones del proyecto -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-28 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div id="article-toc-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              SECCIONES DEL PROYECTO
+            </div>
+            <nav id="article-toc-list" class="space-y-1.5">
+              <!-- Enlaces a las secciones del proyecto -->
+            </nav>
+          </div>
+
+          <!-- Selector rápido para cambiar entre proyectos sin salir -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div id="article-other-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              OTROS PROYECTOS
+            </div>
+            <div id="article-other-list" class="space-y-2.5">
+              <!-- Lista de otros proyectos -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- Columna derecha: Contenido visual modular del proyecto -->
+        <div class="lg:col-span-9 space-y-10">
+          <!-- Secciones dinámicas del proyecto -->
+          <div id="article-sections-container" class="space-y-10"></div>
+
+          <!-- Widget interactivo de arquitectura (se muestra en el TFG) -->
+          <div id="article-interactive-widget" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
+              <div>
+                <span class="font-mono text-[11px] font-semibold text-slate-400 uppercase tracking-wider">EXPLORADOR INTERACTIVO</span>
+                <h3 id="article-widget-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">
+                  Arquitectura por etapas del Multi-datalogger IoT
+                </h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">Selecciona una etapa</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div id="article-schematic-nodes" class="md:col-span-6 space-y-2.5"></div>
+              <div class="md:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="article-sch-code" class="font-mono text-xs font-semibold text-rose-600 uppercase"></span>
+                  <span class="w-2 h-2 rounded-full bg-rose-600 live-dot"></span>
+                </div>
+                <h4 id="article-sch-title" class="font-display font-bold text-lg text-slate-900 mb-2"></h4>
+                <p id="article-sch-desc" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+                <div id="article-sch-tags" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel dinámico de gráficas de telemetría (se regenera cada vez que se abre el TFG) -->
+          <div id="article-telemetry-charts" class="hidden space-y-8">
+            <!-- Gráfica 1: Monitorización Ferroviaria UMP vs Dispositivo Comercial (16 Ejes) -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 p-6 sm:p-8 shadow-xs space-y-6">
+              <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+                <div>
+                  <div class="inline-flex items-center gap-2 mb-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-600 live-dot"></span>
+                    <span id="vib-chart-eyebrow" class="font-mono text-[11px] font-semibold tracking-wider text-rose-600 uppercase">
+                      RESULTADOS UMP · MONITORIZACIÓN FERROVIARIA
+                    </span>
+                  </div>
+                  <h3 id="vib-chart-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+                    Detección de Ejes, Tipo de Bogie y Defecto en Rueda (16 Ejes)
+                  </h3>
+                  <p id="vib-chart-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Comparativa real entre la Unidad de Monitoreo Piezoeléctrico (UMP) y un dispositivo comercial al paso de un convoy de 16 ejes
+                  </p>
+                </div>
+                <div id="vib-chart-metrics" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Controles interactivos de diagnóstico ferroviario -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="rail-diagnostic-tabs" class="flex flex-wrap gap-2">
+                  <!-- Botones de diagnóstico interactivo -->
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+                  <span class="inline-flex items-center gap-1.5 text-slate-800 font-semibold">
+                    <span class="w-3 h-1 rounded-full bg-rose-600 inline-block"></span>
+                    <span id="legend-ump">Unidad Monitoreo Piezoeléctrico (UMP)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-600">
+                    <span class="w-3 h-1 rounded-full bg-sky-600 inline-block"></span>
+                    <span id="legend-commercial">Dispositivo comercial</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Esquema visual interactivo del convoy (16 ejes numerados) -->
+              <div id="rail-train-schematic" class="rounded-xl bg-slate-50 border border-slate-200 p-3 sm:p-4 overflow-x-auto">
+                <!-- SVG interactivo del tren y sus 16 ejes -->
+              </div>
+
+              <!-- Gráfica principal de señal piezoeléctrica vs comercial -->
+              <div id="vib-chart-svg-wrap" class="w-full overflow-hidden rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 sm:p-4">
+                <!-- SVG de los 16 pulsos reales -->
+              </div>
+
+              <!-- Tarjeta de diagnóstico interactivo y zoom del detalle seleccionado -->
+              <div id="rail-diagnosis-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
+                <!-- Detalle ampliado de la firma de onda y diagnóstico -->
+              </div>
+            </div>
+
+            <!-- Gráfica 2: Histórico de Temperatura y Humedad -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-sky-600 p-6 sm:p-8 shadow-xs space-y-5">
+              <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+                <div>
+                  <div class="inline-flex items-center gap-2 mb-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-600 live-dot"></span>
+                    <span id="env-chart-eyebrow" class="font-mono text-[11px] font-semibold tracking-wider text-sky-700 uppercase">
+                      HISTÓRICO AMBIENTAL · 24 HORAS
+                    </span>
+                  </div>
+                  <h3 id="env-chart-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+                    Histórico de Temperatura (°C) y Humedad Relativa (%)
+                  </h3>
+                  <p id="env-chart-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Serie temporal simulada con variación aleatoria en cada apertura · Pasa el cursor sobre los puntos para inspeccionar
+                  </p>
+                </div>
+                <div id="env-chart-metrics" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div class="flex flex-wrap items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> <span id="env-legend-temp">Temperatura (°C)</span></span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span> <span id="env-legend-hum">Humedad Relativa (%)</span></span>
+                </div>
+                <span id="env-chart-hover-readout" class="text-slate-600 font-semibold"></span>
+              </div>
+
+              <div id="env-chart-svg-wrap" class="w-full overflow-hidden rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 sm:p-4">
+                <!-- SVG generado dinámicamente -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque resumen de resultados clave -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <h3 id="article-keys-heading" class="font-display font-bold text-lg text-slate-900 mb-4">
+              Puntos clave y resultados obtenidos
+            </h3>
+            <ul id="article-view-highlights" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></ul>
+          </div>
+
+          <!-- Botón inferior de retorno -->
+          <div class="pt-2 flex items-center justify-between">
+            <button onclick="closeArticleView()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+              <span>←</span>
+              <span id="article-bottom-back">Volver a todos los proyectos</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- =====================================================================
        6. PIE DE PÁGINA Y CONTACTO
@@ -863,15 +1225,9 @@
   <script>
     let currentLang = 'es';
     let selectedNodeId = 'sensors';
-
-    function handlePhotoFallback(imgEl) {
-      imgEl.classList.add('hidden');
-      const fallback = document.getElementById('hero-photo-fallback');
-      if (fallback) {
-        fallback.classList.remove('hidden');
-        fallback.classList.add('flex');
-      }
-    }
+    let activeArticleId = null;
+    let selectedRailMode = 'all'; // 'all' | 'double-bogie' | 'single-bogie' | 'wheel-flat'
+    let selectedAxleNum = 15;
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -888,6 +1244,21 @@
       }
 
       renderAll();
+      if (activeArticleId) {
+        renderArticleFullView(activeArticleId);
+      }
+    }
+
+    function navigateFromHeader(sectionId) {
+      if (activeArticleId) {
+        closeArticleView(false);
+      }
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 30);
     }
 
     function renderNavigation() {
@@ -896,13 +1267,13 @@
       const mobileNav = document.getElementById('mobile-nav');
 
       desktopNav.innerHTML = navItems.map((item, idx) => `
-        <a href="#${item.id}" class="font-mono text-xs font-medium tracking-[0.12em] uppercase py-2 border-b-2 transition-colors ${idx === 0 ? 'border-rose-600 text-slate-900' : 'border-transparent text-slate-600 hover:text-rose-600'}">
+        <a href="#${item.id}" onclick="event.preventDefault(); navigateFromHeader('${item.id}')" class="font-mono text-xs font-medium tracking-[0.12em] uppercase py-2 border-b-2 transition-colors ${idx === 0 && !activeArticleId ? 'border-rose-600 text-slate-900' : (item.id === 'proyectos' && activeArticleId ? 'border-rose-600 text-slate-900' : 'border-transparent text-slate-600 hover:text-rose-600')}">
           ${item.label}
         </a>
       `).join('');
 
       mobileNav.innerHTML = navItems.map(item => `
-        <a href="#${item.id}" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg font-mono text-xs font-medium tracking-wider uppercase text-slate-700 hover:bg-slate-100 hover:text-rose-600">
+        <a href="#${item.id}" onclick="event.preventDefault(); toggleMobileMenu(); navigateFromHeader('${item.id}')" class="block px-3 py-2.5 rounded-lg font-mono text-xs font-medium tracking-wider uppercase text-slate-700 hover:bg-slate-100 hover:text-rose-600">
           ${item.label}
         </a>
       `).join('');
@@ -965,144 +1336,39 @@
     function selectSchematicNode(id) {
       selectedNodeId = id;
       renderSchematic();
+      if (activeArticleId) {
+        renderArticleSchematicWidget();
+      }
     }
 
     function renderMetrics() {
-      document.getElementById('metrics-grid').innerHTML = PORTFOLIO_DATA.metrics.map(m => `
+      document.getElementById('metrics-grid').innerHTML = PORTFOLIO_DATA.metrics.map((m, idx) => `
         <div class="py-7 px-4 sm:px-8">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">${m.value}</div>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl ${idx === 0 ? 'text-rose-600' : (idx === 2 ? 'text-sky-600' : 'text-slate-900')} tracking-tight">${m.value}</div>
           <div class="font-semibold text-sm text-slate-800 mt-1">${m.label[currentLang]}</div>
           <div class="text-xs text-slate-500 mt-0.5">${m.sub[currentLang]}</div>
         </div>
       `).join('');
     }
 
-    function getProjectThumbnailHTML(project, isFeatured = false) {
-      const heightClass = isFeatured ? 'aspect-[21/9]' : 'aspect-[16/9]';
-
-      /* Esquemas técnicos SVG elegantes de respaldo si aún no se ha subido la foto */
-      const schematics = {
-        iot: `
-          <svg class="w-full h-full" viewBox="0 0 640 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="260" fill="#F8FAFC"/>
-            <g stroke="#E2E8F0" stroke-width="1">
-              <path d="M0 52H640M0 104H640M0 156H640M0 208H640"/>
-              <path d="M80 0V260M160 0V260M240 0V260M320 0V260M400 0V260M480 0V260M560 0V260"/>
-            </g>
-            <!-- Nodo Sensores -->
-            <rect x="44" y="76" width="130" height="108" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
-            <circle cx="68" cy="102" r="5" fill="#E11D48"/>
-            <text x="82" y="106" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">CH 01..08</text>
-            <path d="M62 146 Q 78 122, 94 146 T 126 146 T 156 146" stroke="#E11D48" stroke-width="2" fill="none"/>
-            <text x="62" y="168" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">ANALOG / DIGITAL</text>
-            <!-- Conexión 1 -->
-            <path d="M174 130H246" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
-            <polygon points="246,125 255,130 246,135" fill="#E11D48"/>
-            <!-- Nodo MCU Datalogger -->
-            <rect x="255" y="64" width="144" height="132" rx="14" fill="white" stroke="#E11D48" stroke-width="2"/>
-            <rect x="273" y="82" width="108" height="24" rx="6" fill="#FFF1F2"/>
-            <text x="285" y="98" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MCU DATALOGGER</text>
-            <text x="275" y="128" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• ADC + RTC Sync</text>
-            <text x="275" y="148" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• Buffer SD Local</text>
-            <text x="275" y="168" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• MQTT / HTTP</text>
-            <!-- Conexión 2 -->
-            <path d="M399 130H468" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
-            <polygon points="468,125 477,130 468,135" fill="#0284C7"/>
-            <!-- Nodo Cloud Web -->
-            <rect x="477" y="76" width="124" height="108" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="493" y="94" width="92" height="10" rx="3" fill="#E0F2FE"/>
-            <polyline points="495,156 515,136 535,144 558,118 581,126" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="493" y="172" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">REMOTE WEB UI</text>
-          </svg>
-        `,
-        pylon: `
-          <svg class="w-full h-full" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="270" fill="#F8FAFC"/>
-            <g stroke="#E2E8F0" stroke-width="1">
-              <path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480"/>
-              <path d="M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270M360 0V270M420 0V270"/>
-            </g>
-            <!-- Base hormigón -->
-            <rect x="195" y="220" width="90" height="22" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
-            <!-- Fuste metálico -->
-            <path d="M226 220L232 76H248L254 220H226Z" fill="white" stroke="#0F172A" stroke-width="2"/>
-            <!-- Cruceta superior -->
-            <rect x="118" y="68" width="244" height="12" rx="4" fill="white" stroke="#0F172A" stroke-width="2"/>
-            <path d="M165 80L232 115M315 80L248 115" stroke="#475569" stroke-width="2"/>
-            <!-- Balancines y poleas -->
-            <rect x="112" y="54" width="56" height="8" rx="3" fill="#0284C7"/>
-            <circle cx="122" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <circle cx="140" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <circle cx="158" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <rect x="312" y="54" width="56" height="8" rx="3" fill="#0284C7"/>
-            <circle cx="322" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <circle cx="340" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <circle cx="358" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
-            <!-- Cables -->
-            <path d="M40 60L158 42L440 24" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="5 3"/>
-            <text x="24" y="28" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">FEM / STRESS ANALYSIS · PYLON CAD</text>
-          </svg>
-        `,
-        dam: `
-          <svg class="w-full h-full" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="270" fill="#F8FAFC"/>
-            <g stroke="#E2E8F0" stroke-width="1">
-              <path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480"/>
-              <path d="M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270M360 0V270M420 0V270"/>
-            </g>
-            <!-- Nivel de agua -->
-            <path d="M36 132 Q 75 124, 114 132 T 192 132 V 225 H 36 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
-            <!-- Pilares presa -->
-            <rect x="130" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
-            <rect x="227" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
-            <rect x="324" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
-            <!-- Pasarela superior y mecanismos husillo -->
-            <rect x="116" y="80" width="248" height="14" rx="3" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
-            <rect x="184" y="54" width="16" height="26" rx="2" fill="#E11D48"/>
-            <line x1="192" y1="80" x2="192" y2="155" stroke="#0F172A" stroke-width="3"/>
-            <rect x="158" y="148" width="68" height="62" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
-            <rect x="281" y="54" width="16" height="26" rx="2" fill="#E11D48"/>
-            <line x1="289" y1="80" x2="289" y2="135" stroke="#0F172A" stroke-width="3"/>
-            <rect x="255" y="128" width="68" height="62" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
-            <!-- Base -->
-            <line x1="24" y1="225" x2="456" y2="225" stroke="#0F172A" stroke-width="2.5"/>
-            <text x="24" y="28" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">KINEMATICS & GATE MECHANISMS · CADÍ DAM</text>
-          </svg>
-        `
-      };
-
-      const fallbackSvg = schematics[project.svgType] || schematics.iot;
-
-      if (project.coverImage) {
-        return `
-          <div onclick="openArticleModal('${project.id}')" class="group relative ${heightClass} w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 cursor-pointer">
-            <img
-              src="${project.coverImage}"
-              alt="${project.title[currentLang]}"
-              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-            />
-            <div class="hidden w-full h-full">
-              ${fallbackSvg}
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3.5">
-              <span class="font-mono text-[11px] font-semibold text-white bg-slate-900/80 px-2.5 py-1 rounded-md backdrop-blur-xs">
-                ${currentLang === 'es' ? 'Ampliar entrada ↗' : 'Expand entry ↗'}
-              </span>
-            </div>
-          </div>
-        `;
-      }
+    function getProjectThumbnailHTML(project, isFeatured) {
+      const svgFallback = project.svgType === 'pylon'
+        ? `<svg class="w-16 h-12 text-sky-600/70" viewBox="0 0 64 48" fill="none"><path d="M32 6L22 42M32 6L42 42M14 14H50M25 26H39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="currentColor"/><circle cx="50" cy="14" r="3" fill="currentColor"/></svg>`
+        : (project.svgType === 'dam'
+          ? `<svg class="w-16 h-12 text-rose-600/70" viewBox="0 0 64 48" fill="none"><path d="M10 38H54M16 38V14H24V38M40 38V14H48V38M24 24H40M24 30H40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+          : `<svg class="w-16 h-12 text-rose-600/70" viewBox="0 0 64 48" fill="none"><rect x="10" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><rect x="42" y="14" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M22 24H26M38 24H42" stroke="currentColor" stroke-width="2"/></svg>`);
 
       return `
-        <div onclick="openArticleModal('${project.id}')" class="group relative ${heightClass} w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer">
-          <div class="w-full h-full group-hover:scale-[1.02] transition-transform duration-500">
-            ${fallbackSvg}
-          </div>
-          <div class="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity">
-            <span class="font-mono text-[10px] font-semibold text-slate-700 bg-white/95 border border-slate-200 px-2.5 py-1 rounded-md shadow-xs">
-              ${currentLang === 'es' ? 'Ver ficha ↗' : 'View post ↗'}
-            </span>
+        <div onclick="openArticleModal('${project.id}')" class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/9] cursor-pointer">
+          <img
+            src="${project.coverImage}"
+            alt="${project.title[currentLang]}"
+            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 p-4 text-center">
+            ${svgFallback}
+            <span class="font-mono text-[11px] text-slate-500 mt-2">${project.coverImage}</span>
           </div>
         </div>
       `;
@@ -1111,13 +1377,13 @@
     function renderProjects() {
       document.getElementById('sec-proj-eyebrow').textContent = currentLang === 'es'
         ? 'BITÁCORA DE PROYECTOS & TFG'
-        : 'PROJECT BLOG & B.SC. THESIS';
+        : 'PROJECTS & THESIS LOG';
       document.getElementById('sec-proj-title').textContent = currentLang === 'es'
         ? 'Proyectos técnicos y trabajos desarrollados'
-        : 'Technical projects and engineering entries';
+        : 'Technical projects and engineering work';
       document.getElementById('sec-proj-desc').textContent = currentLang === 'es'
         ? 'Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para leer la explicación completa.'
-        : 'Detailed entries on my Bachelor’s Thesis and engineering projects developed at the University of Granada. Click on any post to read the full technical explanation.';
+        : 'Detailed posts covering my Bachelor’s Thesis and engineering projects developed at the University of Granada. Click any entry to read the full technical breakdown.';
 
       const container = document.getElementById('projects-container');
       const featured = PORTFOLIO_DATA.projects.filter(p => p.featured);
@@ -1127,7 +1393,7 @@
 
       featured.forEach(p => {
         html += `
-          <article class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 shadow-xs overflow-hidden">
+          <article class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 shadow-xs hover:shadow-md transition-all overflow-hidden">
             <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               <div class="lg:col-span-7 space-y-5">
@@ -1219,7 +1485,7 @@
           const btnHover = p.accent === 'crimson' ? 'hover:text-rose-600' : 'hover:text-sky-700';
 
           html += `
-            <article class="bg-white rounded-2xl border border-slate-200 border-t-4 ${borderTop} p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+            <article class="bg-white rounded-2xl border border-slate-200 border-t-4 ${borderTop} p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-all">
               <div class="space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <div class="inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}">
@@ -1287,6 +1553,7 @@
       const grid = document.getElementById('awards-grid');
       grid.innerHTML = PORTFOLIO_DATA.awards.map(a => {
         const isCrimson = a.accent === 'crimson';
+        const borderTop = isCrimson ? 'border-t-rose-600' : 'border-t-sky-600';
         const badgeStyle = isCrimson
           ? 'bg-rose-50 border-rose-200 text-rose-700'
           : 'bg-sky-50 border-sky-200 text-sky-700';
@@ -1294,7 +1561,7 @@
         const accentStroke = isCrimson ? '#E11D48' : '#0284C7';
 
         return `
-          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors">
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 border-t-4 ${borderTop} p-6 sm:p-8 flex flex-col justify-between hover:shadow-md transition-all">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <span class="px-2.5 py-1 rounded-md border font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}">
@@ -1470,51 +1737,706 @@
     }
 
     function openArticleModal(projectId) {
+      openArticleView(projectId);
+    }
+
+    function openArticleView(projectId) {
       const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
       if (!project) return;
 
-      document.getElementById('article-modal-date').textContent = project.date || '';
-      document.getElementById('article-modal-readtime').textContent = project.readTime ? project.readTime[currentLang] : '';
-      document.getElementById('article-modal-badge').textContent = project.badge[currentLang];
-      document.getElementById('article-modal-title').textContent = project.title[currentLang];
+      activeArticleId = projectId;
+      document.getElementById('portfolio-main-view').classList.add('hidden');
+      document.getElementById('article-full-view').classList.remove('hidden');
 
-      const imgWrap = document.getElementById('article-modal-image-wrap');
-      const imgEl = document.getElementById('article-modal-image');
-      if (project.coverImage) {
-        imgEl.src = project.coverImage;
-        imgEl.alt = project.title[currentLang];
-        imgWrap.classList.remove('hidden');
+      renderNavigation();
+      renderArticleFullView(projectId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeArticleView(scrollToProjects = true) {
+      activeArticleId = null;
+      document.getElementById('article-full-view').classList.add('hidden');
+      document.getElementById('portfolio-main-view').classList.remove('hidden');
+      renderNavigation();
+
+      if (scrollToProjects) {
+        const projSec = document.getElementById('proyectos');
+        if (projSec) {
+          projSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    function renderArticleSchematicWidget() {
+      const nodesContainer = document.getElementById('article-schematic-nodes');
+      if (!nodesContainer) return;
+      const nodes = PORTFOLIO_DATA.schematicNodes;
+
+      nodesContainer.innerHTML = nodes.map((node, index) => {
+        const isActive = node.id === selectedNodeId;
+        return `
+          <div onclick="selectSchematicNode('${node.id}')" class="schematic-node p-3.5 rounded-xl border ${isActive ? 'border-rose-500 bg-rose-50/60 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'} flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center ${isActive ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                0${index + 1}
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm text-slate-900">${node.title[currentLang]}</div>
+                <div class="font-mono text-[11px] text-slate-500">${node.short[currentLang]}</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ${isActive ? 'text-rose-600 font-semibold' : 'text-slate-400'}">
+              ${isActive ? '●' : '→'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const activeNode = nodes.find(n => n.id === selectedNodeId) || nodes[0];
+      document.getElementById('article-sch-code').textContent = activeNode.code;
+      document.getElementById('article-sch-title').textContent = activeNode.title[currentLang];
+      document.getElementById('article-sch-desc').textContent = activeNode.specs[currentLang];
+      document.getElementById('article-sch-tags').innerHTML = activeNode.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-700">${tag}</span>
+      `).join('');
+    }
+
+    function selectRailMode(mode, defaultAxle = null) {
+      selectedRailMode = mode;
+      if (defaultAxle !== null) {
+        selectedAxleNum = defaultAxle;
+      }
+      renderRailVibrationChart();
+    }
+
+    function selectRailAxle(axleNum) {
+      selectedAxleNum = axleNum;
+      if (axleNum <= 4) {
+        selectedRailMode = 'double-bogie';
+      } else if (axleNum === 15) {
+        selectedRailMode = 'wheel-flat';
       } else {
-        imgWrap.classList.add('hidden');
+        selectedRailMode = 'single-bogie';
+      }
+      renderRailVibrationChart();
+    }
+
+    function renderRailVibrationChart() {
+      const isEs = currentLang === 'es';
+
+      // Datos reales característicos de los 16 ejes del convoy (posición temporal t en s, amplitud pico UMP y comercial)
+      // Ejes 1-2 y 3-4: Bogies de eje doble (pulsos muy próximos de alta amplitud)
+      // Ejes 5-14 y 16: Bogies de eje simple / ejes espaciados nominales
+      // Eje 15: Rueda deformada (sobrepico notable en amplitud respecto al nominal)
+      const axlesData = [
+        { num: 1,  t: 0.14, posAmp: 3.82, negAmp: -5.25, type: 'double-bogie', defect: false },
+        { num: 2,  t: 0.21, posAmp: 3.88, negAmp: -4.55, type: 'double-bogie', defect: false },
+        { num: 3,  t: 0.41, posAmp: 3.52, negAmp: -5.30, type: 'double-bogie', defect: false },
+        { num: 4,  t: 0.48, posAmp: 3.74, negAmp: -4.45, type: 'double-bogie', defect: false },
+        { num: 5,  t: 0.68, posAmp: 2.28, negAmp: -3.12, type: 'single-bogie', defect: false },
+        { num: 6,  t: 0.93, posAmp: 3.14, negAmp: -4.60, type: 'single-bogie', defect: false },
+        { num: 7,  t: 1.25, posAmp: 2.84, negAmp: -4.08, type: 'single-bogie', defect: false },
+        { num: 8,  t: 1.56, posAmp: 2.85, negAmp: -4.12, type: 'single-bogie', defect: false },
+        { num: 9,  t: 1.88, posAmp: 2.85, negAmp: -4.10, type: 'single-bogie', defect: false },
+        { num: 10, t: 2.19, posAmp: 2.86, negAmp: -4.10, type: 'single-bogie', defect: false },
+        { num: 11, t: 2.51, posAmp: 3.04, negAmp: -4.38, type: 'single-bogie', defect: false },
+        { num: 12, t: 2.82, posAmp: 3.02, negAmp: -4.40, type: 'single-bogie', defect: false },
+        { num: 13, t: 3.14, posAmp: 3.01, negAmp: -4.38, type: 'single-bogie', defect: false },
+        { num: 14, t: 3.45, posAmp: 3.02, negAmp: -4.36, type: 'single-bogie', defect: false },
+        { num: 15, t: 3.76, posAmp: 3.42, negAmp: -4.92, type: 'wheel-flat',   defect: true  },
+        { num: 16, t: 3.99, posAmp: 2.25, negAmp: -3.02, type: 'single-bogie', defect: false }
+      ];
+
+      document.getElementById('vib-chart-eyebrow').textContent = isEs
+        ? 'RESULTADOS UMP · MONITORIZACIÓN FERROVIARIA'
+        : 'UMP RESULTS · RAILWAY MONITORING';
+      document.getElementById('vib-chart-title').textContent = isEs
+        ? 'Detección de Ejes, Tipo de Bogie y Defecto en Rueda (16 Ejes)'
+        : 'Axle Counting, Bogie Classification & Wheel Defect Detection (16 Axles)';
+      document.getElementById('vib-chart-subtitle').textContent = isEs
+        ? 'Simulación real comparando la Unidad de Monitoreo Piezoeléctrico (UMP) frente a un dispositivo comercial. Pulsa en cada filtro o eje para inspeccionar.'
+        : 'Real simulation comparing the Piezoelectric Monitoring Unit (UMP) against a commercial sensor. Click any filter or axle to inspect.';
+      document.getElementById('legend-ump').textContent = isEs
+        ? 'Unidad de Monitoreo Piezoeléctrico (UMP)'
+        : 'Piezoelectric Monitoring Unit (UMP)';
+      document.getElementById('legend-commercial').textContent = isEs
+        ? 'Dispositivo comercial'
+        : 'Commercial device';
+
+      document.getElementById('vib-chart-metrics').innerHTML = `
+        <div class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-mono text-xs">
+          <span class="text-slate-500">${isEs ? 'Ejes:' : 'Axles:'}</span>
+          <strong class="text-slate-900">16</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 font-mono text-xs">
+          <span class="text-slate-500">${isEs ? 'Bogies:' : 'Bogies:'}</span>
+          <strong class="text-sky-700">${isEs ? 'Doble + Simple' : 'Double + Single'}</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 font-mono text-xs">
+          <span class="text-slate-500">${isEs ? 'Alerta:' : 'Alert:'}</span>
+          <strong class="text-rose-700">${isEs ? 'Rueda deformada (Eje 15)' : 'Deformed wheel (Axle 15)'}</strong>
+        </div>
+      `;
+
+      // Tabs de diagnóstico
+      const tabs = [
+        { id: 'all', axle: 15, label: isEs ? 'Vista completa (16 ejes)' : 'Full convoy (16 axles)' },
+        { id: 'double-bogie', axle: 2, label: isEs ? 'Bogie de eje doble (1–4)' : 'Double-axle bogie (1–4)' },
+        { id: 'single-bogie', axle: 8, label: isEs ? 'Bogie de eje simple (5–14)' : 'Single-axle bogie (5–14)' },
+        { id: 'wheel-flat', axle: 15, label: isEs ? 'Rueda deformada (Eje 15)' : 'Deformed wheel (Axle 15)' }
+      ];
+
+      document.getElementById('rail-diagnostic-tabs').innerHTML = tabs.map(t => {
+        const active = selectedRailMode === t.id;
+        return `
+          <button onclick="selectRailMode('${t.id}', ${t.axle})" class="px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-all border ${active ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-300 hover:text-rose-600'}">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      // Esquema SVG superior del tren de 4 coches y sus 16 ejes interactivos
+      const trainW = 760, trainH = 74;
+      const tPadL = 44, tPadR = 16;
+      const tPlotW = trainW - tPadL - tPadR;
+      const mapTrainX = (t) => tPadL + (t / 4.2) * tPlotW;
+
+      const coaches = [
+        { x1: mapTrainX(0.08), x2: mapTrainX(0.54), nose: true },
+        { x1: mapTrainX(0.62), x2: mapTrainX(1.64), nose: false },
+        { x1: mapTrainX(1.80), x2: mapTrainX(2.90), nose: false },
+        { x1: mapTrainX(3.06), x2: mapTrainX(4.06), nose: false }
+      ];
+
+      const coachesSVG = coaches.map(c => {
+        const w = c.x2 - c.x1;
+        if (c.nose) {
+          return `
+            <path d="M ${c.x1 + 14} 12 L ${c.x2} 12 L ${c.x2} 34 L ${c.x1} 34 Q ${c.x1 + 2} 16 ${c.x1 + 14} 12 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+            <line x1="${c.x1 + 3}" y1="28" x2="${c.x2}" y2="28" stroke="#E11D48" stroke-width="2"/>
+            <rect x="${c.x1 + 18}" y="17" width="${Math.max(10, w - 26)}" height="7" rx="2" fill="#E2E8F0"/>
+          `;
+        }
+        return `
+          <rect x="${c.x1}" y="12" width="${w}" height="22" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="${c.x1}" y1="28" x2="${c.x2}" y2="28" stroke="#E11D48" stroke-width="2"/>
+          <rect x="${c.x1 + 10}" y="17" width="${Math.max(12, w - 20)}" height="7" rx="2" fill="#E2E8F0"/>
+        `;
+      }).join('');
+
+      const wheelsSVG = axlesData.map(a => {
+        const cx = mapTrainX(a.t);
+        const isSelected = a.num === selectedAxleNum;
+        const isHighlightedMode =
+          selectedRailMode === 'all' ||
+          (selectedRailMode === 'double-bogie' && a.type === 'double-bogie') ||
+          (selectedRailMode === 'single-bogie' && a.type === 'single-bogie') ||
+          (selectedRailMode === 'wheel-flat' && a.defect);
+
+        const wheelFill = a.defect ? '#E11D48' : (isSelected ? '#0284C7' : (isHighlightedMode ? '#334155' : '#CBD5E1'));
+        const textFill = a.defect ? '#E11D48' : (isSelected ? '#0284C7' : '#475569');
+
+        return `
+          <g class="cursor-pointer" onclick="selectRailAxle(${a.num})">
+            <circle cx="${cx.toFixed(1)}" cy="37" r="${isSelected ? '5.2' : '4'}" fill="${wheelFill}" stroke="#FFFFFF" stroke-width="1.2"/>
+            ${a.defect ? `<circle cx="${cx.toFixed(1)}" cy="37" r="8" fill="none" stroke="#E11D48" stroke-width="1.3" stroke-dasharray="2 2"/>` : ''}
+            <text x="${cx.toFixed(1)}" y="56" text-anchor="middle" fill="${textFill}" font-family="JetBrains Mono, monospace" font-size="${isSelected || a.defect ? '10.5' : '9.5'}" font-weight="${isSelected || a.defect ? '700' : '500'}">${a.num}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('rail-train-schematic').innerHTML = `
+        <div class="flex items-center justify-between mb-1 px-1">
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            ${isEs ? 'CONTEO DE EJES DETECTADOS (PULSA UN EJE PARA INSPECCIONAR)' : 'DETECTED AXLE COUNT (CLICK ANY AXLE TO INSPECT)'}
+          </span>
+          <span class="font-mono text-[10px] font-semibold text-rose-600">
+            ${isEs ? 'N° de ejes: 1 → 16' : 'Axle #1 → #16'}
+          </span>
+        </div>
+        <svg viewBox="0 0 ${trainW} ${trainH}" class="w-full min-w-[540px] h-auto block">
+          <line x1="${tPadL - 10}" y1="42" x2="${trainW - tPadR + 6}" y2="42" stroke="#CBD5E1" stroke-width="2"/>
+          ${coachesSVG}
+          ${wheelsSVG}
+        </svg>
+      `;
+
+      // Generación de la forma de onda física determinista (UMP rojo vs Comercial azul)
+      function evalSignalsAt(t) {
+        let ump = 0;
+        let comm = 0;
+        for (let i = 0; i < axlesData.length; i++) {
+          const a = axlesData[i];
+          const dt = t - a.t;
+          if (dt >= -0.045 && dt <= 0.22) {
+            // Pulso UMP (rojo): pico negativo rápido + rebote positivo con decaimiento exponencial
+            if (dt < 0) {
+              const u = (dt + 0.045) / 0.045;
+              ump += a.negAmp * Math.pow(Math.sin(u * Math.PI * 0.5), 1.7);
+            } else {
+              const decay = Math.exp(-dt * 28);
+              const wave = Math.sin(dt * 85);
+              ump += (dt < 0.036 ? a.posAmp * Math.sin((dt / 0.036) * Math.PI * 0.78) : a.posAmp * 0.65 * decay * (0.6 + 0.4 * Math.cos(dt * 120)));
+            }
+
+            // Pulso Dispositivo comercial (azul): ligeramente retardado (+0.016s) y amortiguado (~72% amplitud)
+            const dtC = dt - 0.015;
+            if (dtC >= -0.04 && dtC <= 0.24) {
+              if (dtC < 0) {
+                const uC = (dtC + 0.04) / 0.04;
+                comm += (a.negAmp * 0.73) * Math.pow(Math.sin(uC * Math.PI * 0.5), 1.6);
+              } else {
+                const decayC = Math.exp(-dtC * 21);
+                comm += (dtC < 0.042 ? (a.posAmp * 0.72) * Math.sin((dtC / 0.042) * Math.PI * 0.76) : (a.posAmp * 0.52) * decayC);
+              }
+            }
+          }
+        }
+        // Micro-vibración de carril determinista (sin aleatoriedad para que sea siempre fiel)
+        const railNoise = 0.035 * Math.sin(t * 210) + 0.02 * Math.cos(t * 340);
+        return { ump: ump + railNoise, comm: comm + railNoise * 0.4 };
       }
 
-      const paragraphs = (project.article && project.article[currentLang]) ? project.article[currentLang] : [project.summary[currentLang]];
-      document.getElementById('article-modal-body').innerHTML = paragraphs.map(text => `<p>${text}</p>`).join('');
+      const vW = 760, vH = 260, padL = 44, padR = 16, padT = 22, padB = 34;
+      const plotW = vW - padL - padR;
+      const plotH = vH - padT - padB;
+      const tMax = 4.2;
+      const yMin = -6.0, yMax = 4.5;
 
-      document.getElementById('article-modal-keys-heading').textContent = currentLang === 'es'
-        ? 'Puntos clave del desarrollo'
-        : 'Key engineering highlights';
+      const mapX = (t) => padL + (t / tMax) * plotW;
+      const mapY = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
 
-      document.getElementById('article-modal-highlights').innerHTML = project.highlights[currentLang].map(item => `
-        <li class="flex items-start gap-2.5 text-sm text-slate-700">
+      const totalSteps = 560;
+      const ptsUmp = [];
+      const ptsComm = [];
+      for (let s = 0; s <= totalSteps; s++) {
+        const t = (s / totalSteps) * tMax;
+        const { ump, comm } = evalSignalsAt(t);
+        ptsUmp.push(`${mapX(t).toFixed(1)},${mapY(ump).toFixed(1)}`);
+        ptsComm.push(`${mapX(t).toFixed(1)},${mapY(comm).toFixed(1)}`);
+      }
+
+      // Bandas de resaltado según el modo diagnóstico activo
+      let highlightZonesSVG = '';
+      if (selectedRailMode === 'double-bogie' || selectedRailMode === 'all') {
+        const x1 = mapTrainX(0.06), x2 = mapTrainX(0.55);
+        highlightZonesSVG += `
+          <rect x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${plotH}" rx="6" fill="#0284C7" fill-opacity="${selectedRailMode === 'double-bogie' ? '0.11' : '0.04'}" stroke="#0284C7" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+          <text x="${((x1 + x2) / 2).toFixed(1)}" y="${padT + 13}" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">${isEs ? 'BOGIE DOBLE' : 'DOUBLE BOGIE'}</text>
+        `;
+      }
+      if (selectedRailMode === 'single-bogie' || selectedRailMode === 'all') {
+        const x1 = mapTrainX(1.15), x2 = mapTrainX(1.98);
+        highlightZonesSVG += `
+          <rect x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${plotH}" rx="6" fill="#0F766E" fill-opacity="${selectedRailMode === 'single-bogie' ? '0.11' : '0.04'}" stroke="#0F766E" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+          <text x="${((x1 + x2) / 2).toFixed(1)}" y="${padT + 13}" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">${isEs ? 'BOGIE EJE SIMPLE' : 'SINGLE-AXLE BOGIE'}</text>
+        `;
+      }
+      // Marcador permanente de anomalía en Eje 15 (Rueda deformada)
+      const x15 = mapTrainX(3.76);
+      const y15Peak = mapY(3.42);
+      const yNominal = mapY(3.02);
+      highlightZonesSVG += `
+        <rect x="${(x15 - 18).toFixed(1)}" y="${padT}" width="36" height="${plotH}" rx="6" fill="#E11D48" fill-opacity="${selectedRailMode === 'wheel-flat' ? '0.13' : '0.06'}" stroke="#E11D48" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+        <line x1="${(x15 - 45).toFixed(1)}" y1="${yNominal.toFixed(1)}" x2="${(x15 + 16).toFixed(1)}" y2="${yNominal.toFixed(1)}" stroke="#0F172A" stroke-width="1" stroke-dasharray="2 2"/>
+        <line x1="${(x15 - 14).toFixed(1)}" y1="${y15Peak.toFixed(1)}" x2="${(x15 + 16).toFixed(1)}" y2="${y15Peak.toFixed(1)}" stroke="#E11D48" stroke-width="1.3"/>
+        <text x="${(x15 - 4).toFixed(1)}" y="${(y15Peak - 6).toFixed(1)}" text-anchor="middle" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">${isEs ? 'RUEDA DEFORMADA' : 'WHEEL FLAT'}</text>
+      `;
+
+      const yGridTicks = [4, 2, 0, -2, -4].map(val => {
+        const y = mapY(val).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${vW - padR}" y2="${y}" stroke="${val === 0 ? '#64748B' : '#E2E8F0'}" stroke-width="${val === 0 ? '1.3' : '1'}" ${val === 0 ? '' : 'stroke-dasharray="4 4"'} />
+          <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">${val}</text>
+        `;
+      }).join('');
+
+      const axleAxisMarkers = axlesData.map(a => {
+        const x = mapX(a.t).toFixed(1);
+        const isSel = a.num === selectedAxleNum;
+        return `
+          <g class="cursor-pointer" onclick="selectRailAxle(${a.num})">
+            <line x1="${x}" y1="${vH - padB}" x2="${x}" y2="${vH - padB + 4}" stroke="${a.defect ? '#E11D48' : '#94A3B8'}" stroke-width="1.2"/>
+            <text x="${x}" y="${vH - 10}" text-anchor="middle" fill="${a.defect ? '#E11D48' : (isSel ? '#0284C7' : '#475569')}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="${a.defect || isSel ? '700' : '500'}">${a.num}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('vib-chart-svg-wrap').innerHTML = `
+        <svg viewBox="0 0 ${vW} ${vH}" class="w-full min-w-[540px] h-auto block" role="img" aria-label="Resultados UMP 16 ejes">
+          ${yGridTicks}
+          ${highlightZonesSVG}
+          <polyline fill="none" stroke="#0284C7" stroke-width="1.75" stroke-opacity="0.9" points="${ptsComm.join(' ')}" />
+          <polyline fill="none" stroke="#E11D48" stroke-width="1.9" points="${ptsUmp.join(' ')}" />
+          ${axleAxisMarkers}
+        </svg>
+      `;
+
+      // Panel inferior de diagnóstico detallado + zoom de onda del modo seleccionado
+      const diagnosisContent = {
+        'all': {
+          badge: isEs ? 'ANÁLISIS INTEGRAL DEL CONVOY · 16 EJES' : 'FULL CONVOY ANALYSIS · 16 AXLES',
+          title: isEs ? 'Identificación completa de composición, bogies y estado de rodadura' : 'Complete identification of train composition, bogies & wheel health',
+          desc: isEs
+            ? 'Cada impacto rueda-carril genera un pulso piezoeléctrico característico. Contando los picos se determina con exactitud el número total de ejes (16), su agrupación temporal distingue bogies dobles frente a simples, y el análisis de amplitud detecta el impacto anómalo de una rueda deformada en el eje 15.'
+            : 'Each wheel-rail impact generates a distinct piezoelectric pulse. Peak counting determines the exact axle count (16), temporal grouping separates double vs. single bogies, and amplitude thresholding isolates a deformed wheel impact on axle 15.',
+          stat1: { k: isEs ? 'Ejes detectados' : 'Detected axles', v: '16 / 16 (100%)' },
+          stat2: { k: isEs ? 'Sensibilidad UMP' : 'UMP Sensitivity', v: '+37% vs Comercial' }
+        },
+        'double-bogie': {
+          badge: isEs ? 'FIRMA DE BOGIE DE EJE DOBLE · EJES 1–2 Y 3–4' : 'DOUBLE-AXLE BOGIE SIGNATURE · AXLES 1–2 & 3–4',
+          title: isEs ? 'Doble pulso acoplado de alta energía en cabeza tractora' : 'Coupled high-energy double pulse in lead power car',
+          desc: isEs
+            ? 'La corta distancia entre ejes dentro de un bogie doble produce dos pares de pulsos muy próximos (Ejes 1–2 y 3–4) con mayor amplitud por el peso de la cabeza tractora. La UMP resuelve ambos picos sin solapamiento gracias a su rápida respuesta dinámica.'
+            : 'Short wheelbase spacing within a double bogie produces two closely spaced pulse pairs (Axles 1–2 and 3–4) with higher amplitude due to locomotive weight. The UMP resolves both peaks cleanly thanks to its fast dynamic response.',
+          stat1: { k: isEs ? 'Intervalo entre ejes' : 'Inter-axle interval', v: '~70 ms' },
+          stat2: { k: isEs ? 'Pico UMP / Comercial' : 'UMP / Comm. Peak', v: '3.88 V / 2.81 V' }
+        },
+        'single-bogie': {
+          badge: isEs ? 'FIRMA DE BOGIE DE EJE SIMPLE · EJES 5–14 Y 16' : 'SINGLE-AXLE BOGIE SIGNATURE · AXLES 5–14 & 16',
+          title: isEs ? 'Pulsos individuales espaciados con amplitud nominal constante' : 'Spaced individual pulses with consistent nominal amplitude',
+          desc: isEs
+            ? 'En los coches intermedios con ejes simples separados, cada paso de rueda genera un único pulso limpio con retorno completo a la línea base (0 V) y amplitud estable (~2.85–3.04 V en UMP), confirmando una rodadura sin defectos.'
+            : 'Across intermediate coaches with spaced single axles, each wheel pass produces a clean isolated pulse returning to baseline (0 V) with steady amplitude (~2.85–3.04 V on UMP), confirming healthy wheel tread condition.',
+          stat1: { k: isEs ? 'Amplitud nominal UMP' : 'Nominal UMP amp.', v: '2.85 – 3.04 V' },
+          stat2: { k: isEs ? 'Estado de rodadura' : 'Wheel condition', v: isEs ? 'Nominal / Sin defecto' : 'Nominal / Healthy' }
+        },
+        'wheel-flat': {
+          badge: isEs ? 'DIAGNÓSTICO DE DEFECTO · EJE N° 15' : 'DEFECT DIAGNOSIS · AXLE #15',
+          title: isEs ? 'Detección de rueda deformada (plano de rueda) por sobrepico' : 'Deformed wheel (wheel flat) detection via amplitude spike',
+          desc: isEs
+            ? 'En el eje 15 la señal de la UMP alcanza un sobrepico de +3.42 V (-4.92 V negativo), superando en más de un 13 % la envolvente nominal de los ejes adyacentes (3.02 V). Este impacto periódico delata una deformación localizada en la banda de rodadura.'
+            : 'On axle 15, the UMP signal reaches a +3.42 V spike (-4.92 V negative), exceeding the nominal envelope of adjacent axles (3.02 V) by over 13%. This periodic impact reveals a localized flat spot on the wheel tread.',
+          stat1: { k: isEs ? 'Sobrepico Eje 15' : 'Axle 15 Spike', v: '+3.42 V (+13.2%)' },
+          stat2: { k: isEs ? 'Diagnóstico automático' : 'Automated diagnosis', v: isEs ? 'Rueda deformada' : 'Deformed wheel' }
+        }
+      };
+
+      const info = diagnosisContent[selectedRailMode] || diagnosisContent['all'];
+
+      // Mini-gráfica de zoom alrededor del eje seleccionado
+      const focusAxle = axlesData.find(a => a.num === selectedAxleNum) || axlesData[14];
+      const zSpan = selectedRailMode === 'double-bogie' ? 0.24 : 0.16;
+      const zStart = Math.max(0, focusAxle.t - zSpan * 0.45);
+      const zEnd = Math.min(tMax, focusAxle.t + zSpan * 0.75);
+      const zW = 280, zH = 135;
+      const zPtsUmp = [], zPtsComm = [];
+      for (let i = 0; i <= 120; i++) {
+        const t = zStart + (i / 120) * (zEnd - zStart);
+        const { ump, comm } = evalSignalsAt(t);
+        const zx = (14 + (i / 120) * (zW - 28)).toFixed(1);
+        const zyU = (16 + ((4.3 - ump) / 10.2) * (zH - 30)).toFixed(1);
+        const zyC = (16 + ((4.3 - comm) / 10.2) * (zH - 30)).toFixed(1);
+        zPtsUmp.push(`${zx},${zyU}`);
+        zPtsComm.push(`${zx},${zyC}`);
+      }
+      const zZeroY = (16 + (4.3 / 10.2) * (zH - 30)).toFixed(1);
+
+      document.getElementById('rail-diagnosis-panel').innerHTML = `
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center px-2.5 py-1 rounded-md ${selectedRailMode === 'wheel-flat' ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-sky-100 text-sky-800 border border-sky-200'} font-mono text-[10px] font-semibold uppercase tracking-wider">
+            ${info.badge}
+          </div>
+          <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">${info.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${info.desc}</p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <div class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-xs">
+              <span class="text-slate-400">${info.stat1.k}:</span> <strong class="text-slate-900">${info.stat1.v}</strong>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-xs">
+              <span class="text-slate-400">${info.stat2.k}:</span> <strong class="${selectedRailMode === 'wheel-flat' ? 'text-rose-600' : 'text-sky-700'}">${info.stat2.v}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-3">
+          <div class="flex items-center justify-between mb-1.5 px-1">
+            <span class="font-mono text-[10px] font-semibold text-slate-500 uppercase">
+              ${isEs ? `ZOOM FIRMA DE ONDA · EJE ${focusAxle.num}` : `WAVEFORM ZOOM · AXLE #${focusAxle.num}`}
+            </span>
+            <span class="font-mono text-[10px] font-semibold ${focusAxle.defect ? 'text-rose-600' : 'text-sky-600'}">
+              ${focusAxle.posAmp.toFixed(2)} V
+            </span>
+          </div>
+          <svg viewBox="0 0 ${zW} ${zH}" class="w-full h-auto block bg-[#F8FAFC] rounded-lg border border-slate-100">
+            <line x1="12" y1="${zZeroY}" x2="${zW - 12}" y2="${zZeroY}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+            <polyline fill="none" stroke="#0284C7" stroke-width="1.8" points="${zPtsComm.join(' ')}"/>
+            <polyline fill="none" stroke="#E11D48" stroke-width="2" points="${zPtsUmp.join(' ')}"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderTelemetryCharts() {
+      renderRailVibrationChart();
+      const isEs = currentLang === 'es';
+
+      // --- 2. GENERACIÓN ALEATORIA DE HISTÓRICO DE TEMPERATURA Y HUMEDAD (24H) ---
+      const hours = 24;
+      const baseTemp = 19 + Math.random() * 6; // Entre 19°C y 25°C
+      const tempSwing = 4 + Math.random() * 4.5;
+      const baseHum = 48 + Math.random() * 18; // Entre 48% y 66%
+      const humSwing = 10 + Math.random() * 12;
+      const phaseShift = Math.random() * 1.4;
+
+      const envData = [];
+      for (let h = 0; h < hours; h++) {
+        const hourStr = `${String(h).padStart(2, '0')}:00`;
+        // Ciclo térmico diario realista con ruido aleatorio
+        const cycle = Math.sin(((h - 8) / 24) * Math.PI * 2 + phaseShift);
+        const temp = Number((baseTemp + tempSwing * cycle + (Math.random() - 0.5) * 1.1).toFixed(1));
+        // La humedad suele ser inversamente proporcional a la temperatura
+        const hum = Number(Math.min(95, Math.max(22, baseHum - humSwing * cycle + (Math.random() - 0.5) * 3.5)).toFixed(1));
+        envData.push({ hour: hourStr, temp, hum });
+      }
+
+      const avgTemp = (envData.reduce((acc, d) => acc + d.temp, 0) / hours).toFixed(1);
+      const avgHum = (envData.reduce((acc, d) => acc + d.hum, 0) / hours).toFixed(1);
+
+      document.getElementById('env-chart-eyebrow').textContent = isEs
+        ? 'HISTÓRICO AMBIENTAL · 24 HORAS'
+        : 'ENVIRONMENTAL LOG · 24 HOURS';
+      document.getElementById('env-chart-title').textContent = isEs
+        ? 'Histórico de Temperatura (°C) y Humedad Relativa (%)'
+        : 'Temperature (°C) & Relative Humidity (%) History';
+      document.getElementById('env-chart-subtitle').textContent = isEs
+        ? 'Serie temporal regenerada en cada apertura · Pasa el cursor sobre cualquier punto para ver el registro'
+        : 'Time-series regenerated on every open · Hover over any data point to inspect reading';
+      document.getElementById('env-legend-temp').textContent = isEs ? 'Temperatura (°C)' : 'Temperature (°C)';
+      document.getElementById('env-legend-hum').textContent = isEs ? 'Humedad Relativa (%)' : 'Relative Humidity (%)';
+
+      const latest = envData[envData.length - 1];
+      document.getElementById('env-chart-hover-readout').textContent = `${latest.hour} → ${latest.temp} °C · ${latest.hum} %HR`;
+
+      document.getElementById('env-chart-metrics').innerHTML = `
+        <div class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 font-mono text-xs">
+          <span class="text-slate-500">${isEs ? 'Media T:' : 'Avg T:'}</span>
+          <strong class="text-rose-700">${avgTemp} °C</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 font-mono text-xs">
+          <span class="text-slate-500">${isEs ? 'Media HR:' : 'Avg RH:'}</span>
+          <strong class="text-sky-700">${avgHum} %</strong>
+        </div>
+      `;
+
+      const eW = 760, eH = 240, ePadL = 44, ePadR = 44, ePadT = 20, ePadB = 30;
+      const ePlotW = eW - ePadL - ePadR;
+      const ePlotH = eH - ePadT - ePadB;
+
+      const minT = 10, maxT = 40;
+      const minH = 15, maxH = 95;
+
+      const getEnvX = (idx) => ePadL + (idx / (hours - 1)) * ePlotW;
+      const getTempY = (t) => ePadT + ePlotH - ((t - minT) / (maxT - minT)) * ePlotH;
+      const getHumY = (h) => ePadT + ePlotH - ((h - minH) / (maxH - minH)) * ePlotH;
+
+      const tempPoints = envData.map((d, i) => `${getEnvX(i).toFixed(1)},${getTempY(d.temp).toFixed(1)}`).join(' ');
+      const humPoints = envData.map((d, i) => `${getEnvX(i).toFixed(1)},${getHumY(d.hum).toFixed(1)}`).join(' ');
+      const humArea = `${ePadL},${ePadT + ePlotH} ${humPoints} ${ePadL + ePlotW},${ePadT + ePlotH}`;
+
+      const envGrid = [0, 0.25, 0.5, 0.75, 1].map(frac => {
+        const y = (ePadT + ePlotH - frac * ePlotH).toFixed(1);
+        const tLabel = Math.round(minT + frac * (maxT - minT));
+        const hLabel = Math.round(minH + frac * (maxH - minH));
+        return `
+          <line x1="${ePadL}" y1="${y}" x2="${eW - ePadR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="${ePadL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#E11D48" font-family="JetBrains Mono, monospace" font-size="10">${tLabel}°</text>
+          <text x="${eW - ePadR + 8}" y="${Number(y) + 3.5}" text-anchor="start" fill="#0284C7" font-family="JetBrains Mono, monospace" font-size="10">${hLabel}%</text>
+        `;
+      }).join('');
+
+      const envXLabels = envData.map((d, i) => {
+        if (i % 3 !== 0 && i !== hours - 1) return '';
+        const x = getEnvX(i).toFixed(1);
+        return `<text x="${x}" y="${eH - 8}" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">${d.hour}</text>`;
+      }).join('');
+
+      const envInteractiveNodes = envData.map((d, i) => {
+        const cx = getEnvX(i).toFixed(1);
+        const cyT = getTempY(d.temp).toFixed(1);
+        const cyH = getHumY(d.hum).toFixed(1);
+        return `
+          <g class="cursor-pointer" onmouseenter="document.getElementById('env-chart-hover-readout').textContent='${d.hour} → ${d.temp} °C · ${d.hum} %HR'">
+            <rect x="${Number(cx) - 12}" y="${ePadT}" width="24" height="${ePlotH}" fill="transparent" />
+            <circle cx="${cx}" cy="${cyH}" r="3.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.2" />
+            <circle cx="${cx}" cy="${cyT}" r="3.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.2" />
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('env-chart-svg-wrap').innerHTML = `
+        <svg viewBox="0 0 ${eW} ${eH}" class="w-full h-auto block" role="img" aria-label="Histórico de temperatura y humedad">
+          <defs>
+            <linearGradient id="humAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#0284C7" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${envGrid}
+          ${envXLabels}
+          <polygon points="${humArea}" fill="url(#humAreaGrad)" />
+          <polyline fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 3" points="${humPoints}" />
+          <polyline fill="none" stroke="#E11D48" stroke-width="2.4" points="${tempPoints}" />
+          ${envInteractiveNodes}
+        </svg>
+      `;
+    }
+
+    function renderArticleFullView(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('article-back-label').textContent = currentLang === 'es'
+        ? 'Volver a TFG y Proyectos'
+        : 'Back to Thesis & Projects';
+      document.getElementById('article-bottom-back').textContent = currentLang === 'es'
+        ? 'Volver a todos los proyectos'
+        : 'Back to all projects';
+
+      document.getElementById('article-view-date').textContent = project.date || '';
+      document.getElementById('article-view-readtime').textContent = project.readTime ? project.readTime[currentLang] : '';
+      document.getElementById('article-view-badge').textContent = project.badge[currentLang];
+
+      const gradeEl = document.getElementById('article-view-grade');
+      if (project.gradeBadge) {
+        gradeEl.textContent = project.gradeBadge[currentLang];
+        gradeEl.classList.remove('hidden');
+      } else {
+        gradeEl.classList.add('hidden');
+      }
+
+      document.getElementById('article-view-title').textContent = project.title[currentLang];
+      document.getElementById('article-view-summary').textContent = project.summary[currentLang];
+
+      document.getElementById('article-view-tags').innerHTML = project.tags.map(tag => `
+        <span class="px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 font-mono text-xs font-medium">${tag}</span>
+      `).join('');
+
+      const coverEl = document.getElementById('article-view-cover');
+      if (project.coverImage) {
+        coverEl.src = project.coverImage;
+        coverEl.alt = project.title[currentLang];
+      }
+
+      // Indicadores del proyecto
+      const stats = project.projectStats || [];
+      document.getElementById('article-view-stats').innerHTML = stats.map(s => `
+        <div class="py-6 px-4 sm:px-6">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">${s.value}</div>
+          <div class="font-semibold text-xs sm:text-sm text-slate-800 mt-1">${s.label[currentLang]}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${s.sub[currentLang]}</div>
+        </div>
+      `).join('');
+
+      // Secciones modulares visuales
+      const sections = project.sections || [];
+      document.getElementById('article-toc-heading').textContent = currentLang === 'es'
+        ? 'SECCIONES DEL PROYECTO'
+        : 'PROJECT SECTIONS';
+
+      document.getElementById('article-toc-list').innerHTML = sections.map(sec => `
+        <a href="#sec-${sec.id}" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition-colors">
+          ${sec.title[currentLang]}
+        </a>
+      `).join('');
+
+      // Otros proyectos para navegar directamente
+      document.getElementById('article-other-heading').textContent = currentLang === 'es'
+        ? 'OTROS PROYECTOS'
+        : 'OTHER PROJECTS';
+
+      document.getElementById('article-other-list').innerHTML = PORTFOLIO_DATA.projects
+        .filter(p => p.id !== projectId)
+        .map(other => `
+          <button onclick="openArticleView('${other.id}')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/40 transition-all group">
+            <div class="font-mono text-[10px] text-slate-400 uppercase">${other.date}</div>
+            <div class="font-display font-bold text-xs text-slate-800 group-hover:text-rose-600 line-clamp-2 mt-0.5">
+              ${other.title[currentLang]}
+            </div>
+          </button>
+        `).join('');
+
+      // Renderizado de cada bloque/sección visual
+      const articleBorderTop = project.accent === 'blue' ? 'border-t-sky-600' : 'border-t-rose-600';
+      const articleEyebrowColor = project.accent === 'blue' ? 'text-sky-700' : 'text-rose-600';
+      const articleBarColor = project.accent === 'blue' ? 'bg-sky-600' : 'bg-rose-600';
+
+      document.getElementById('article-sections-container').innerHTML = sections.map(sec => `
+        <div id="sec-${sec.id}" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 border-t-4 ${articleBorderTop} p-6 sm:p-9 shadow-xs space-y-5">
+          <div class="pb-4 border-b border-slate-100">
+            <div class="inline-flex items-center gap-2 mb-2">
+              <span class="w-5 h-[2px] ${articleBarColor} inline-block"></span>
+              <span class="font-mono text-xs font-semibold tracking-[0.12em] ${articleEyebrowColor} uppercase">
+                ${sec.eyebrow[currentLang]}
+              </span>
+            </div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight leading-snug">
+              ${sec.title[currentLang]}
+            </h2>
+          </div>
+
+          <div class="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+            ${sec.paragraphs[currentLang].map(p => `<p>${p}</p>`).join('')}
+          </div>
+
+          ${sec.image ? `
+            <figure class="pt-2">
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <img src="${sec.image}" alt="${sec.title[currentLang]}" class="w-full max-h-[26rem] object-contain bg-white mx-auto" />
+              </div>
+              ${sec.imageCaption ? `
+                <figcaption class="mt-2.5 font-mono text-xs text-slate-500 text-center">
+                  ${sec.imageCaption[currentLang]}
+                </figcaption>
+              ` : ''}
+            </figure>
+          ` : ''}
+
+          ${sec.cards ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              ${sec.cards.map(c => `
+                <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-4">
+                  <div class="font-display font-bold text-sm text-slate-900">${c.title[currentLang]}</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${c.desc[currentLang]}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      // Widget interactivo de arquitectura (si el proyecto lo tiene)
+      const widgetEl = document.getElementById('article-interactive-widget');
+      if (project.hasInteractiveArchitecture) {
+        widgetEl.classList.remove('hidden');
+        document.getElementById('article-widget-title').textContent = currentLang === 'es'
+          ? 'Arquitectura por etapas del Multi-datalogger IoT'
+          : 'Stage-by-stage architecture of the IoT Multi-Datalogger';
+        renderArticleSchematicWidget();
+      } else {
+        widgetEl.classList.add('hidden');
+      }
+
+      // Panel dinámico de gráficas de telemetría (si el proyecto lo tiene)
+      const chartsEl = document.getElementById('article-telemetry-charts');
+      if (project.hasTelemetryCharts) {
+        chartsEl.classList.remove('hidden');
+        renderTelemetryCharts();
+      } else {
+        chartsEl.classList.add('hidden');
+      }
+
+      // Puntos clave finales
+      document.getElementById('article-keys-heading').textContent = currentLang === 'es'
+        ? 'Puntos clave y resultados obtenidos'
+        : 'Key engineering highlights & outcomes';
+
+      document.getElementById('article-view-highlights').innerHTML = project.highlights[currentLang].map(item => `
+        <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200/80">
           <span class="text-rose-600 font-mono font-bold mt-0.5">✓</span>
           <span>${item}</span>
         </li>
       `).join('');
-
-      document.getElementById('article-modal-tags').innerHTML = project.tags.map(tag => `
-        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-medium">${tag}</span>
-      `).join('');
-
-      const modal = document.getElementById('article-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeArticleModal() {
-      const modal = document.getElementById('article-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
     }
 
     function renderAll() {
