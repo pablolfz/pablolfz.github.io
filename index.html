@@ -44,7 +44,7 @@
         linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
     }
 
-    /* Transiciones suaves para bloques interactivos SVG */
+    /* Transiciones suaves para bloques interactivos */
     .schematic-node {
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
@@ -75,18 +75,18 @@
       profile: {
         name: "Pablo López",
         fullName: "Pablo López Fernández",
+        photoUrl: "foto.jpg", // <-- Asegúrate de subir tu foto con este nombre exacto al repositorio
+        photoCaption: {
+          es: "Pablo López Fernández · Ing. Electrónico Industrial",
+          en: "Pablo López Fernández · Industrial Electronic Eng."
+        },
         role: {
           es: "INGENIERO ELECTRÓNICO INDUSTRIAL",
           en: "INDUSTRIAL ELECTRONIC ENGINEER"
         },
-        university: {
-          es: "UNIVERSIDAD DE GRANADA",
-          en: "UNIVERSITY OF GRANADA"
-        },
         email: "pablo.lopez@ejemplo.es", // <-- Cambia por tu correo real
         linkedin: "https://www.linkedin.com", // <-- Pega aquí tu URL de LinkedIn
-        github: "https://github.com", // <-- Pega aquí tu URL de GitHub
-        location: "Granada, España"
+        github: "https://github.com/pablolfz"
       },
 
       navigation: {
@@ -101,7 +101,7 @@
           { id: "inicio", label: "HOME" },
           { id: "proyectos", label: "THESIS & PROJECTS" },
           { id: "premios", label: "AWARDS & HONORS" },
-          { id: "trayectoria", label: "BACKGROUND & SKILLS" },
+          { id: "trayectoria", label: "CAREER & SKILLS" },
           { id: "contacto", label: "CONTACT" }
         ]
       },
@@ -122,14 +122,14 @@
           titleStart: "Electronic design, ",
           titleHighlight: "embedded systems & IoT",
           titleEnd: " for industrial environments",
-          subtitle: "Industrial Electronic Engineering graduate from the University of Granada (UGR). Focused on multi-channel data acquisition, embedded firmware development, electronic instrumentation, and real-time remote telemetry.",
-          ctaPrimary: "Explore Awarded Thesis",
-          ctaSecondary: "View Honors & Awards",
+          subtitle: "Graduate in Industrial Electronic Engineering from the University of Granada (UGR). Focused on multi-channel data acquisition, embedded firmware development, electronic instrumentation, and real-time remote visualization.",
+          ctaPrimary: "Explore Award-Winning Thesis",
+          ctaSecondary: "View Awards & Honors",
           ctaGuide: "How to update this site"
         }
       },
 
-      /* Arquitectura interactiva del TFG en la cabecera */
+      /* Nodos interactivos de la arquitectura del TFG */
       schematicNodes: [
         {
           id: "sensors",
@@ -138,46 +138,46 @@
           short: { es: "Entradas analógicas y digitales", en: "Analog & digital inputs" },
           specs: {
             es: "Captación simultánea de múltiples canales físicos (temperatura, tensión, corriente, estado digital) con etapas de protección y filtrado frente a ruido industrial.",
-            en: "Simultaneous acquisition of multiple physical channels (temperature, voltage, current, digital status) with protection and filtering stages against industrial noise."
+            en: "Simultaneous acquisition of multiple physical channels (temperature, voltage, current, digital state) with protection and filtering stages against industrial noise."
           },
           tags: ["ADC Multicanal", "Acondicionamiento", "Sensórica"]
         },
         {
           id: "mcu",
           code: "STAGE 02 · CORE",
-          title: { es: "Unidad MCU & Datalogger", en: "MCU & Datalogger Core" },
+          title: { es: "Unidad MCU & Datalogger", en: "MCU & Datalogger Unit" },
           short: { es: "Muestreo, timestamp y buffer", en: "Sampling, timestamp & buffer" },
           specs: {
-            es: "Microcontrolador encargado del muestreo determinista, sellado temporal (RTC), almacenamiento local de respaldo (SD/Flash) y gestión energética.",
-            en: "Microcontroller handling deterministic sampling, real-time clock (RTC) timestamping, local backup storage (SD/Flash), and power management."
+            es: "Gestión determinista de tiempos de muestreo mediante microcontrolador, sellado temporal (RTC/NTP) y almacenamiento local seguro para evitar pérdida de datos.",
+            en: "Deterministic sampling interval management via microcontroller, time-stamping (RTC/NTP), and reliable local buffering to prevent data loss."
           },
-          tags: ["C / C++ Embebido", "RTOS / Timers", "Almacenamiento Local"]
+          tags: ["Firmware Embebido", "RTC / Timestamp", "Memoria Local"]
         },
         {
-          id: "comms",
-          code: "STAGE 03 · LINK",
-          title: { es: "Telemetría IoT", en: "IoT Telemetry Link" },
+          id: "iot",
+          code: "STAGE 03 · TELEMETRY",
+          title: { es: "Telemetría IoT", en: "IoT Telemetry" },
           short: { es: "Conectividad inalámbrica segura", en: "Secure wireless connectivity" },
           specs: {
-            es: "Transmisión periódica y por eventos hacia servidor mediante protocolos ligeros IoT con reconexión automática ante caídas de red.",
-            en: "Periodic and event-driven transmission to server via lightweight IoT protocols with automatic reconnection upon network drops."
+            es: "Empaquetado ligero de tramas de datos y transmisión periódica hacia el servidor remoto mediante protocolos estándar IoT con reconexión automática.",
+            en: "Lightweight data frame packaging and periodic transmission to the remote server over standard IoT protocols with automatic reconnection."
           },
-          tags: ["Wi-Fi / MQTT / HTTP", "JSON Payload", "Tolerancia a fallos"]
+          tags: ["Wi-Fi / MQTT / HTTP", "JSON Payload", "Auto-Recovery"]
         },
         {
           id: "web",
           code: "STAGE 04 · CLOUD UI",
           title: { es: "Página Web Remota", en: "Remote Web Dashboard" },
-          short: { es: "Monitorización y exportación", en: "Monitoring & export" },
+          short: { es: "Monitorización y exportación", en: "Monitoring & data export" },
           specs: {
-            es: "Interfaz web accesible desde cualquier navegador para visualizar gráficas históricas, estado instantáneo de cada canal y descarga de registros.",
-            en: "Browser-accessible web interface to visualize historical charts, instantaneous channel status, and data log downloads."
+            es: "Interfaz web accesible desde cualquier navegador para visualizar curvas históricas, estado de canales en tiempo real y descarga de registros para análisis.",
+            en: "Browser-accessible web interface to visualize historical trends, real-time channel status, and log downloads for further analysis."
           },
           tags: ["Dashboard Web", "Gráficas en Vivo", "Exportación CSV"]
         }
       ],
 
-      /* Franja de métricas clave (estilo NanoMag Career) */
+      /* Franja de métricas clave */
       metrics: [
         {
           value: "2",
@@ -206,7 +206,7 @@
         {
           id: "tfg-multidatalogger",
           featured: true,
-          accent: "crimson", // 'crimson' o 'blue'
+          accent: "crimson",
           badge: {
             es: "PROYECTO DESTACADO · TFG UGR (2025–2026)",
             en: "FEATURED PROJECT · B.SC. THESIS UGR (2025–2026)"
@@ -231,8 +231,7 @@
               "Remote web interface for graphical trend inspection and data export."
             ]
           },
-          tags: ["Sistemas Embebidos", "Adquisición de Datos", "IoT / Telemetría", "Desarrollo Web", "Instrumentación", "UGR"],
-          hasLiveDemo: true
+          tags: ["Sistemas Embebidos", "Adquisición de Datos", "IoT / Telemetría", "Desarrollo Web", "Instrumentación", "UGR"]
         },
         {
           id: "proyecto-pcb-potencia",
@@ -252,7 +251,7 @@
           },
           highlights: {
             es: [
-              "Fácilmente editable desde el archivo PORTFOLIO_DATA.",
+              "Fácilmente editable desde el bloque PORTFOLIO_DATA.",
               "Permite añadir enlaces a repositorios GitHub o memorias PDF."
             ],
             en: [
@@ -260,41 +259,11 @@
               "Supports links to GitHub repositories or technical PDF reports."
             ]
           },
-          tags: ["Diseño PCB", "Electrónica Analógica", "Instrumentación", "Pruebas Lab"],
-          hasLiveDemo: false
-        },
-        {
-          id: "proyecto-automatizacion",
-          featured: false,
-          accent: "blue",
-          badge: {
-            es: "CONTROL & AUTOMATIZACIÓN · PLANTILLA DE PROYECTO",
-            en: "CONTROL & AUTOMATION · PROJECT TEMPLATE"
-          },
-          title: {
-            es: "Control industrial, buses de campo y monitorización SCADA",
-            en: "Industrial Control, Fieldbuses & SCADA Monitoring"
-          },
-          summary: {
-            es: "Espacio reservado para incorporar prácticas de automatización, programación de autómatas (PLC), comunicaciones industriales (Modbus / CAN) o proyectos de electrónica de potencia que vayas completando.",
-            en: "Dedicated slot to showcase automation projects, PLC programming, industrial communications (Modbus / CAN), or power electronics developments as you complete them."
-          },
-          highlights: {
-            es: [
-              "Estructura homogénea con etiquetas técnicas y resumen ejecutivo.",
-              "Actualizable en menos de un minuto sin tocar el diseño CSS."
-            ],
-            en: [
-              "Consistent layout with technical tags and executive summary.",
-              "Updatable in under a minute without touching CSS styling."
-            ]
-          },
-          tags: ["PLC / Automatización", "Modbus / CAN", "Control", "Electrónica Industrial"],
-          hasLiveDemo: false
+          tags: ["Diseño PCB", "Electrónica Analógica", "Instrumentación", "Pruebas Lab"]
         }
       ],
 
-      /* Premios y Distinciones (Extraídos de tu perfil y diplomas) */
+      /* Premios y Distinciones */
       awards: [
         {
           date: "NOV 2026",
@@ -328,80 +297,115 @@
         }
       ],
 
-      /* Columnas inferiores de Trayectoria, Formación y Competencias */
-      timeline: {
-        education: [
-          {
-            period: "2022 – 2026",
-            title: {
-              es: "Grado en Ingeniería Electrónica Industrial",
-              en: "B.Sc. in Industrial Electronic Engineering"
+      /* Trayectoria Académica y Competencias (3 columnas estilo NanoMag Career) */
+      timelineColumns: [
+        {
+          heading: { es: "Formación Académica", en: "Academic Background" },
+          items: [
+            {
+              period: "2022 — 2026",
+              title: {
+                es: "Grado en Ingeniería Electrónica Industrial",
+                en: "B.Sc. in Industrial Electronic Engineering"
+              },
+              detail: {
+                es: "Universidad de Granada (UGR). Especialización en sistemas electrónicos, automatización, control y electrónica de potencia.",
+                en: "University of Granada (UGR). Specialization in electronic systems, automation, control, and power electronics."
+              }
             },
-            place: {
-              es: "Universidad de Granada (UGR)",
-              en: "University of Granada (UGR)"
-            },
-            detail: {
-              es: "TFG premiado en sistemas embebidos, adquisición de datos y telemetría web IoT.",
-              en: "Award-winning thesis in embedded systems, data acquisition, and IoT web telemetry."
+            {
+              period: "2025 — 2026",
+              title: {
+                es: "Trabajo Fin de Grado (Doble Premio)",
+                en: "Bachelor's Thesis (Double Award)"
+              },
+              detail: {
+                es: "Diseño e implementación de un Multi-datalogger IoT con visualización remota en una página web.",
+                en: "Design and implementation of an IoT Multi-Datalogger with remote web visualization."
+              }
             }
-          },
-          {
-            period: "2026 – Act.",
-            title: {
-              es: "Formación continua y desarrollo técnico",
-              en: "Continuing Education & Technical R&D"
+          ]
+        },
+        {
+          heading: { es: "Hardware & Firmware", en: "Hardware & Firmware" },
+          items: [
+            {
+              period: "EMBEBIDOS",
+              title: {
+                es: "Microcontroladores & Buses Industriales",
+                en: "Microcontrollers & Industrial Buses"
+              },
+              detail: {
+                es: "Programación en C/C++, arquitectura de interrupciones, ADC/DAC, PWM, I2C, SPI, UART y gestión de bajo consumo.",
+                en: "C/C++ programming, interrupt architecture, ADC/DAC, PWM, I2C, SPI, UART, and low-power management."
+              }
             },
-            place: {
-              es: "Granada / Proyectos propios",
-              en: "Granada / Independent Projects"
-            },
-            detail: {
-              es: "Ampliación de porfolio en diseño de hardware, firmware industrial y arquitecturas IoT.",
-              en: "Expanding portfolio in hardware design, industrial firmware, and IoT architectures."
+            {
+              period: "ELECTRÓNICA",
+              title: {
+                es: "Diseño de Circuitos e Instrumentación",
+                en: "Circuit Design & Instrumentation"
+              },
+              detail: {
+                es: "Esquemáticos y PCB, acondicionamiento de sensores, fuentes conmutadas/lineales, osciloscopio y analizador lógico.",
+                en: "Schematics & PCB layout, sensor conditioning, switching/linear power supplies, oscilloscope, and logic analyzer."
+              }
             }
-          }
-        ],
-        skills: [
-          {
-            category: { es: "Hardware & Instrumentación", en: "Hardware & Instrumentation" },
-            items: ["Diseño de circuitos electrónicos", "Acondicionamiento de señal", "Sensórica industrial", "Osciloscopio y analizador lógico"]
-          },
-          {
-            category: { es: "Sistemas Embebidos", en: "Embedded Systems" },
-            items: ["Programación en C / C++", "Microcontroladores (ESP32 / STM32 / Arduino)", "Buses I2C, SPI, UART", "Adquisición multicanal (ADC)"]
-          },
-          {
-            category: { es: "IoT & Software Web", en: "IoT & Web Software" },
-            items: ["Protocolos MQTT / HTTP REST", "Visualización remota de datos", "HTML / CSS / JavaScript", "Registro y análisis de series temporales"]
-          }
-        ]
-      }
+          ]
+        },
+        {
+          heading: { es: "IoT, Software & Idiomas", en: "IoT, Software & Languages" },
+          items: [
+            {
+              period: "TELEMETRÍA",
+              title: {
+                es: "Conectividad IoT y Desarrollo Web",
+                en: "IoT Connectivity & Web Development"
+              },
+              detail: {
+                es: "Protocolos MQTT y HTTP/REST, visualización remota de datos en tiempo real, HTML/CSS/JS y control de versiones con Git.",
+                en: "MQTT and HTTP/REST protocols, real-time remote data visualization, HTML/CSS/JS, and Git version control."
+              }
+            },
+            {
+              period: "IDIOMAS",
+              title: {
+                es: "Español (Nativo) · Inglés (Técnico / B2)",
+                en: "Spanish (Native) · English (Technical / B2)"
+              },
+              detail: {
+                es: "Lectura y redacción fluida de datasheets, documentación técnica internacional y entornos colaborativos.",
+                en: "Fluent reading and writing of datasheets, international technical documentation, and collaborative environments."
+              }
+            }
+          ]
+        }
+      ]
     };
   </script>
 
   <!-- =====================================================================
-       BARRA DE NAVEGACIÓN SUPERIOR (Estilo NanoMag en Tema Claro)
+       BARRA DE NAVEGACIÓN SUPERIOR STICKY
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
-      <!-- Logo / Identidad -->
+      <!-- Identidad visual (Logo SVG técnico + Nombre) -->
       <a href="#inicio" class="flex items-center gap-3 group shrink-0">
-        <!-- Emblema SVG geométrico técnico (inspirado en nodos electrónicos) -->
-        <svg class="w-9 h-9 text-rose-600 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="3" y="3" width="34" height="34" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.75"/>
-          <circle cx="13" cy="14" r="3" fill="#E11D48"/>
-          <circle cx="27" cy="14" r="2.5" fill="#0F172A"/>
-          <circle cx="13" cy="26" r="2.5" fill="#0F172A"/>
-          <circle cx="27" cy="26" r="3" fill="#0284C7"/>
-          <path d="M16 14H24.5M13 17V23.5M27 16.5V23M15.5 26H24" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <div class="leading-tight">
-          <span class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center group-hover:bg-rose-600 transition-colors">
+          <svg class="w-6 h-6 text-rose-600 group-hover:text-white transition-colors" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="7" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <circle cx="20" cy="20" r="2" fill="currentColor"/>
+            <path d="M12 12H16V20H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 3V7M21 3V7M11 25V29M21 25V29M3 11H7M3 21H7M25 11H29M25 21H29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
             Pablo <span class="text-rose-600">López</span>
           </span>
-          <span id="nav-role" class="block font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase">
+          <span id="nav-role" class="font-mono text-[10px] tracking-[0.16em] text-slate-500 mt-1 uppercase">
             INGENIERO ELECTRÓNICO INDUSTRIAL
           </span>
         </div>
@@ -412,28 +416,17 @@
         <!-- Se rellena dinámicamente -->
       </nav>
 
-      <!-- Distintivo UGR + Selector de Idioma ES | EN + Menú móvil -->
-      <div class="flex items-center gap-3 sm:gap-5">
-        <div class="hidden sm:flex flex-col items-end border-r border-slate-200 pr-4">
-          <span id="nav-ugr-top" class="font-serif text-[11px] font-semibold tracking-wider text-slate-700 leading-none">
-            UNIVERSIDAD
-          </span>
-          <span id="nav-ugr-bottom" class="font-serif text-[11px] font-semibold tracking-wider text-slate-700 leading-tight mt-0.5">
-            DE GRANADA
-          </span>
-        </div>
-
-        <!-- Selector ES | EN -->
+      <!-- Selector de Idioma ES | EN + Menú móvil -->
+      <div class="flex items-center gap-3 sm:gap-4">
         <div class="flex items-center font-mono text-xs font-medium tracking-wider bg-slate-100 p-1 rounded-lg border border-slate-200" role="group" aria-label="Selector de idioma">
-          <button id="btn-lang-es" onclick="setLanguage('es')" class="px-2 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm">
+          <button id="btn-lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm">
             ES
           </button>
-          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900">
             EN
           </button>
         </div>
 
-        <!-- Botón menú móvil -->
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Abrir menú">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -450,7 +443,7 @@
 
   <main>
     <!-- =====================================================================
-         1. SECCIÓN HERO / CABECERA TÉCNICA
+         1. SECCIÓN HERO / CABECERA CON FOTO DE PERFIL
          ===================================================================== -->
     <section id="inicio" class="relative bg-tech-grid border-b border-slate-200 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
@@ -493,36 +486,39 @@
             </div>
           </div>
 
-          <!-- Columna derecha: Diagrama esquemático interactivo del TFG (estilo NanoMag Research) -->
-          <div class="lg:col-span-5">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <!-- Columna derecha: Tarjeta elegante con fotografía profesional -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden p-3">
+              <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/4.2] border border-slate-200/80">
+                <img
+                  id="hero-profile-photo"
+                  src="foto.jpg"
+                  alt="Pablo López Fernández — Ingeniero Electrónico Industrial"
+                  class="w-full h-full object-cover object-top"
+                  onerror="handlePhotoFallback(this)"
+                />
+                <!-- Fallback SVG profesional si foto.jpg no está presente aún -->
+                <div id="hero-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-b from-slate-100 to-slate-200 text-slate-500 p-6 text-center">
+                  <svg class="w-20 h-20 text-slate-400 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke-linecap="round" />
+                  </svg>
+                  <span class="font-display font-bold text-sm text-slate-700">Pablo López Fernández</span>
+                  <span class="font-mono text-[11px] text-slate-500 mt-1">Sube tu archivo como <strong class="text-rose-600">foto.jpg</strong></span>
+                </div>
+              </div>
+
+              <!-- Pie de foto limpio -->
+              <div class="pt-3.5 pb-1 px-2 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-rose-600 live-dot"></span>
-                  <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-700 uppercase">
-                    ARQUITECTURA TFG · MULTI-DATALOGGER IoT
+                  <span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
+                  <span id="hero-photo-caption" class="font-display font-semibold text-xs sm:text-sm text-slate-800">
+                    Pablo López Fernández · Ing. Electrónico Industrial
                   </span>
                 </div>
-                <span class="font-mono text-[10px] text-slate-400">CLICK TO INSPECT</span>
-              </div>
-
-              <!-- Bloques interactivos -->
-              <div class="p-5 space-y-3" id="schematic-container">
-                <!-- Se renderiza dinámicamente -->
-              </div>
-
-              <!-- Panel de detalle del bloque seleccionado -->
-              <div class="px-5 py-4 bg-slate-50 border-t border-slate-200">
-                <div class="flex items-center justify-between mb-1">
-                  <span id="schematic-detail-code" class="font-mono text-[10px] font-semibold text-rose-600 uppercase">STAGE 01 · INPUT</span>
-                  <span id="schematic-detail-title" class="font-display font-bold text-xs text-slate-900">Sensores y Señales</span>
-                </div>
-                <p id="schematic-detail-desc" class="text-xs text-slate-600 leading-relaxed mb-2.5">
-                  <!-- Descripción dinámica -->
-                </p>
-                <div id="schematic-detail-tags" class="flex flex-wrap gap-1.5">
-                  <!-- Etiquetas dinámicas -->
-                </div>
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                  UGR
+                </span>
               </div>
             </div>
           </div>
@@ -532,7 +528,7 @@
     </section>
 
     <!-- =====================================================================
-         2. FRANJA DE INDICADORES CLAVE (Inspirada en NanoMag Career)
+         2. FRANJA DE INDICADORES CLAVE
          ===================================================================== -->
     <section class="bg-white border-b border-slate-200" aria-label="Indicadores principales">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -543,12 +539,11 @@
     </section>
 
     <!-- =====================================================================
-         3. PROYECTOS Y TFG DESTACADO (Tarjetas con borde superior de acento)
+         3. PROYECTOS Y TFG DESTACADO
          ===================================================================== -->
     <section id="proyectos" class="py-16 sm:py-20 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Encabezado de sección estilo editorial -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div class="lg:col-span-6">
             <div class="inline-flex items-center gap-2.5 mb-3">
@@ -568,7 +563,6 @@
           </div>
         </div>
 
-        <!-- Contenedor de tarjetas de proyectos -->
         <div id="projects-container" class="space-y-8">
           <!-- Se renderiza dinámicamente -->
         </div>
@@ -601,7 +595,6 @@
           </div>
         </div>
 
-        <!-- Tarjetas destacadas de los 2 diplomas -->
         <div id="awards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Se renderiza dinámicamente -->
         </div>
@@ -610,7 +603,7 @@
     </section>
 
     <!-- =====================================================================
-         5. FORMACIÓN Y COMPETENCIAS (Layout 3 columnas estilo NanoMag Career)
+         5. FORMACIÓN Y COMPETENCIAS (Layout 3 columnas)
          ===================================================================== -->
     <section id="trayectoria" class="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -636,7 +629,6 @@
           </p>
         </div>
 
-        <!-- Enlaces de contacto rápidos -->
         <div class="flex flex-wrap items-center gap-3">
           <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs font-medium transition-colors">
             <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -645,7 +637,7 @@
           <a id="footer-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 hover:border-sky-600 hover:text-sky-700 font-mono text-xs font-medium transition-colors">
             LINKEDIN ↗
           </a>
-          <a id="footer-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 hover:border-slate-900 hover:text-slate-900 font-mono text-xs font-medium transition-colors">
+          <a id="footer-github" href="https://github.com/pablolfz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 hover:border-slate-900 hover:text-slate-900 font-mono text-xs font-medium transition-colors">
             GITHUB ↗
           </a>
         </div>
@@ -653,7 +645,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
         <span>© 2026 Pablo López Fernández · Granada, España</span>
-        <span id="footer-host-note">Alojamiento estático gratuito · Sin publicidad · Listo para GitHub Pages</span>
+        <span id="footer-host-note">Alojamiento estático gratuito · Sin publicidad · GitHub Pages</span>
       </div>
     </div>
   </footer>
@@ -671,16 +663,16 @@
       </div>
       <div class="p-6 space-y-5 text-sm text-slate-600 leading-relaxed">
         <div>
-          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Cómo publicarla gratis y sin anuncios (URL limpia)</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Cómo actualizar el archivo en tu repositorio</h3>
           <p>
-            Guarda este archivo con el nombre <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-slate-800">index.html</code>. Crea una cuenta gratuita en <strong>GitHub</strong>, abre un repositorio llamado <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">pablolopez.github.io</code> (o tu usuario), sube este archivo y activa <strong>Settings → Pages</strong>. Tendrás tu web online al instante, sin publicidad y gratis.
+            Entra en tu repositorio <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">pablolfz.github.io</code> en GitHub, abre <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-slate-800">index.html</code>, pulsa el lápiz de editar y pega este código actualizado. Asegúrate de subir también tu foto como <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-slate-800">foto.jpg</code> en la misma carpeta.
           </p>
         </div>
 
         <div>
           <h3 class="font-display font-bold text-base text-slate-900 mb-1">2. Cómo añadir un proyecto o premio nuevo en el futuro</h3>
           <p class="mb-2">
-            No necesitas tocar el diseño HTML ni CSS. Abre <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-slate-800">index.html</code> con cualquier editor (VS Code o el bloc de notas), busca la sección <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">PORTFOLIO_DATA</code> al principio del archivo y copia un bloque como este dentro de <code class="font-mono text-xs">projects: [ ... ]</code>:
+            Edita únicamente el bloque <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">PORTFOLIO_DATA</code> al principio del archivo y añade un bloque como este dentro de <code class="font-mono text-xs">projects: [ ... ]</code>:
           </p>
           <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed"><code>{
   id: "nuevo-proyecto",
@@ -708,26 +700,33 @@
   </div>
 
   <!-- =====================================================================
-       LÓGICA DE RENDERIZADO, TELEMETRÍA SIMULADA E IDIOMA (ES / EN)
+       LÓGICA DE RENDERIZADO E IDIOMA (ES / EN)
        ===================================================================== -->
   <script>
     let currentLang = 'es';
     let selectedNodeId = 'sensors';
-    let telemetryTimer = null;
+
+    function handlePhotoFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('hero-photo-fallback');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
 
-      // Actualizar botones ES / EN
       const btnEs = document.getElementById('btn-lang-es');
       const btnEn = document.getElementById('btn-lang-en');
       if (lang === 'es') {
-        btnEs.className = "px-2 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm";
-        btnEn.className = "px-2 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900";
+        btnEs.className = "px-2.5 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm";
+        btnEn.className = "px-2.5 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900";
       } else {
-        btnEn.className = "px-2 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm";
-        btnEs.className = "px-2 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900";
+        btnEn.className = "px-2.5 py-1 rounded-md transition-colors bg-white text-rose-600 font-semibold shadow-sm";
+        btnEs.className = "px-2.5 py-1 rounded-md transition-colors text-slate-500 hover:text-slate-900";
       }
 
       renderAll();
@@ -751,13 +750,6 @@
       `).join('');
 
       document.getElementById('nav-role').textContent = PORTFOLIO_DATA.profile.role[currentLang];
-      if (currentLang === 'es') {
-        document.getElementById('nav-ugr-top').textContent = 'UNIVERSIDAD';
-        document.getElementById('nav-ugr-bottom').textContent = 'DE GRANADA';
-      } else {
-        document.getElementById('nav-ugr-top').textContent = 'UNIVERSITY';
-        document.getElementById('nav-ugr-bottom').textContent = 'OF GRANADA';
-      }
     }
 
     function renderHero() {
@@ -771,23 +763,28 @@
       document.getElementById('hero-cta-secondary').textContent = h.ctaSecondary;
       document.getElementById('hero-cta-guide').textContent = h.ctaGuide;
 
-      renderSchematic();
+      const photoEl = document.getElementById('hero-profile-photo');
+      if (photoEl && PORTFOLIO_DATA.profile.photoUrl) {
+        photoEl.src = PORTFOLIO_DATA.profile.photoUrl;
+      }
+      document.getElementById('hero-photo-caption').textContent = PORTFOLIO_DATA.profile.photoCaption[currentLang];
     }
 
     function renderSchematic() {
       const container = document.getElementById('schematic-container');
+      if (!container) return;
       const nodes = PORTFOLIO_DATA.schematicNodes;
 
       container.innerHTML = nodes.map((node, index) => {
         const isActive = node.id === selectedNodeId;
         return `
-          <div onclick="selectSchematicNode('${node.id}')" class="schematic-node p-3.5 rounded-xl border ${isActive ? 'border-rose-500 bg-rose-50/40 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'} flex items-center justify-between gap-3">
+          <div onclick="selectSchematicNode('${node.id}')" class="schematic-node p-3 rounded-xl border ${isActive ? 'border-rose-500 bg-rose-50/50 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'} flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center ${isActive ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'}">
+              <div class="w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center ${isActive ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'}">
                 0${index + 1}
               </div>
               <div>
-                <div class="font-display font-bold text-sm text-slate-900">${node.title[currentLang]}</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-slate-900">${node.title[currentLang]}</div>
                 <div class="font-mono text-[11px] text-slate-500">${node.short[currentLang]}</div>
               </div>
             </div>
@@ -840,7 +837,6 @@
 
       let html = '';
 
-      // Renderizar proyecto destacado (TFG) a ancho completo con telemetría simulada
       featured.forEach(p => {
         html += `
           <article class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 shadow-xs overflow-hidden">
@@ -875,50 +871,30 @@
                 </div>
               </div>
 
-              <!-- Panel de vista previa de telemetría web (ilustrativo del TFG) -->
-              <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                  <div>
-                    <span class="font-mono text-[10px] font-semibold text-slate-400 uppercase block">WEB TELEMETRY PREVIEW</span>
-                    <span class="font-display font-bold text-sm text-slate-900">
-                      ${currentLang === 'es' ? 'Canales del Multi-datalogger' : 'Multi-datalogger Channels'}
+              <!-- Diagrama interactivo de 4 etapas del TFG -->
+              <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-600 live-dot"></span>
+                    <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-700 uppercase">
+                      ${currentLang === 'es' ? 'ARQUITECTURA DEL SISTEMA' : 'SYSTEM ARCHITECTURE'}
                     </span>
                   </div>
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
-                    ONLINE
+                  <span class="font-mono text-[10px] text-slate-400">
+                    ${currentLang === 'es' ? 'PULSA PARA VER' : 'CLICK TO INSPECT'}
                   </span>
                 </div>
 
-                <!-- 4 Canales simulados -->
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-                    <span class="font-mono text-[10px] text-slate-400 uppercase">CH01 · TEMP</span>
-                    <div id="sim-temp" class="font-display font-extrabold text-xl text-slate-900 mt-0.5">24.6 °C</div>
-                    <span class="font-mono text-[10px] text-emerald-600">OK · 1 Hz</span>
-                  </div>
-                  <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-                    <span class="font-mono text-[10px] text-slate-400 uppercase">CH02 · VOLT</span>
-                    <div id="sim-volt" class="font-display font-extrabold text-xl text-slate-900 mt-0.5">12.04 V</div>
-                    <span class="font-mono text-[10px] text-sky-600">DC BUS</span>
-                  </div>
-                  <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-                    <span class="font-mono text-[10px] text-slate-400 uppercase">CH03 · CURR</span>
-                    <div id="sim-curr" class="font-display font-extrabold text-xl text-slate-900 mt-0.5">1.42 A</div>
-                    <span class="font-mono text-[10px] text-slate-500">4–20 mA</span>
-                  </div>
-                  <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-                    <span class="font-mono text-[10px] text-slate-400 uppercase">CH04 · HUM</span>
-                    <div id="sim-hum" class="font-display font-extrabold text-xl text-slate-900 mt-0.5">48.2 %</div>
-                    <span class="font-mono text-[10px] text-slate-500">AMBIENT</span>
-                  </div>
-                </div>
+                <div class="p-4 space-y-2.5" id="schematic-container"></div>
 
-                <p class="font-mono text-[11px] text-slate-500 leading-relaxed">
-                  ${currentLang === 'es'
-                    ? 'Simulación visual de la interfaz web remota desarrollada en el TFG para supervisión de registros en tiempo real.'
-                    : 'Visual simulation of the remote web interface developed in the thesis for real-time log monitoring.'}
-                </p>
+                <div class="px-4 py-3.5 bg-white border-t border-slate-200">
+                  <div class="flex items-center justify-between mb-1">
+                    <span id="schematic-detail-code" class="font-mono text-[10px] font-semibold text-rose-600 uppercase">STAGE 01 · INPUT</span>
+                    <span id="schematic-detail-title" class="font-display font-bold text-xs text-slate-900">Sensores y Señales</span>
+                  </div>
+                  <p id="schematic-detail-desc" class="text-xs text-slate-600 leading-relaxed mb-2.5"></p>
+                  <div id="schematic-detail-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
               </div>
 
             </div>
@@ -926,7 +902,6 @@
         `;
       });
 
-      // Renderizar proyectos secundarios en grid de 2 columnas (estilo NanoMag Research)
       if (secondary.length > 0) {
         html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
         secondary.forEach(p => {
@@ -968,6 +943,7 @@
       }
 
       container.innerHTML = html;
+      renderSchematic();
     }
 
     function renderAwards() {
@@ -976,37 +952,51 @@
         : 'HONORS & DISTINCTIONS';
       document.getElementById('sec-awards-title').textContent = currentLang === 'es'
         ? 'Premios y reconocimientos académicos'
-        : 'Academic awards and honors';
+        : 'Academic awards and recognitions';
       document.getElementById('sec-awards-desc').textContent = currentLang === 'es'
         ? 'Distinciones obtenidas en certámenes universitarios y colegios profesionales por la calidad técnica, innovación e implementación práctica del proyecto de fin de grado.'
-        : 'Distinctions earned in university contests and professional engineering associations for the technical quality, innovation, and practical implementation of the bachelor’s thesis.';
+        : 'Distinctions earned in university competitions and professional engineering boards for the technical quality, innovation, and practical implementation of the bachelor’s thesis.';
 
       const grid = document.getElementById('awards-grid');
       grid.innerHTML = PORTFOLIO_DATA.awards.map(a => {
-        const badgeColor = a.accent === 'crimson' ? 'text-rose-600' : 'text-sky-600';
+        const isCrimson = a.accent === 'crimson';
+        const badgeStyle = isCrimson
+          ? 'bg-rose-50 border-rose-200 text-rose-700'
+          : 'bg-sky-50 border-sky-200 text-sky-700';
+        const iconColor = isCrimson ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-sky-600 bg-sky-50 border-sky-200';
+
         return `
-          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold ${badgeColor} uppercase tracking-wider">
-                  ${a.date} · ${a.rank[currentLang]}
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-2.5 py-1 rounded-md border font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}">
+                  ${a.rank[currentLang]}
                 </span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-mono text-[10px] font-medium text-slate-600">
-                  🏅 DIPLOMA
-                </span>
+                <span class="font-mono text-xs text-slate-400">${a.date}</span>
               </div>
 
-              <h3 class="font-display font-bold text-xl text-slate-900 leading-snug">
-                ${a.title[currentLang]}
-              </h3>
-
-              <div class="text-xs font-mono text-slate-500">
-                <strong class="text-slate-700 font-semibold">${a.issuer}</strong> · ${a.institution[currentLang]}
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl border ${iconColor} flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
+                    ${a.title[currentLang]}
+                  </h3>
+                  <p class="font-mono text-xs text-slate-500 mt-1">${a.issuer}</p>
+                </div>
               </div>
 
-              <p class="text-sm text-slate-600 leading-relaxed pt-1">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 ${a.description[currentLang]}
               </p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-slate-200/80 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-700">${a.institution[currentLang]}</span>
+              <span class="font-mono text-[11px] text-slate-500 uppercase">Diploma Verificado</span>
             </div>
           </div>
         `;
@@ -1015,102 +1005,66 @@
 
     function renderTimelineAndSkills() {
       const grid = document.getElementById('timeline-grid');
-      const eduTitle = currentLang === 'es' ? 'Formación Académica' : 'Academic Background';
-      const awardsColTitle = currentLang === 'es' ? 'Cronología de Premios' : 'Awards Timeline';
-      const skillsTitle = currentLang === 'es' ? 'Competencias Técnicas' : 'Technical Skills';
-
-      grid.innerHTML = `
-        <!-- Columna 1: Formación -->
+      grid.innerHTML = PORTFOLIO_DATA.timelineColumns.map(col => `
         <div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-6 pb-3 border-b border-slate-200">
-            ${eduTitle}
+          <h3 class="font-display font-extrabold text-xl text-slate-900 pb-4 border-b border-slate-200">
+            ${col.heading[currentLang]}
           </h3>
-          <div class="space-y-6">
-            ${PORTFOLIO_DATA.timeline.education.map(ed => `
-              <div class="grid grid-cols-12 gap-3">
-                <div class="col-span-4 font-mono text-xs text-slate-500 pt-0.5">${ed.period}</div>
-                <div class="col-span-8">
-                  <div class="font-semibold text-sm text-slate-900">${ed.title[currentLang]}</div>
-                  <div class="text-xs font-medium text-rose-600 mt-0.5">${ed.place[currentLang]}</div>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ed.detail[currentLang]}</p>
+          <div class="divide-y divide-slate-200">
+            ${col.items.map(item => `
+              <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
+                <div class="sm:col-span-4 font-mono text-xs font-medium text-rose-600 pt-0.5">
+                  ${item.period}
+                </div>
+                <div class="sm:col-span-8">
+                  <div class="font-display font-bold text-sm text-slate-900">
+                    ${item.title[currentLang]}
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    ${item.detail[currentLang]}
+                  </p>
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
-
-        <!-- Columna 2: Resumen Premios -->
-        <div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-6 pb-3 border-b border-slate-200">
-            ${awardsColTitle}
-          </h3>
-          <div class="space-y-6">
-            ${PORTFOLIO_DATA.awards.map(aw => `
-              <div class="grid grid-cols-12 gap-3">
-                <div class="col-span-3 font-mono text-xs text-slate-500 pt-0.5">2026</div>
-                <div class="col-span-9">
-                  <div class="font-semibold text-sm text-slate-900">${aw.title[currentLang]}</div>
-                  <div class="text-xs text-slate-500 mt-0.5">${aw.issuer}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- Columna 3: Competencias -->
-        <div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-6 pb-3 border-b border-slate-200">
-            ${skillsTitle}
-          </h3>
-          <div class="space-y-5">
-            ${PORTFOLIO_DATA.timeline.skills.map(sk => `
-              <div>
-                <div class="font-mono text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-                  ${sk.category[currentLang]}
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${sk.items.map(item => `
-                    <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-700">${item}</span>
-                  `).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
+      `).join('');
     }
 
     function renderFooter() {
-      document.getElementById('footer-email-text').textContent = PORTFOLIO_DATA.profile.email;
-      document.getElementById('footer-linkedin').href = PORTFOLIO_DATA.profile.linkedin;
-      document.getElementById('footer-github').href = PORTFOLIO_DATA.profile.github;
       document.getElementById('footer-tagline').textContent = currentLang === 'es'
         ? 'Ingeniero Electrónico Industrial · Universidad de Granada (UGR)'
         : 'Industrial Electronic Engineer · University of Granada (UGR)';
+      document.getElementById('footer-email-text').textContent = PORTFOLIO_DATA.profile.email;
+      document.getElementById('footer-linkedin').href = PORTFOLIO_DATA.profile.linkedin;
+      document.getElementById('footer-github').href = PORTFOLIO_DATA.profile.github;
       document.getElementById('footer-host-note').textContent = currentLang === 'es'
-        ? 'Alojamiento estático gratuito · Sin publicidad · Listo para GitHub Pages'
-        : 'Free static hosting · Ad-free · Ready for GitHub Pages';
+        ? 'Alojamiento estático gratuito · Sin publicidad · GitHub Pages'
+        : 'Free static hosting · Ad-free · GitHub Pages';
     }
 
-    function startTelemetrySimulation() {
-      if (telemetryTimer) clearInterval(telemetryTimer);
-      telemetryTimer = setInterval(() => {
-        const tempEl = document.getElementById('sim-temp');
-        const voltEl = document.getElementById('sim-volt');
-        const currEl = document.getElementById('sim-curr');
-        const humEl = document.getElementById('sim-hum');
-        if (!tempEl) return;
+    function copyEmail() {
+      const email = PORTFOLIO_DATA.profile.email;
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'es' ? `Correo copiado: ${email}` : `Email copied: ${email}`);
+      } catch (err) {
+        showToast(email);
+      }
+      document.body.removeChild(tempInput);
+    }
 
-        const t = (24.4 + Math.random() * 0.5).toFixed(1);
-        const v = (12.01 + Math.random() * 0.08).toFixed(2);
-        const c = (1.39 + Math.random() * 0.07).toFixed(2);
-        const h = (48.0 + Math.random() * 0.6).toFixed(1);
-
-        tempEl.textContent = `${t} °C`;
-        voltEl.textContent = `${v} V`;
-        currEl.textContent = `${c} A`;
-        humEl.textContent = `${h} %`;
-      }, 2400);
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
     }
 
     function toggleMobileMenu() {
@@ -1130,23 +1084,6 @@
       modal.classList.remove('flex');
     }
 
-    function copyEmail() {
-      const email = PORTFOLIO_DATA.profile.email;
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-
-      const toast = document.getElementById('toast');
-      toast.textContent = currentLang === 'es'
-        ? `Correo copiado: ${email}`
-        : `Email copied: ${email}`;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2800);
-    }
-
     function renderAll() {
       renderNavigation();
       renderHero();
@@ -1159,7 +1096,6 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
-      startTelemetrySimulation();
     });
   </script>
 </body>
