@@ -201,23 +201,27 @@
         }
       ],
 
-      /* Proyectos y TFG (Añade aquí nuevos objetos en el futuro) */
+      /* Proyectos y TFG (Formato entradas de blog técnico: edita 'article' para escribir todo lo que quieras) */
       projects: [
         {
           id: "tfg-multidatalogger",
           featured: true,
           accent: "crimson",
+          date: "NOV 2025 — ABR 2026",
+          readTime: { es: "5 min lectura", en: "5 min read" },
+          coverImage: "tfg.jpg", // Opcional: pon aquí el nombre de tu foto subida al repo, ej. "tfg.jpg"
+          svgType: "iot",
           badge: {
-            es: "PROYECTO DESTACADO · TFG UGR (2025–2026)",
-            en: "FEATURED PROJECT · B.SC. THESIS UGR (2025–2026)"
+            es: "TRABAJO FIN DE GRADO · UGR · TUTOR: GUILLERMO R. IGLESIAS",
+            en: "BACHELOR'S THESIS · UGR · ADVISOR: GUILLERMO R. IGLESIAS"
           },
           title: {
             es: "Diseño e implementación de un Multi-datalogger IoT con visualización remota en una página web",
             en: "Design and Implementation of an IoT Multi-Datalogger with Remote Web Visualization"
           },
           summary: {
-            es: "Trabajo Fin de Grado galardonado con dos premios de excelencia académica y profesional. Consiste en el desarrollo integral de un sistema electrónico capaz de adquirir múltiples variables físicas de forma simultánea, almacenar los registros con marca temporal y transmitirlos a una plataforma web propia para su supervisión remota en tiempo real.",
-            en: "Bachelor's Thesis honored with two academic and professional excellence awards. It encompasses the end-to-end development of an electronic system capable of simultaneously acquiring multiple physical variables, timestamping logs, and transmitting them to a custom web platform for real-time remote supervision."
+            es: "Trabajo Fin de Grado realizado bajo la tutorización de Guillermo R. Iglesias y galardonado con dos premios (ATIS Soluciones y COGITI Granada). Desarrollo integral desde la captación de señales físicas hasta su supervisión en tiempo real desde navegador.",
+            en: "Bachelor's Thesis supervised by Guillermo R. Iglesias and honored with two awards (ATIS Soluciones & COGITI Granada). End-to-end development from physical signal acquisition to real-time browser supervision."
           },
           highlights: {
             es: [
@@ -231,35 +235,111 @@
               "Remote web interface for graphical trend inspection and data export."
             ]
           },
-          tags: ["Sistemas Embebidos", "Adquisición de Datos", "IoT / Telemetría", "Desarrollo Web", "Instrumentación", "UGR"]
+          article: {
+            es: [
+              "Este Trabajo de Fin de Grado nació con el objetivo de resolver una necesidad habitual tanto en laboratorio como en entornos industriales: disponer de un sistema autónomo capaz de registrar simultáneamente múltiples variables físicas y consultarlas a distancia sin depender de software propietario.",
+              "En la parte electrónica y de firmware embebido se diseñó una etapa de acondicionamiento y muestreo multicanal gobernada por microcontrolador, incorporando sellado temporal (timestamp) y almacenamiento local de respaldo para garantizar la integridad de los datos incluso ante caídas temporales de red.",
+              "Finalmente, la capa de telemetría IoT envía las tramas de forma periódica hacia una página web diseñada a medida, donde cualquier usuario autorizado puede monitorizar las gráficas en tiempo real, revisar el histórico y exportar los registros para su análisis."
+            ],
+            en: [
+              "This Bachelor's Thesis was conceived to address a common challenge in both laboratory and industrial settings: having an autonomous system capable of simultaneously logging multiple physical variables and monitoring them remotely without relying on proprietary software.",
+              "On the hardware and embedded firmware side, a microcontroller-driven multi-channel conditioning and sampling architecture was implemented, incorporating accurate time-stamping and local buffer storage to guarantee data integrity even during temporary network outages.",
+              "Finally, the IoT telemetry layer periodically transmits data packets to a custom-built web dashboard, allowing authorized users to inspect live trends, review historical logs, and export datasets for analysis."
+            ]
+          },
+          tags: ["Sistemas Embebidos", "Adquisición de Datos", "IoT / Telemetría", "Desarrollo Web", "UGR"]
         },
         {
-          id: "proyecto-pcb-potencia",
+          id: "pilona-telesilla",
           featured: false,
           accent: "blue",
+          date: "SEP 2023 — ENE 2024",
+          readTime: { es: "4 min lectura", en: "4 min read" },
+          coverImage: "pilona.jpg", // Opcional: pon aquí ej. "pilona.jpg"
+          svgType: "pylon",
           badge: {
-            es: "DISEÑO ELECTRÓNICO · PLANTILLA DE PROYECTO",
-            en: "ELECTRONIC DESIGN · PROJECT TEMPLATE"
+            es: "RESISTENCIA DE MATERIALES · UGR",
+            en: "STRENGTH OF MATERIALS · UGR"
           },
           title: {
-            es: "Acondicionamiento de señal y diseño de PCB multicapa",
-            en: "Signal Conditioning & Multi-Layer PCB Design"
+            es: "Diseño y cálculo del comportamiento de una pilona de telesilla",
+            en: "Design and Structural Behavior Calculation of a Chairlift Pylon"
           },
           summary: {
-            es: "Bloque preparado para documentar tus futuros desarrollos de placas electrónicas: diseño de esquemáticos, layout de PCB, filtrado analógico, regulación de alimentación y validación en laboratorio con osciloscopio.",
-            en: "Ready-to-edit block to document your future electronic board developments: schematic capture, PCB layout, analog filtering, power regulation, and oscilloscope lab validation."
+            es: "En la asignatura de Resistencia de Materiales desarrollamos el modelado 3D, dimensionamiento estructural y análisis de esfuerzos y deformaciones de una pilona de telesilla sometida a cargas estáticas y dinámicas de operación.",
+            en: "In the Strength of Materials course, we carried out the 3D modeling, structural sizing, and stress/deformation analysis of a chairlift pylon subjected to static and dynamic operational loads."
           },
           highlights: {
             es: [
-              "Fácilmente editable desde el bloque PORTFOLIO_DATA.",
-              "Permite añadir enlaces a repositorios GitHub o memorias PDF."
+              "Modelado tridimensional completo de la estructura metálica y balancines de poleas.",
+              "Cálculo de solicitaciones, tensiones máximas y coeficientes de seguridad.",
+              "Validación del comportamiento estructural frente a viento y carga máxima de cabinas."
             ],
             en: [
-              "Easily editable from the PORTFOLIO_DATA block.",
-              "Supports links to GitHub repositories or technical PDF reports."
+              "Complete 3D modeling of the steel tower structure and sheave assemblies.",
+              "Calculation of internal forces, peak stresses, and safety factors.",
+              "Structural behavior validation under wind loads and maximum carrier capacity."
             ]
           },
-          tags: ["Diseño PCB", "Electrónica Analógica", "Instrumentación", "Pruebas Lab"]
+          article: {
+            es: [
+              "En el marco de la asignatura de Resistencia de Materiales de la Universidad de Granada, abordamos el reto de diseñar y verificar estructuralmente una pilona intermedia de telesilla.",
+              "El trabajo partió de la definición geométrica en CAD 3D del fuste tubular, la cruceta superior y el conjunto de balancines encargados de guiar el cable tractor-portador.",
+              "A partir de las hipótesis de carga más desfavorables (peso propio, tensión del cable, carga de pasajeros y ráfagas de viento lateral), calculamos los diagramas de esfuerzos y verificamos las tensiones admisibles y flechas máximas para asegurar la rigidez y seguridad de la instalación."
+            ],
+            en: [
+              "Within the Strength of Materials course at the University of Granada, we tackled the structural design and verification of an intermediate chairlift support tower.",
+              "The project began with the 3D CAD geometric definition of the tubular shaft, upper crossarm, and sheave battery assemblies guiding the haul-track rope.",
+              "Based on worst-case load combinations (dead weight, cable tension, passenger load, and lateral wind gusts), we computed internal stress distributions and verified allowable stresses and maximum deflections to ensure structural safety."
+            ]
+          },
+          tags: ["Resistencia de Materiales", "Diseño Mecánico", "Cálculo Estructural", "CAD 3D", "UGR"]
+        },
+        {
+          id: "presa-acequia-cadi",
+          featured: false,
+          accent: "crimson",
+          date: "FEB 2023 — JUN 2023",
+          readTime: { es: "4 min lectura", en: "4 min read" },
+          coverImage: "presa.jpg", // Opcional: pon aquí ej. "presa.jpg"
+          svgType: "dam",
+          badge: {
+            es: "MÁQUINAS Y MECANISMOS · PINOS GENIL (GRANADA)",
+            en: "MACHINES & MECHANISMS · PINOS GENIL (GRANADA)"
+          },
+          title: {
+            es: "Cálculo del efecto de los mecanismos implementados en la Presa de la Acequia del Cadí, Pinos Genil",
+            en: "Kinematic & Mechanical Analysis of the Mechanisms at Acequia del Cadí Dam, Pinos Genil"
+          },
+          summary: {
+            es: "En el marco de la asignatura Máquinas y Mecanismos estudiamos, modelamos y calculamos cinemática y dinámicamente los mecanismos de accionamiento y regulación de compuertas implementados en la Presa de la Acequia del Cadí (Pinos Genil).",
+            en: "Within the Machines and Mechanisms course, we studied, modeled, and performed kinematic and dynamic calculations on the gate actuation and regulation mechanisms at the Acequia del Cadí Dam (Pinos Genil)."
+          },
+          highlights: {
+            es: [
+              "Levantamiento técnico y modelado 3D de la obra hidráulica y sus compuertas.",
+              "Análisis cinemático y cálculo de pares y fuerzas en los sistemas de elevación.",
+              "Evaluación mecánica del efecto de los mecanismos bajo presión hidrostática."
+            ],
+            en: [
+              "Technical survey and 3D modeling of the hydraulic structure and sluice gates.",
+              "Kinematic analysis and calculation of torques and forces in lifting mechanisms.",
+              "Mechanical assessment of mechanism performance under hydrostatic pressure."
+            ]
+          },
+          article: {
+            es: [
+              "Este proyecto, desarrollado para la asignatura de Máquinas y Mecanismos de la UGR, se centró en el análisis real de los sistemas mecánicos instalados en la Presa de la Acequia del Cadí, ubicada en Pinos Genil (Granada).",
+              "Realizamos el modelado tridimensional detallado de la estructura de hormigón y de cada uno de los mecanismos de husillo y transmisión encargados de regular el caudal de agua mediante la apertura y cierre de compuertas.",
+              "Posteriormente calculamos las fuerzas hidrostáticas actuantes sobre los tableros, el rozamiento en las guías y el par necesario en los accionamientos para evaluar la eficiencia mecánica y el comportamiento en servicio de toda la instalación."
+            ],
+            en: [
+              "Developed for the Machines and Mechanisms course at UGR, this project focused on the real-world analysis of the mechanical systems installed at the Acequia del Cadí Dam in Pinos Genil (Granada).",
+              "We created a detailed 3D model of the concrete structure and each lead-screw and transmission mechanism responsible for regulating water flow via gate actuation.",
+              "We then calculated the hydrostatic forces acting on the gates, guide friction, and required actuation torque to evaluate mechanical efficiency and operational behavior."
+            ]
+          },
+          tags: ["Máquinas y Mecanismos", "Cinemática y Dinámica", "Modelado 3D", "Ingeniería Hidráulica", "UGR"]
         }
       ],
 
@@ -539,7 +619,7 @@
     </section>
 
     <!-- =====================================================================
-         3. PROYECTOS Y TFG DESTACADO
+         3. BITÁCORA DE PROYECTOS Y TFG DESTACADO
          ===================================================================== -->
     <section id="proyectos" class="py-16 sm:py-20 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -549,16 +629,16 @@
             <div class="inline-flex items-center gap-2.5 mb-3">
               <span class="w-6 h-[2px] bg-rose-600 inline-block"></span>
               <span id="sec-proj-eyebrow" class="font-mono text-xs font-medium tracking-[0.14em] text-slate-500 uppercase">
-                INGENIERÍA APLICADA & DESARROLLO
+                BITÁCORA DE PROYECTOS & TFG
               </span>
             </div>
             <h2 id="sec-proj-title" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-              Trabajo Fin de Grado y proyectos técnicos
+              Proyectos técnicos y trabajos desarrollados
             </h2>
           </div>
           <div class="lg:col-span-6">
             <p id="sec-proj-desc" class="text-slate-600 text-base leading-relaxed">
-              Combinación de diseño electrónico, programación embebida y plataformas web para resolver problemas reales de monitorización y control. Cada bloque puede actualizarse fácilmente con nuevos desarrollos.
+              Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para leer la explicación completa.
             </p>
           </div>
         </div>
@@ -603,7 +683,7 @@
     </section>
 
     <!-- =====================================================================
-         5. FORMACIÓN Y COMPETENCIAS (Layout 3 columnas)
+         5. FORMACIÓN, EXPERIENCIA Y COMPETENCIAS (Layout 3 columnas)
          ===================================================================== -->
     <section id="trayectoria" class="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -651,6 +731,47 @@
   </footer>
 
   <!-- =====================================================================
+       MODAL LECTOR DE ARTÍCULO / ENTRADA DE BLOG DE PROYECTO
+       ===================================================================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target === this) closeArticleModal()">
+    <article class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+        <div class="flex items-center gap-2.5">
+          <span id="article-modal-date" class="font-mono text-xs font-semibold text-rose-600 uppercase"></span>
+          <span class="text-slate-300">•</span>
+          <span id="article-modal-readtime" class="font-mono text-xs text-slate-500"></span>
+        </div>
+        <button onclick="closeArticleModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors" aria-label="Cerrar artículo">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-6">
+        <div id="article-modal-badge" class="inline-flex items-center px-3 py-1 rounded-md bg-rose-50 border border-rose-200 font-mono text-[11px] font-semibold text-rose-700 uppercase tracking-wider"></div>
+
+        <h2 id="article-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight"></h2>
+
+        <div id="article-modal-image-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+          <img id="article-modal-image" src="" alt="" class="w-full max-h-96 object-cover" />
+        </div>
+
+        <div id="article-modal-body" class="space-y-4 text-slate-700 text-base leading-relaxed">
+          <!-- Párrafos del artículo -->
+        </div>
+
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-5">
+          <h4 id="article-modal-keys-heading" class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 mb-3">
+            Puntos clave del desarrollo
+          </h4>
+          <ul id="article-modal-highlights" class="space-y-2"></ul>
+        </div>
+
+        <div id="article-modal-tags" class="flex flex-wrap gap-2 pt-2 border-t border-slate-100"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =====================================================================
        MODAL DE GUÍA DE MANTENIMIENTO Y PUBLICACIÓN EN GITHUB PAGES
        ===================================================================== -->
   <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
@@ -670,19 +791,26 @@
         </div>
 
         <div>
-          <h3 class="font-display font-bold text-base text-slate-900 mb-1">2. Cómo añadir un proyecto o premio nuevo en el futuro</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">2. Cómo escribir o añadir una nueva entrada de proyecto (tipo blog)</h3>
           <p class="mb-2">
-            Edita únicamente el bloque <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">PORTFOLIO_DATA</code> al principio del archivo y añade un bloque como este dentro de <code class="font-mono text-xs">projects: [ ... ]</code>:
+            Edita el bloque <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">PORTFOLIO_DATA.projects</code>. Puedes escribir tantos párrafos como quieras dentro de <code class="font-mono text-xs">article</code> y añadir una foto opcional en <code class="font-mono text-xs">coverImage</code>:
           </p>
           <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed"><code>{
-  id: "nuevo-proyecto",
+  id: "nuevo-post",
   featured: false,
   accent: "blue",
-  badge: { es: "NUEVO PROYECTO · 2027", en: "NEW PROJECT · 2027" },
-  title: { es: "Controlador de motores BLDC", en: "BLDC Motor Controller" },
-  summary: { es: "Descripción breve de tu proyecto...", en: "Short description..." },
-  highlights: { es: ["Logro 1", "Logro 2"], en: ["Achievement 1", "Achievement 2"] },
-  tags: ["STM32", "Electrónica de Potencia", "PCB"]
+  date: "ENE 2027",
+  readTime: { es: "4 min lectura", en: "4 min read" },
+  coverImage: "mi-proyecto.jpg",
+  badge: { es: "BITÁCORA TÉCNICA · 2027", en: "TECH LOG · 2027" },
+  title: { es: "Título de tu proyecto", en: "Project title" },
+  summary: { es: "Resumen breve para la tarjeta...", en: "Short card summary..." },
+  article: {
+    es: ["Primer párrafo explicando el problema...", "Segundo párrafo con resultados..."],
+    en: ["First paragraph...", "Second paragraph..."]
+  },
+  highlights: { es: ["Clave 1", "Clave 2"], en: ["Key 1", "Key 2"] },
+  tags: ["STM32", "PCB", "IoT"]
 }</code></pre>
         </div>
       </div>
@@ -810,8 +938,7 @@
     }
 
     function renderMetrics() {
-      const grid = document.getElementById('metrics-grid');
-      grid.innerHTML = PORTFOLIO_DATA.metrics.map(m => `
+      document.getElementById('metrics-grid').innerHTML = PORTFOLIO_DATA.metrics.map(m => `
         <div class="py-7 px-4 sm:px-8">
           <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">${m.value}</div>
           <div class="font-semibold text-sm text-slate-800 mt-1">${m.label[currentLang]}</div>
@@ -820,16 +947,136 @@
       `).join('');
     }
 
+    function getProjectThumbnailHTML(project, isFeatured = false) {
+      const heightClass = isFeatured ? 'aspect-[21/9]' : 'aspect-[16/9]';
+      if (project.coverImage) {
+        return `
+          <div onclick="openArticleModal('${project.id}')" class="group relative ${heightClass} w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 cursor-pointer">
+            <img src="${project.coverImage}" alt="${project.title[currentLang]}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3.5">
+              <span class="font-mono text-[11px] font-semibold text-white bg-slate-900/80 px-2.5 py-1 rounded-md backdrop-blur-xs">
+                ${currentLang === 'es' ? 'Ampliar entrada ↗' : 'Expand entry ↗'}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      /* Esquemas técnicos SVG elegantes cuando aún no has subido foto propia */
+      const schematics = {
+        iot: `
+          <svg class="w-full h-full" viewBox="0 0 640 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="260" fill="#F8FAFC"/>
+            <g stroke="#E2E8F0" stroke-width="1">
+              <path d="M0 52H640M0 104H640M0 156H640M0 208H640"/>
+              <path d="M80 0V260M160 0V260M240 0V260M320 0V260M400 0V260M480 0V260M560 0V260"/>
+            </g>
+            <!-- Nodo Sensores -->
+            <rect x="44" y="76" width="130" height="108" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+            <circle cx="68" cy="102" r="5" fill="#E11D48"/>
+            <text x="82" y="106" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">CH 01..08</text>
+            <path d="M62 146 Q 78 122, 94 146 T 126 146 T 156 146" stroke="#E11D48" stroke-width="2" fill="none"/>
+            <text x="62" y="168" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">ANALOG / DIGITAL</text>
+            <!-- Conexión 1 -->
+            <path d="M174 130H246" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+            <polygon points="246,125 255,130 246,135" fill="#E11D48"/>
+            <!-- Nodo MCU Datalogger -->
+            <rect x="255" y="64" width="144" height="132" rx="14" fill="white" stroke="#E11D48" stroke-width="2"/>
+            <rect x="273" y="82" width="108" height="24" rx="6" fill="#FFF1F2"/>
+            <text x="285" y="98" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MCU DATALOGGER</text>
+            <text x="275" y="128" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• ADC + RTC Sync</text>
+            <text x="275" y="148" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• Buffer SD Local</text>
+            <text x="275" y="168" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10">• MQTT / HTTP</text>
+            <!-- Conexión 2 -->
+            <path d="M399 130H468" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+            <polygon points="468,125 477,130 468,135" fill="#0284C7"/>
+            <!-- Nodo Cloud Web -->
+            <rect x="477" y="76" width="124" height="108" rx="12" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="493" y="94" width="92" height="10" rx="3" fill="#E0F2FE"/>
+            <polyline points="495,156 515,136 535,144 558,118 581,126" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="493" y="172" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9">REMOTE WEB UI</text>
+          </svg>
+        `,
+        pylon: `
+          <svg class="w-full h-full" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="270" fill="#F8FAFC"/>
+            <g stroke="#E2E8F0" stroke-width="1">
+              <path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480"/>
+              <path d="M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270M360 0V270M420 0V270"/>
+            </g>
+            <!-- Base hormigón -->
+            <rect x="195" y="220" width="90" height="22" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+            <!-- Fuste metálico -->
+            <path d="M226 220L232 76H248L254 220H226Z" fill="white" stroke="#0F172A" stroke-width="2"/>
+            <!-- Cruceta superior -->
+            <rect x="118" y="68" width="244" height="12" rx="4" fill="white" stroke="#0F172A" stroke-width="2"/>
+            <path d="M165 80L232 115M315 80L248 115" stroke="#475569" stroke-width="2"/>
+            <!-- Balancines y poleas -->
+            <rect x="112" y="54" width="56" height="8" rx="3" fill="#0284C7"/>
+            <circle cx="122" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <circle cx="140" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <circle cx="158" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <rect x="312" y="54" width="56" height="8" rx="3" fill="#0284C7"/>
+            <circle cx="322" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <circle cx="340" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <circle cx="358" cy="48" r="6" fill="white" stroke="#0284C7" stroke-width="2"/>
+            <!-- Cables -->
+            <path d="M40 60L158 42L440 24" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="24" y="28" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">FEM / STRESS ANALYSIS · PYLON CAD</text>
+          </svg>
+        `,
+        dam: `
+          <svg class="w-full h-full" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="270" fill="#F8FAFC"/>
+            <g stroke="#E2E8F0" stroke-width="1">
+              <path d="M0 45H480M0 90H480M0 135H480M0 180H480M0 225H480"/>
+              <path d="M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270M360 0V270M420 0V270"/>
+            </g>
+            <!-- Nivel de agua -->
+            <path d="M36 132 Q 75 124, 114 132 T 192 132 V 225 H 36 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <!-- Pilares presa -->
+            <rect x="130" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
+            <rect x="227" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
+            <rect x="324" y="92" width="26" height="133" rx="3" fill="white" stroke="#0F172A" stroke-width="2"/>
+            <!-- Pasarela superior y mecanismos husillo -->
+            <rect x="116" y="80" width="248" height="14" rx="3" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+            <rect x="184" y="54" width="16" height="26" rx="2" fill="#E11D48"/>
+            <line x1="192" y1="80" x2="192" y2="155" stroke="#0F172A" stroke-width="3"/>
+            <rect x="158" y="148" width="68" height="62" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
+            <rect x="281" y="54" width="16" height="26" rx="2" fill="#E11D48"/>
+            <line x1="289" y1="80" x2="289" y2="135" stroke="#0F172A" stroke-width="3"/>
+            <rect x="255" y="128" width="68" height="62" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
+            <!-- Base -->
+            <line x1="24" y1="225" x2="456" y2="225" stroke="#0F172A" stroke-width="2.5"/>
+            <text x="24" y="28" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">KINEMATICS & GATE MECHANISMS · CADÍ DAM</text>
+          </svg>
+        `
+      };
+
+      return `
+        <div onclick="openArticleModal('${project.id}')" class="group relative ${heightClass} w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer">
+          <div class="w-full h-full group-hover:scale-[1.02] transition-transform duration-500">
+            ${schematics[project.svgType] || schematics.iot}
+          </div>
+          <div class="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="font-mono text-[10px] font-semibold text-slate-700 bg-white/95 border border-slate-200 px-2.5 py-1 rounded-md shadow-xs">
+              ${currentLang === 'es' ? 'Ver ficha ↗' : 'View post ↗'}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderProjects() {
       document.getElementById('sec-proj-eyebrow').textContent = currentLang === 'es'
-        ? 'INGENIERÍA APLICADA & DESARROLLO'
-        : 'APPLIED ENGINEERING & DEVELOPMENT';
+        ? 'BITÁCORA DE PROYECTOS & TFG'
+        : 'PROJECT BLOG & B.SC. THESIS';
       document.getElementById('sec-proj-title').textContent = currentLang === 'es'
-        ? 'Trabajo Fin de Grado y proyectos técnicos'
-        : 'Bachelor’s Thesis and technical projects';
+        ? 'Proyectos técnicos y trabajos desarrollados'
+        : 'Technical projects and engineering entries';
       document.getElementById('sec-proj-desc').textContent = currentLang === 'es'
-        ? 'Combinación de diseño electrónico, programación embebida y plataformas web para resolver problemas reales de monitorización y control. Cada bloque puede actualizarse fácilmente con nuevos desarrollos.'
-        : 'Combining electronic design, embedded programming, and web platforms to solve real-world monitoring and control challenges. Each block can be easily updated with new developments.';
+        ? 'Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para leer la explicación completa.'
+        : 'Detailed entries on my Bachelor’s Thesis and engineering projects developed at the University of Granada. Click on any post to read the full technical explanation.';
 
       const container = document.getElementById('projects-container');
       const featured = PORTFOLIO_DATA.projects.filter(p => p.featured);
@@ -843,11 +1090,16 @@
             <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               <div class="lg:col-span-7 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-rose-50 border border-rose-200 font-mono text-[11px] font-semibold text-rose-700 uppercase tracking-wider">
-                  ${p.badge[currentLang]}
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-rose-50 border border-rose-200 font-mono text-[11px] font-semibold text-rose-700 uppercase tracking-wider">
+                    ${p.badge[currentLang]}
+                  </div>
+                  <span class="font-mono text-xs text-slate-400">${p.date || ''} · ${p.readTime ? p.readTime[currentLang] : ''}</span>
                 </div>
+
+                ${getProjectThumbnailHTML(p, true)}
                 
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
+                <h3 onclick="openArticleModal('${p.id}')" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 hover:text-rose-600 transition-colors cursor-pointer leading-tight">
                   ${p.title[currentLang]}
                 </h3>
 
@@ -864,10 +1116,17 @@
                   `).join('')}
                 </ul>
 
-                <div class="flex flex-wrap gap-2 pt-2">
-                  ${p.tags.map(tag => `
-                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-medium">${tag}</span>
-                  `).join('')}
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3">
+                  <div class="flex flex-wrap gap-2">
+                    ${p.tags.map(tag => `
+                      <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-medium">${tag}</span>
+                    `).join('')}
+                  </div>
+
+                  <button onclick="openArticleModal('${p.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+                    <span>${currentLang === 'es' ? 'Leer entrada completa' : 'Read full entry'}</span>
+                    <span>→</span>
+                  </button>
                 </div>
               </div>
 
@@ -909,19 +1168,28 @@
           const badgeStyle = p.accent === 'crimson'
             ? 'bg-rose-50 border-rose-200 text-rose-700'
             : 'bg-sky-50 border-sky-200 text-sky-700';
+          const btnHover = p.accent === 'crimson' ? 'hover:text-rose-600' : 'hover:text-sky-700';
 
           html += `
             <article class="bg-white rounded-2xl border border-slate-200 border-t-4 ${borderTop} p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
               <div class="space-y-4">
-                <div class="inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}">
-                  ${p.badge[currentLang]}
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}">
+                    ${p.badge[currentLang]}
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400">${p.date || ''}</span>
                 </div>
-                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+
+                ${getProjectThumbnailHTML(p, false)}
+
+                <h3 onclick="openArticleModal('${p.id}')" class="font-display font-bold text-xl sm:text-2xl text-slate-900 ${btnHover} transition-colors cursor-pointer leading-snug">
                   ${p.title[currentLang]}
                 </h3>
+
                 <p class="text-slate-600 text-sm leading-relaxed">
                   ${p.summary[currentLang]}
                 </p>
+
                 <ul class="space-y-1.5 pt-1">
                   ${p.highlights[currentLang].map(item => `
                     <li class="flex items-start gap-2 text-xs text-slate-600">
@@ -931,10 +1199,21 @@
                   `).join('')}
                 </ul>
               </div>
-              <div class="flex flex-wrap gap-1.5 pt-6 mt-6 border-t border-slate-100">
-                ${p.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">${tag}</span>
-                `).join('')}
+
+              <div class="pt-6 mt-6 border-t border-slate-100 space-y-4">
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.tags.map(tag => `
+                    <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">${tag}</span>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-mono text-[11px] text-slate-400">${p.readTime ? p.readTime[currentLang] : ''}</span>
+                  <button onclick="openArticleModal('${p.id}')" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 ${btnHover} transition-colors">
+                    <span>${currentLang === 'es' ? 'Leer artículo' : 'Read entry'}</span>
+                    <span>→</span>
+                  </button>
+                </div>
               </div>
             </article>
           `;
@@ -1080,6 +1359,54 @@
 
     function closeGuideModal() {
       const modal = document.getElementById('guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openArticleModal(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('article-modal-date').textContent = project.date || '';
+      document.getElementById('article-modal-readtime').textContent = project.readTime ? project.readTime[currentLang] : '';
+      document.getElementById('article-modal-badge').textContent = project.badge[currentLang];
+      document.getElementById('article-modal-title').textContent = project.title[currentLang];
+
+      const imgWrap = document.getElementById('article-modal-image-wrap');
+      const imgEl = document.getElementById('article-modal-image');
+      if (project.coverImage) {
+        imgEl.src = project.coverImage;
+        imgEl.alt = project.title[currentLang];
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      const paragraphs = (project.article && project.article[currentLang]) ? project.article[currentLang] : [project.summary[currentLang]];
+      document.getElementById('article-modal-body').innerHTML = paragraphs.map(text => `<p>${text}</p>`).join('');
+
+      document.getElementById('article-modal-keys-heading').textContent = currentLang === 'es'
+        ? 'Puntos clave del desarrollo'
+        : 'Key engineering highlights';
+
+      document.getElementById('article-modal-highlights').innerHTML = project.highlights[currentLang].map(item => `
+        <li class="flex items-start gap-2.5 text-sm text-slate-700">
+          <span class="text-rose-600 font-mono font-bold mt-0.5">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('article-modal-tags').innerHTML = project.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-medium">${tag}</span>
+      `).join('');
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
