@@ -64,6 +64,33 @@
       --poster-color: transparent;
     }
 
+    model-viewer .progress-bar {
+      display: block;
+      width: 36%;
+      height: 4px;
+      max-height: 2%;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      border-radius: 9999px;
+      background-color: rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    model-viewer .progress-bar.hide {
+      visibility: hidden;
+      transition: visibility 0.3s;
+    }
+
+    model-viewer .update-bar {
+      background-color: #0284C7;
+      width: 0%;
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.2s ease;
+    }
+
     /* Animación sutil para señal de telemetría en vivo */
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -248,8 +275,8 @@
               en: "Interactive 3D Model · Multi-Datalogger Electronic PCB"
             },
             subtitle: {
-              es: "Arrastra para rotar la PCB 360°, haz scroll para acercar o carga un archivo .GLB local.",
-              en: "Drag to rotate the PCB 360°, scroll to zoom, or load a local .GLB file."
+              es: "Arrastra para rotar en 360° o haz scroll para acercar y alejar.",
+              en: "Drag to rotate 360° or scroll to zoom in and out."
             }
           },
           gradeBadge: {
@@ -1048,32 +1075,17 @@
 
           <!-- VISOR 3D INTERACTIVO (<model-viewer> para .glb) -->
           <div id="article-3d-widget" class="hidden bg-white rounded-2xl border border-slate-200 border-t-4 border-t-sky-600 p-5 sm:p-6 lg:p-7 shadow-xs">
-            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
-              <div>
-                <div class="inline-flex items-center gap-2 mb-1.5">
-                  <span class="w-2 h-2 rounded-full bg-sky-600 live-dot"></span>
-                  <span class="font-mono text-[11px] font-semibold text-sky-700 uppercase tracking-wider">VISOR 3D INTERACTIVO · GLB</span>
-                </div>
-                <h3 id="article-3d-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900"></h3>
-                <p id="article-3d-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+            <div class="pb-4 mb-5 border-b border-slate-100">
+              <div class="inline-flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-600 live-dot"></span>
+                <span class="font-mono text-[11px] font-semibold text-sky-700 uppercase tracking-wider">VISOR 3D INTERACTIVO · GLB</span>
               </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-[11px] font-semibold transition-colors">
-                  <span>📂 Probar .GLB</span>
-                  <input type="file" accept=".glb,.gltf" onchange="handleLocal3DFile(event)" class="hidden" />
-                </label>
-                <button onclick="reset3DCamera()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] font-semibold transition-colors">
-                  ↺ Centrar vista
-                </button>
-                <button id="btn-3d-rotate" onclick="toggle3DRotation()" class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 font-mono text-[11px] font-semibold transition-colors">
-                  Rotación: ON
-                </button>
-              </div>
+              <h3 id="article-3d-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900"></h3>
+              <p id="article-3d-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
             </div>
 
             <div class="relative w-full min-h-[450px] rounded-xl overflow-hidden border border-slate-200 bg-tech-grid">
-              <!-- Componente web <model-viewer> de Google -->
+              <!-- Componente web <model-viewer> ligero: giro automático + control libre de cámara y zoom -->
               <model-viewer
                 id="project-model-viewer"
                 src="PCB_VERTICAL-compressed.glb"
@@ -1081,32 +1093,17 @@
                 alt="Placa electrónica PCB en 3D"
                 auto-rotate
                 camera-controls
-                tone-mapping="neutral"
-                shadow-intensity="1"
-                exposure="1"
-                loading="lazy"
                 style="width: 100%; height: 450px; background-color: transparent;"
               ></model-viewer>
 
-              <!-- Aviso si el archivo .glb aún no está subido en el repositorio -->
+              <!-- Aviso discreto si el archivo .glb aún no está subido en el repositorio -->
               <div id="model-3d-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-50/95 p-6 text-center">
-                <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mb-3">
-                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-                    <line x1="12" y1="22.08" x2="12" y2="12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-                  </svg>
-                </div>
                 <div class="font-display font-bold text-base text-slate-900">
-                  Visor 3D preparado para <span id="model-3d-filename" class="font-mono text-sky-700"></span>
+                  Modelo 3D: <span id="model-3d-filename" class="font-mono text-sky-700"></span>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600 max-w-md mt-1.5 leading-relaxed">
-                  Sube tu modelo optimizado en formato <strong>.GLB</strong> (junto con su imagen <code class="font-mono text-xs">poster.webp</code>) a la raíz de tu repositorio de GitHub, o pruébalo ahora mismo desde tu equipo:
+                  Sube el archivo <strong>.GLB</strong> a la raíz de tu repositorio para visualizarlo aquí automáticamente.
                 </p>
-                <label class="mt-4 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-mono text-xs font-semibold shadow-xs transition-colors">
-                  <span>📂 Seleccionar archivo .GLB de mi ordenador</span>
-                  <input type="file" accept=".glb,.gltf" onchange="handleLocal3DFile(event)" class="hidden" />
-                </label>
               </div>
             </div>
           </div>
@@ -1881,26 +1878,23 @@
     }
 
     function renderFooter() {
-      document.getElementById('footer-tagline').textContent = currentLang === 'es'
-        ? 'Ingeniero Electrónico Industrial · Universidad de Granada (UGR)'
-        : 'Industrial Electronic Engineer · University of Granada (UGR)';
-      document.getElementById('footer-email-text').textContent = PORTFOLIO_DATA.profile.email;
-      document.getElementById('footer-linkedin').href = PORTFOLIO_DATA.profile.linkedin;
-      document.getElementById('footer-github').href = PORTFOLIO_DATA.profile.github;
-      document.getElementById('footer-host-note').textContent = currentLang === 'es'
-        ? 'Alojamiento estático gratuito · Sin publicidad · GitHub Pages'
-        : 'Free static hosting · Ad-free · GitHub Pages';
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg);
-        }).catch(() => {
-          fallbackCopy(text, successMsg);
-        });
-      } else {
-        fallbackCopy(text, successMsg);
+      const taglineEl = document.getElementById('footer-tagline');
+      if (taglineEl) {
+        taglineEl.textContent = currentLang === 'es'
+          ? 'Ingeniero Electrónico Industrial · Universidad de Granada (UGR)'
+          : 'Industrial Electronic Engineer · University of Granada (UGR)';
+      }
+      const emailEl = document.getElementById('footer-email-text');
+      if (emailEl) emailEl.textContent = PORTFOLIO_DATA.profile.email;
+      const linkedinEl = document.getElementById('footer-linkedin');
+      if (linkedinEl) linkedinEl.href = PORTFOLIO_DATA.profile.linkedin;
+      const githubEl = document.getElementById('footer-github');
+      if (githubEl) githubEl.href = PORTFOLIO_DATA.profile.github;
+      const hostNoteEl = document.getElementById('footer-host-note');
+      if (hostNoteEl) {
+        hostNoteEl.textContent = currentLang === 'es'
+          ? 'Alojamiento estático gratuito · Sin publicidad · GitHub Pages'
+          : 'Free static hosting · Ad-free · GitHub Pages';
       }
     }
 
@@ -2295,57 +2289,8 @@
     }
 
     /* =====================================================================
-       VISOR 3D INTERACTIVO (<model-viewer> PARA MODELOS .GLB / .GLTF)
+       VISOR 3D INTERACTIVO (<model-viewer> PARA MODELOS .GLB)
        ===================================================================== */
-    function loadGlbUrlIntoViewer(url, posterUrl = '') {
-      const mv = document.getElementById('project-model-viewer');
-      const fallback = document.getElementById('model-3d-fallback');
-      if (!mv) return;
-
-      if (fallback) fallback.classList.add('hidden');
-      mv.classList.remove('hidden');
-
-      if (posterUrl) {
-        mv.setAttribute('poster', posterUrl);
-      } else {
-        mv.removeAttribute('poster');
-      }
-
-      mv.setAttribute('src', url);
-    }
-
-    function handleLocal3DFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const blobUrl = URL.createObjectURL(file);
-      loadGlbUrlIntoViewer(blobUrl);
-      showToast(currentLang === 'es' ? `Modelo 3D cargado: ${file.name}` : `3D model loaded: ${file.name}`);
-      event.target.value = '';
-    }
-
-    function reset3DCamera() {
-      const mv = document.getElementById('project-model-viewer');
-      if (mv) {
-        mv.cameraOrbit = 'auto auto auto';
-        mv.fieldOfView = 'auto';
-      }
-    }
-
-    function toggle3DRotation() {
-      const btn = document.getElementById('btn-3d-rotate');
-      const mv = document.getElementById('project-model-viewer');
-      if (!mv) return;
-
-      if (mv.hasAttribute('auto-rotate')) {
-        mv.removeAttribute('auto-rotate');
-        btn.textContent = 'Rotación: OFF';
-      } else {
-        mv.setAttribute('auto-rotate', '');
-        btn.textContent = 'Rotación: ON';
-      }
-    }
-
     function setup3DViewer(project) {
       const widget3d = document.getElementById('article-3d-widget');
       const mv = document.getElementById('project-model-viewer');
@@ -2359,6 +2304,7 @@
       }
 
       widget3d.classList.remove('hidden');
+      fallback.classList.add('hidden');
       document.getElementById('article-3d-title').textContent = project.model3d.title[currentLang];
       document.getElementById('article-3d-subtitle').textContent = project.model3d.subtitle[currentLang];
       filenameEl.textContent = project.model3d.file;
@@ -2367,15 +2313,15 @@
         mv.setAttribute('alt', project.model3d.alt[currentLang]);
       }
 
-      mv.onerror = () => {
-        fallback.classList.remove('hidden');
-      };
+      if (project.model3d.poster) {
+        mv.setAttribute('poster', project.model3d.poster);
+      } else {
+        mv.removeAttribute('poster');
+      }
 
-      mv.onload = () => {
-        fallback.classList.add('hidden');
-      };
-
-      loadGlbUrlIntoViewer(project.model3d.file, project.model3d.poster || '');
+      mv.onerror = () => fallback.classList.remove('hidden');
+      mv.onload = () => fallback.classList.add('hidden');
+      mv.setAttribute('src', project.model3d.file);
     }
 
     /* =====================================================================
