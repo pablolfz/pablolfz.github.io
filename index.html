@@ -227,6 +227,18 @@
           svgType: "iot",
           hasInteractiveArchitecture: true,
           hasTelemetryCharts: true,
+          liveWebDemo: {
+            url: "",
+            localFile: "tfg-web.html",
+            title: {
+              es: "Ventana Web Funcional · Panel Remoto del Multi-datalogger IoT",
+              en: "Functional Web Window · IoT Multi-Datalogger Remote Dashboard"
+            },
+            subtitle: {
+              es: "Interactúa en tiempo real con la interfaz web del datalogger dentro del artículo, o carga tu URL / archivo HTML real.",
+              en: "Interact in real time with the datalogger web interface inside the article, or load your real URL / HTML file."
+            }
+          },
           model3d: {
             file: "tfg-datalogger.step",
             altFile: "tfg-datalogger.glb",
@@ -816,7 +828,7 @@
           </div>
           <div class="lg:col-span-6">
             <p id="sec-proj-desc" class="text-slate-600 text-base leading-relaxed">
-              Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para leer la explicación completa e inspeccionar los modelos 3D.
+              Publicaciones detalladas sobre mi Trabajo Fin de Grado y proyectos de ingeniería desarrollados en la Universidad de Granada. Pulsa en cualquier entrada para abrir su URL propia, leer la explicación completa e inspeccionar los modelos 3D.
             </p>
           </div>
         </div>
@@ -953,6 +965,81 @@
         <div class="lg:col-span-9 space-y-10">
           <!-- Secciones dinámicas del proyecto -->
           <div id="article-sections-container" class="space-y-10"></div>
+
+          <!-- VENTANA DE APLICACIÓN WEB FUNCIONAL (IFRAME INTERACTIVO) -->
+          <div id="article-webdemo-widget" class="hidden bg-white rounded-2xl border border-slate-200 border-t-4 border-t-rose-600 p-6 sm:p-8 shadow-xs space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <div class="inline-flex items-center gap-2 mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                  <span class="font-mono text-[11px] font-semibold text-rose-600 uppercase tracking-wider">
+                    APLICACIÓN WEB EMBEBIDA · ENTORNO INTERACTIVO
+                  </span>
+                </div>
+                <h3 id="article-webdemo-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900"></h3>
+                <p id="article-webdemo-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="loadBuiltInWebDemo()" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-mono text-[11px] font-semibold transition-colors">
+                  ↺ Demo integrada
+                </button>
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white font-mono text-[11px] font-semibold transition-colors">
+                  <span>📂 Cargar .HTML</span>
+                  <input type="file" accept=".html,.htm" onchange="handleLocalWebFile(event)" class="hidden" />
+                </label>
+                <button onclick="openWebDemoNewTab()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[11px] font-semibold transition-colors">
+                  Abrir fuera ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Marco tipo navegador web con barra de direcciones funcional -->
+            <div class="rounded-xl overflow-hidden border border-slate-300 shadow-sm bg-slate-100">
+              <div class="px-3.5 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); navigateWebDemoUrl();" class="flex-1 min-w-[200px] flex items-center gap-2">
+                  <div class="flex-1 flex items-center bg-white border border-slate-200 rounded-lg px-3 py-1 text-xs font-mono text-slate-600 focus-within:border-rose-400">
+                    <span class="text-emerald-600 mr-1.5">🔒</span>
+                    <input
+                      id="webdemo-url-input"
+                      type="text"
+                      value="https://multidatalogger-iot.ugr.es/dashboard"
+                      placeholder="Pega una URL (https://...) o usa la demo integrada"
+                      class="w-full bg-transparent outline-none text-slate-700 font-mono text-[11px]"
+                    />
+                  </div>
+                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 font-mono text-[11px] font-semibold text-slate-700 transition-colors">
+                    Ir
+                  </button>
+                </form>
+
+                <span id="webdemo-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700">
+                  ● DEMO ACTIVA
+                </span>
+              </div>
+
+              <!-- Ventana de reproducción web (iframe) -->
+              <div class="relative w-full h-[33rem] sm:h-[36rem] bg-white">
+                <iframe
+                  id="tfg-webdemo-iframe"
+                  title="Ventana funcional de la web del Multi-datalogger IoT"
+                  class="w-full h-full border-0"
+                  sandbox="allow-scripts allow-same-origin allow-downloads allow-forms"
+                ></iframe>
+              </div>
+            </div>
+
+            <p class="font-mono text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+              <span>💡 Puedes interactuar con los canales, simular un corte de red con buffer local o descargar un archivo CSV real desde la ventana.</span>
+              <span>Configura <code class="text-rose-600">liveWebDemo.url</code> o sube <code class="text-sky-700">tfg-web.html</code> para mostrar tu despliegue externo.</span>
+            </p>
+          </div>
 
           <!-- VISOR CAD 3D INTERACTIVO (.step / .glb) -->
           <div id="article-3d-widget" class="hidden bg-white rounded-2xl border border-slate-200 border-t-4 border-t-sky-600 p-6 sm:p-8 shadow-xs">
@@ -1304,6 +1391,13 @@
           <h3 class="font-display font-bold text-base text-slate-900 mb-1">3. Cómo subir tus modelos CAD 3D (.step o .glb)</h3>
           <p>
             Exporta tus piezas o ensamblajes directamente desde SolidWorks en formato <strong>.STEP</strong> (AP203 / AP214) y súbelos a la raíz de tu repositorio en GitHub con los nombres <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">tfg-datalogger.step</code>, <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">pilona-telesilla.step</code> y <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">presa-acequia-cadi.step</code>. El visor los renderiza automáticamente en el navegador.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">4. Cómo enlazar la web real de tu TFG en la ventana embebida</h3>
+          <p>
+            La ventana del TFG incluye por defecto una versión funcional interactiva. Si quieres que cargue directamente tu web publicada o tu archivo HTML original, indica su enlace en <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">liveWebDemo.url</code> o sube el archivo <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">tfg-web.html</code> a tu repositorio.
           </p>
         </div>
       </div>
@@ -1872,118 +1966,498 @@
     }
 
     /* =====================================================================
+       VENTANA WEB FUNCIONAL EMBEBIDA PARA EL ARTÍCULO DEL TFG
+       ===================================================================== */
+    let currentWebDemoMode = 'builtin';
+    let currentWebDemoUrl = '';
+
+    function getBuiltInWebDemoSrcdoc() {
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: #0F172A; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="p-4 sm:p-6 space-y-5">
+  <!-- Cabecera de la web del Multi-datalogger -->
+  <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center mono text-xs">IoT</div>
+      <div>
+        <div class="font-bold text-sm sm:text-base text-slate-900">Multi-Datalogger IoT · Monitor Remoto</div>
+        <div class="mono text-[11px] text-slate-500">Nodo: UGR-LABIC-01 · Firmware v2.4 · RTC Sincronizado</div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="conn-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 mono text-[11px] font-semibold">
+        ● CONECTADO (NUBE)
+      </span>
+      <button id="btn-network" onclick="toggleNetworkOutage()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 mono text-[11px] font-semibold transition-colors">
+        Simular corte Wi-Fi
+      </button>
+      <button id="btn-stream" onclick="toggleStream()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white mono text-[11px] font-semibold transition-colors">
+        ⏸ Pausar
+      </button>
+    </div>
+  </div>
+
+  <!-- Tarjetas de lectura instantánea de los 4 canales -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div onclick="selectChannel(0)" id="card-0" class="cursor-pointer bg-white rounded-xl border-2 border-rose-500 p-3.5 shadow-2xs transition-all">
+      <div class="flex items-center justify-between mono text-[10px] text-slate-400">
+        <span>CH01 · PT100</span>
+        <span class="text-rose-600 font-semibold">ACTIVO</span>
+      </div>
+      <div class="text-xs font-semibold text-slate-700 mt-1">Temperatura</div>
+      <div id="val-0" class="text-2xl font-bold text-slate-900 mono mt-1">23.4 °C</div>
+    </div>
+
+    <div onclick="selectChannel(1)" id="card-1" class="cursor-pointer bg-white rounded-xl border border-slate-200 hover:border-sky-400 p-3.5 shadow-2xs transition-all">
+      <div class="flex items-center justify-between mono text-[10px] text-slate-400">
+        <span>CH02 · CAPACITIVO</span>
+        <span>VER</span>
+      </div>
+      <div class="text-xs font-semibold text-slate-700 mt-1">Humedad Relativa</div>
+      <div id="val-1" class="text-2xl font-bold text-slate-900 mono mt-1">54.2 %</div>
+    </div>
+
+    <div onclick="selectChannel(2)" id="card-2" class="cursor-pointer bg-white rounded-xl border border-slate-200 hover:border-emerald-400 p-3.5 shadow-2xs transition-all">
+      <div class="flex items-center justify-between mono text-[10px] text-slate-400">
+        <span>CH03 · ADC 16-BIT</span>
+        <span>VER</span>
+      </div>
+      <div class="text-xs font-semibold text-slate-700 mt-1">Tensión Bus DC</div>
+      <div id="val-2" class="text-2xl font-bold text-slate-900 mono mt-1">24.08 V</div>
+    </div>
+
+    <div onclick="selectChannel(3)" id="card-3" class="cursor-pointer bg-white rounded-xl border border-slate-200 hover:border-amber-400 p-3.5 shadow-2xs transition-all">
+      <div class="flex items-center justify-between mono text-[10px] text-slate-400">
+        <span>CH04 · PIEZO UMP</span>
+        <span>VER</span>
+      </div>
+      <div class="text-xs font-semibold text-slate-700 mt-1">Deformación / Pico</div>
+      <div id="val-3" class="text-2xl font-bold text-slate-900 mono mt-1">1.12 mV</div>
+    </div>
+  </div>
+
+  <!-- Gráfica en tiempo real + controles de exportación -->
+  <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span id="chart-ch-title" class="font-bold text-sm text-slate-900">CH01 · Evolución temporal de Temperatura (°C)</span>
+        <span id="buffer-info" class="block mono text-[11px] text-slate-500">Muestras almacenadas: 30 · Buffer local: 0 pendientes</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="rate-select" onchange="changeRate()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 mono text-xs text-slate-700">
+          <option value="800">Muestreo: 0.8 s</option>
+          <option value="400">Muestreo: 0.4 s</option>
+          <option value="1500">Muestreo: 1.5 s</option>
+        </select>
+        <button onclick="downloadCSV()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white mono text-xs font-semibold transition-colors">
+          ↓ Exportar CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-slate-50 rounded-lg border border-slate-200 p-2">
+      <svg id="live-svg" viewBox="0 0 700 185" class="w-full h-44"></svg>
+    </div>
+  </div>
+
+  <script>
+    let running = true;
+    let offline = false;
+    let bufferedCount = 0;
+    let activeCh = 0;
+    let intervalMs = 800;
+    let timer = null;
+
+    const channels = [
+      { name: 'CH01 · Evolución temporal de Temperatura (°C)', unit: '°C', color: '#E11D48', min: 18, max: 30, data: [] },
+      { name: 'CH02 · Evolución temporal de Humedad Relativa (%)', unit: '%', color: '#0284C7', min: 35, max: 80, data: [] },
+      { name: 'CH03 · Evolución temporal de Tensión Bus DC (V)', unit: 'V', color: '#059669', min: 22, max: 26, data: [] },
+      { name: 'CH04 · Respuesta Dinámica Sensor Piezoeléctrico (mV)', unit: 'mV', color: '#D97706', min: -3, max: 4, data: [] }
+    ];
+
+    const logs = [];
+
+    function pushSample(tStep) {
+      const now = new Date().toLocaleTimeString('es-ES');
+      const v0 = +(23.4 + Math.sin(tStep * 0.25) * 1.4 + (Math.random() - 0.5) * 0.3).toFixed(2);
+      const v1 = +(54.2 - Math.sin(tStep * 0.25) * 3.5 + (Math.random() - 0.5) * 0.6).toFixed(1);
+      const v2 = +(24.05 + Math.cos(tStep * 0.4) * 0.18 + (Math.random() - 0.5) * 0.05).toFixed(2);
+      const spike = (tStep % 7 === 0) ? 2.6 : 0;
+      const v3 = +(0.25 * Math.sin(tStep * 1.3) + spike + (Math.random() - 0.5) * 0.2).toFixed(2);
+
+      const vals = [v0, v1, v2, v3];
+      vals.forEach((v, idx) => {
+        channels[idx].data.push(v);
+        if (channels[idx].data.length > 35) channels[idx].data.shift();
+        document.getElementById('val-' + idx).textContent = v + ' ' + channels[idx].unit;
+      });
+
+      logs.push({ time: now, temp: v0, hum: v1, volt: v2, piezo: v3, synced: !offline });
+      if (offline) bufferedCount++;
+    }
+
+    let stepCounter = 0;
+    for (let i = 0; i < 30; i++) pushSample(stepCounter++);
+
+    function selectChannel(idx) {
+      activeCh = idx;
+      const colors = ['border-rose-500', 'border-sky-500', 'border-emerald-500', 'border-amber-500'];
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('card-' + i);
+        el.className = i === idx
+          ? 'cursor-pointer bg-white rounded-xl border-2 ' + colors[i] + ' p-3.5 shadow-2xs transition-all'
+          : 'cursor-pointer bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs transition-all';
+      }
+      document.getElementById('chart-ch-title').textContent = channels[idx].name;
+      renderChart();
+    }
+
+    function renderChart() {
+      const ch = channels[activeCh];
+      const svg = document.getElementById('live-svg');
+      const W = 700, H = 185, padL = 42, padR = 16, padT = 16, padB = 24;
+      const pW = W - padL - padR, pH = H - padT - padB;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * pH;
+        const val = (ch.max - (g / 4) * (ch.max - ch.min)).toFixed(1);
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
+        grid += '<text x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#64748B">' + val + '</text>';
+      }
+
+      const pts = ch.data.map((v, i) => {
+        const x = padL + (i / Math.max(1, ch.data.length - 1)) * pW;
+        const norm = Math.max(0, Math.min(1, (v - ch.min) / (ch.max - ch.min)));
+        const y = padT + (1 - norm) * pH;
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      });
+
+      const lastPt = pts[pts.length - 1].split(',');
+      svg.innerHTML = grid +
+        '<polyline fill="none" stroke="' + ch.color + '" stroke-width="2.4" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' +
+        '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="4.5" fill="' + ch.color + '" stroke="#fff" stroke-width="1.5"/>';
+
+      document.getElementById('buffer-info').textContent =
+        'Muestras registradas: ' + logs.length + ' · Buffer local: ' + bufferedCount + ' muestras ' + (offline ? '(retenidas sin red)' : '(sincronizadas)');
+    }
+
+    function tick() {
+      if (!running) return;
+      pushSample(stepCounter++);
+      renderChart();
+    }
+
+    function startLoop() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(tick, intervalMs);
+    }
+
+    function toggleStream() {
+      running = !running;
+      const btn = document.getElementById('btn-stream');
+      btn.textContent = running ? '⏸ Pausar' : '▶ Reanudar';
+    }
+
+    function toggleNetworkOutage() {
+      offline = !offline;
+      const pill = document.getElementById('conn-pill');
+      const btn = document.getElementById('btn-network');
+      if (offline) {
+        pill.className = 'px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 mono text-[11px] font-semibold';
+        pill.textContent = '⚠ SIN RED · GUARDANDO EN BUFFER LOCAL';
+        btn.textContent = 'Restaurar conexión';
+      } else {
+        bufferedCount = 0;
+        pill.className = 'px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 mono text-[11px] font-semibold';
+        pill.textContent = '● CONECTADO (BUFFER SINCRONIZADO)';
+        btn.textContent = 'Simular corte Wi-Fi';
+      }
+      renderChart();
+    }
+
+    function changeRate() {
+      intervalMs = Number(document.getElementById('rate-select').value) || 800;
+      startLoop();
+    }
+
+    function downloadCSV() {
+      const header = 'Hora,Temperatura_C,Humedad_pct,Tension_V,Piezo_mV\\n';
+      const rows = logs.map(r => [r.time, r.temp, r.hum, r.volt, r.piezo].join(',')).join('\\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'telemetria_multidatalogger_tfg.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderChart();
+    startLoop();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function loadBuiltInWebDemo() {
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const urlInput = document.getElementById('webdemo-url-input');
+      const badge = document.getElementById('webdemo-status-badge');
+      if (!iframe) return;
+
+      currentWebDemoMode = 'builtin';
+      currentWebDemoUrl = '';
+      iframe.removeAttribute('src');
+      iframe.srcdoc = getBuiltInWebDemoSrcdoc();
+      if (urlInput) urlInput.value = 'https://multidatalogger-iot.ugr.es/dashboard';
+      if (badge) badge.textContent = '● DEMO ACTIVA';
+    }
+
+    function loadExternalWebDemoUrl(rawUrl) {
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const urlInput = document.getElementById('webdemo-url-input');
+      const badge = document.getElementById('webdemo-status-badge');
+      if (!iframe || !rawUrl) return;
+
+      let formattedUrl = rawUrl.trim();
+      if (!/^https?:\/\//i.test(formattedUrl) && !formattedUrl.startsWith('blob:') && !formattedUrl.endsWith('.html')) {
+        formattedUrl = 'https://' + formattedUrl;
+      }
+
+      currentWebDemoMode = 'url';
+      currentWebDemoUrl = formattedUrl;
+      iframe.removeAttribute('srcdoc');
+      iframe.src = formattedUrl;
+      if (urlInput) urlInput.value = formattedUrl;
+      if (badge) badge.textContent = '● URL EXTERNA';
+    }
+
+    function navigateWebDemoUrl() {
+      const val = document.getElementById('webdemo-url-input').value.trim();
+      if (!val || val === 'https://multidatalogger-iot.ugr.es/dashboard') {
+        loadBuiltInWebDemo();
+        return;
+      }
+      loadExternalWebDemoUrl(val);
+    }
+
+    function handleLocalWebFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const urlInput = document.getElementById('webdemo-url-input');
+      const badge = document.getElementById('webdemo-status-badge');
+
+      currentWebDemoMode = 'file';
+      currentWebDemoUrl = blobUrl;
+      iframe.removeAttribute('srcdoc');
+      iframe.src = blobUrl;
+      if (urlInput) urlInput.value = file.name;
+      if (badge) badge.textContent = '● ARCHIVO LOCAL';
+      showToast(currentLang === 'es' ? `Web cargada: ${file.name}` : `Web loaded: ${file.name}`);
+      event.target.value = '';
+    }
+
+    function openWebDemoNewTab() {
+      if (currentWebDemoMode !== 'builtin' && currentWebDemoUrl) {
+        window.open(currentWebDemoUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const blob = new Blob([getBuiltInWebDemoSrcdoc()], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    async function setupWebDemoViewer(project) {
+      const widgetEl = document.getElementById('article-webdemo-widget');
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      if (!widgetEl || !iframe) return;
+
+      if (!project.liveWebDemo) {
+        widgetEl.classList.add('hidden');
+        iframe.removeAttribute('src');
+        iframe.removeAttribute('srcdoc');
+        return;
+      }
+
+      widgetEl.classList.remove('hidden');
+      document.getElementById('article-webdemo-title').textContent = project.liveWebDemo.title[currentLang];
+      document.getElementById('article-webdemo-subtitle').textContent = project.liveWebDemo.subtitle[currentLang];
+
+      if (project.liveWebDemo.url) {
+        loadExternalWebDemoUrl(project.liveWebDemo.url);
+        return;
+      }
+
+      try {
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        if (isHttp && project.liveWebDemo.localFile) {
+          const resolved = new URL(project.liveWebDemo.localFile, window.location.href).href;
+          const res = await fetch(resolved, { method: 'HEAD' });
+          if (res.ok) {
+            loadExternalWebDemoUrl(resolved);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      loadBuiltInWebDemo();
+    }
+
+    /* =====================================================================
        VISOR CAD 3D INTERACTIVO (.STEP / .STP CON THREE.JS Y .GLB)
        ===================================================================== */
     let stepViewerState = {
-      renderer: null,
       scene: null,
       camera: null,
+      renderer: null,
       controls: null,
       modelGroup: null,
-      animId: null,
+      animFrameId: null,
       autoRotate: true,
       defaultCamPos: null
     };
-    let occtInstancePromise = null;
 
-    function getOcctInstance() {
-      if (!occtInstancePromise && typeof occtimportjs === 'function') {
-        occtInstancePromise = occtimportjs({
-          locateFile: (path) => `https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/${path}`
-        });
-      }
-      return occtInstancePromise;
-    }
-
-    function disposeStepViewer() {
-      if (stepViewerState.animId) {
-        cancelAnimationFrame(stepViewerState.animId);
-        stepViewerState.animId = null;
-      }
+    function initStepThreeEngine() {
       const container = document.getElementById('step-three-container');
-      if (container) {
-        container.innerHTML = '';
-        container.classList.add('hidden');
-      }
+      if (!container || typeof THREE === 'undefined') return;
+
       if (stepViewerState.renderer) {
-        stepViewerState.renderer.dispose();
-        stepViewerState.renderer = null;
+        return;
       }
-      stepViewerState.scene = null;
-      stepViewerState.camera = null;
-      stepViewerState.controls = null;
-      stepViewerState.modelGroup = null;
+
+      const width = container.clientWidth || 720;
+      const height = container.clientHeight || 400;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.01, 10000);
+      camera.position.set(140, 110, 160);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.95);
+      hemiLight.position.set(0, 300, 0);
+      scene.add(hemiLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.9);
+      dirLight1.position.set(200, 300, 200);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0xe0f2fe, 0.45);
+      dirLight2.position.set(-200, -100, -150);
+      scene.add(dirLight2);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.autoRotate = stepViewerState.autoRotate;
+      controls.autoRotateSpeed = 1.6;
+
+      stepViewerState.scene = scene;
+      stepViewerState.camera = camera;
+      stepViewerState.renderer = renderer;
+      stepViewerState.controls = controls;
+
+      window.addEventListener('resize', () => {
+        if (!container.classList.contains('hidden') && stepViewerState.renderer) {
+          const w = container.clientWidth || 720;
+          const h = container.clientHeight || 400;
+          stepViewerState.camera.aspect = w / h;
+          stepViewerState.camera.updateProjectionMatrix();
+          stepViewerState.renderer.setSize(w, h);
+        }
+      });
+
+      function animateStep() {
+        stepViewerState.animFrameId = requestAnimationFrame(animateStep);
+        if (stepViewerState.controls) {
+          stepViewerState.controls.autoRotate = stepViewerState.autoRotate;
+          stepViewerState.controls.update();
+        }
+        if (stepViewerState.renderer && stepViewerState.scene && stepViewerState.camera) {
+          stepViewerState.renderer.render(stepViewerState.scene, stepViewerState.camera);
+        }
+      }
+      animateStep();
     }
 
-    async function renderStepBufferInThree(arrayBuffer) {
+    async function loadStepBufferIntoViewer(arrayBuffer, fileLabel) {
       const container = document.getElementById('step-three-container');
       const mv = document.getElementById('project-model-viewer');
       const fallback = document.getElementById('model-3d-fallback');
       const loading = document.getElementById('model-3d-loading');
 
+      if (typeof occtimportjs === 'undefined' || typeof THREE === 'undefined') {
+        showToast('Motor CAD WebAssembly no disponible');
+        return;
+      }
+
       fallback.classList.add('hidden');
       mv.classList.add('hidden');
+      container.classList.remove('hidden');
       loading.classList.remove('hidden');
 
-      try {
-        const occt = await getOcctInstance();
-        if (!occt) throw new Error('OCCT WASM no disponible');
+      initStepThreeEngine();
 
-        const fileBuffer = new Uint8Array(arrayBuffer);
-        const result = occt.ReadStepFile(fileBuffer, null);
+      try {
+        const occt = await occtimportjs({
+          locateFile: (name) => `https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/${name}`
+        });
+
+        const fileBytes = new Uint8Array(arrayBuffer);
+        const result = occt.ReadStepFile(fileBytes, null);
+
         if (!result || !result.success || !result.meshes || result.meshes.length === 0) {
-          throw new Error('No se pudo leer la geometría STEP');
+          throw new Error('No se encontraron sólidos en el archivo STEP');
         }
 
-        disposeStepViewer();
-        container.classList.remove('hidden');
-
-        const width = container.clientWidth || 720;
-        const height = container.clientHeight || 400;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100000);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height);
-        renderer.outputEncoding = THREE.sRGBEncoding;
-        container.appendChild(renderer.domElement);
-
-        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.55));
-        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
-        dirLight1.position.set(1, 1.5, 1.2);
-        scene.add(dirLight1);
-        const dirLight2 = new THREE.DirectionalLight(0xe2e8f0, 0.45);
-        dirLight2.position.set(-1, -0.8, -1);
-        scene.add(dirLight2);
+        if (stepViewerState.modelGroup) {
+          stepViewerState.scene.remove(stepViewerState.modelGroup);
+        }
 
         const group = new THREE.Group();
 
-        result.meshes.forEach(meshData => {
+        result.meshes.forEach((meshData) => {
           const geometry = new THREE.BufferGeometry();
-          const posArr = meshData.attributes.position.array;
-          geometry.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
+          geometry.setAttribute('position', new THREE.Float32BufferAttribute(meshData.attributes.position.array, 3));
 
-          if (meshData.attributes.normal && meshData.attributes.normal.array) {
+          if (meshData.attributes.normal) {
             geometry.setAttribute('normal', new THREE.Float32BufferAttribute(meshData.attributes.normal.array, 3));
           } else {
             geometry.computeVertexNormals();
           }
 
-          if (meshData.index && meshData.index.array) {
-            geometry.setIndex(new THREE.Uint32BufferAttribute(meshData.index.array, 1));
+          if (meshData.index) {
+            geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(meshData.index.array), 1));
           }
 
-          let baseColor = new THREE.Color(0x64748b);
+          let colorHex = 0x64748b;
           if (meshData.color && meshData.color.length >= 3) {
-            baseColor = new THREE.Color(meshData.color[0], meshData.color[1], meshData.color[2]);
+            colorHex = new THREE.Color(meshData.color[0], meshData.color[1], meshData.color[2]);
           }
 
           const material = new THREE.MeshStandardMaterial({
-            color: baseColor,
-            metalness: 0.25,
+            color: colorHex,
+            metalness: 0.35,
             roughness: 0.42,
             side: THREE.DoubleSide
           });
@@ -1991,10 +2465,10 @@
           const mesh = new THREE.Mesh(geometry, material);
           group.add(mesh);
 
-          const edges = new THREE.EdgesGeometry(geometry, 32);
+          const edges = new THREE.EdgesGeometry(geometry, 28);
           const line = new THREE.LineSegments(
             edges,
-            new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.22 })
+            new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 })
           );
           group.add(line);
         });
@@ -2003,162 +2477,78 @@
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         group.position.sub(center);
-        scene.add(group);
 
-        const maxDim = Math.max(size.x, size.y, size.z) || 10;
-        const fovRad = camera.fov * (Math.PI / 180);
-        const dist = (maxDim / (2 * Math.tan(fovRad / 2))) * 1.55;
+        stepViewerState.scene.add(group);
+        stepViewerState.modelGroup = group;
 
-        camera.near = Math.max(0.01, maxDim / 1000);
-        camera.far = Math.max(1000, maxDim * 100);
-        camera.position.set(dist * 0.85, dist * 0.65, dist * 0.95);
-        camera.updateProjectionMatrix();
+        const maxDim = Math.max(size.x, size.y, size.z) || 100;
+        const dist = maxDim * 1.65;
+        stepViewerState.camera.position.set(dist * 0.85, dist * 0.65, dist * 0.95);
+        stepViewerState.camera.near = maxDim / 1000;
+        stepViewerState.camera.far = maxDim * 50;
+        stepViewerState.camera.updateProjectionMatrix();
 
-        const controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.07;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 1.6;
-        controls.target.set(0, 0, 0);
-        controls.update();
+        stepViewerState.controls.target.set(0, 0, 0);
+        stepViewerState.controls.update();
+        stepViewerState.defaultCamPos = stepViewerState.camera.position.clone();
 
-        stepViewerState = {
-          renderer,
-          scene,
-          camera,
-          controls,
-          modelGroup: group,
-          animId: null,
-          autoRotate: true,
-          defaultCamPos: camera.position.clone()
-        };
+        const w = container.clientWidth || 720;
+        const h = container.clientHeight || 400;
+        stepViewerState.renderer.setSize(w, h);
 
-        document.getElementById('btn-3d-rotate').textContent = 'Rotación: ON';
-
-        const animate = () => {
-          if (!stepViewerState.renderer) return;
-          stepViewerState.animId = requestAnimationFrame(animate);
-          controls.update();
-          renderer.render(scene, camera);
-        };
-        animate();
-
-        const onResize = () => {
-          if (!stepViewerState.renderer || container.classList.contains('hidden')) return;
-          const w = container.clientWidth || 720;
-          const h = container.clientHeight || 400;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        };
-        window.addEventListener('resize', onResize, { passive: true });
-      } finally {
         loading.classList.add('hidden');
+        if (fileLabel) {
+          showToast(currentLang === 'es' ? `Modelo STEP cargado: ${fileLabel}` : `STEP model loaded: ${fileLabel}`);
+        }
+      } catch (err) {
+        loading.classList.add('hidden');
+        container.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        showToast(currentLang === 'es' ? 'Error al leer el archivo .STEP' : 'Failed to parse .STEP file');
       }
     }
 
-    function renderGlbUrlInModelViewer(url) {
-      disposeStepViewer();
+    function loadGlbUrlIntoViewer(url) {
+      const container = document.getElementById('step-three-container');
       const mv = document.getElementById('project-model-viewer');
       const fallback = document.getElementById('model-3d-fallback');
+      const loading = document.getElementById('model-3d-loading');
+
+      loading.classList.add('hidden');
+      container.classList.add('hidden');
       fallback.classList.add('hidden');
       mv.classList.remove('hidden');
-      mv.setAttribute('auto-rotate', '');
-      document.getElementById('btn-3d-rotate').textContent = 'Rotación: ON';
       mv.src = url;
     }
 
-    async function handleLocal3DFile(event) {
+    function handleLocal3DFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const lower = file.name.toLowerCase();
 
-      const fileName = file.name.toLowerCase();
-      try {
-        if (fileName.endsWith('.step') || fileName.endsWith('.stp')) {
-          const buffer = await file.arrayBuffer();
-          await renderStepBufferInThree(buffer);
-          showToast(currentLang === 'es' ? `Modelo STEP cargado: ${file.name}` : `STEP model loaded: ${file.name}`);
-        } else if (fileName.endsWith('.glb') || fileName.endsWith('.gltf')) {
-          const blobUrl = URL.createObjectURL(file);
-          renderGlbUrlInModelViewer(blobUrl);
-          showToast(currentLang === 'es' ? `Modelo 3D cargado: ${file.name}` : `3D model loaded: ${file.name}`);
-        } else {
-          showToast(currentLang === 'es' ? 'Formato no compatible. Usa .step, .stp o .glb' : 'Unsupported format. Use .step, .stp or .glb');
-        }
-      } catch (err) {
-        showToast(currentLang === 'es' ? 'Error al procesar el archivo CAD' : 'Error parsing CAD file');
+      if (lower.endsWith('.step') || lower.endsWith('.stp')) {
+        const reader = new FileReader();
+        reader.onload = (e) => loadStepBufferIntoViewer(e.target.result, file.name);
+        reader.readAsArrayBuffer(file);
+      } else {
+        const blobUrl = URL.createObjectURL(file);
+        loadGlbUrlIntoViewer(blobUrl);
+        showToast(currentLang === 'es' ? `Modelo 3D cargado: ${file.name}` : `3D model loaded: ${file.name}`);
       }
       event.target.value = '';
     }
 
-    async function setup3DViewer(project) {
-      const widgetEl = document.getElementById('article-3d-widget');
-      const mv = document.getElementById('project-model-viewer');
-      const fallback = document.getElementById('model-3d-fallback');
-
-      disposeStepViewer();
-
-      if (!project.model3d) {
-        widgetEl.classList.add('hidden');
-        return;
-      }
-
-      widgetEl.classList.remove('hidden');
-      document.getElementById('article-3d-title').textContent = project.model3d.title[currentLang];
-      document.getElementById('article-3d-subtitle').textContent = project.model3d.subtitle[currentLang];
-      document.getElementById('model-3d-filename').textContent = project.model3d.file;
-
-      const showFallback = () => {
-        disposeStepViewer();
-        mv.removeAttribute('src');
-        mv.classList.add('hidden');
-        fallback.classList.remove('hidden');
-      };
-
-      try {
-        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-        if (!isHttp) {
-          showFallback();
-          return;
-        }
-
-        const candidates = [project.model3d.file, project.model3d.altFile].filter(Boolean);
-        let foundUrl = null;
-
-        for (const candidate of candidates) {
-          const resolved = new URL(candidate, window.location.href).href;
-          const res = await fetch(resolved, { method: 'HEAD' });
-          if (res.ok) {
-            foundUrl = resolved;
-            break;
-          }
-        }
-
-        if (!foundUrl) {
-          showFallback();
-          return;
-        }
-
-        if (foundUrl.toLowerCase().endsWith('.step') || foundUrl.toLowerCase().endsWith('.stp')) {
-          const res = await fetch(foundUrl);
-          const buffer = await res.arrayBuffer();
-          await renderStepBufferInThree(buffer);
-        } else {
-          mv.onerror = showFallback;
-          renderGlbUrlInModelViewer(foundUrl);
-        }
-      } catch (err) {
-        showFallback();
-      }
-    }
-
     function reset3DCamera() {
-      if (stepViewerState.camera && stepViewerState.controls && stepViewerState.defaultCamPos) {
-        stepViewerState.camera.position.copy(stepViewerState.defaultCamPos);
+      const container = document.getElementById('step-three-container');
+      if (!container.classList.contains('hidden') && stepViewerState.camera && stepViewerState.controls) {
+        if (stepViewerState.defaultCamPos) {
+          stepViewerState.camera.position.copy(stepViewerState.defaultCamPos);
+        }
         stepViewerState.controls.target.set(0, 0, 0);
         stepViewerState.controls.update();
         return;
       }
+
       const mv = document.getElementById('project-model-viewer');
       if (mv) {
         mv.cameraOrbit = 'auto auto auto';
@@ -2168,12 +2558,13 @@
 
     function toggle3DRotation() {
       const btn = document.getElementById('btn-3d-rotate');
-      if (stepViewerState.controls) {
+      const container = document.getElementById('step-three-container');
+      if (!container.classList.contains('hidden')) {
         stepViewerState.autoRotate = !stepViewerState.autoRotate;
-        stepViewerState.controls.autoRotate = stepViewerState.autoRotate;
         btn.textContent = stepViewerState.autoRotate ? 'Rotación: ON' : 'Rotación: OFF';
         return;
       }
+
       const mv = document.getElementById('project-model-viewer');
       if (!mv) return;
       if (mv.hasAttribute('auto-rotate')) {
@@ -2185,51 +2576,101 @@
       }
     }
 
-    /* =====================================================================
-       SIMULACIÓN REAL FERROVIARIA (16 EJES) Y TELEMETRÍA AMBIENTAL
-       ===================================================================== */
-    const RAIL_AXLES_DATA = [
-      { id: 1, x: 0.14, bogie: 'double', peakPos: 3.85, peakNeg: -4.95, defect: false },
-      { id: 2, x: 0.24, bogie: 'double', peakPos: 3.92, peakNeg: -4.15, defect: false },
-      { id: 3, x: 0.44, bogie: 'double', peakPos: 3.55, peakNeg: -4.95, defect: false },
-      { id: 4, x: 0.54, bogie: 'double', peakPos: 3.72, peakNeg: -4.25, defect: false },
-      { id: 5, x: 0.78, bogie: 'single', peakPos: 2.28, peakNeg: -3.05, defect: false },
-      { id: 6, x: 1.04, bogie: 'single', peakPos: 3.08, peakNeg: -4.35, defect: false },
-      { id: 7, x: 1.32, bogie: 'single', peakPos: 2.82, peakNeg: -3.95, defect: false },
-      { id: 8, x: 1.60, bogie: 'single', peakPos: 2.84, peakNeg: -3.90, defect: false },
-      { id: 9, x: 1.88, bogie: 'single', peakPos: 2.82, peakNeg: -3.98, defect: false },
-      { id: 10, x: 2.16, bogie: 'single', peakPos: 2.84, peakNeg: -3.92, defect: false },
-      { id: 11, x: 2.44, bogie: 'single', peakPos: 3.02, peakNeg: -4.22, defect: false },
-      { id: 12, x: 2.72, bogie: 'single', peakPos: 3.00, peakNeg: -4.20, defect: false },
-      { id: 13, x: 3.00, bogie: 'single', peakPos: 3.01, peakNeg: -4.18, defect: false },
-      { id: 14, x: 3.28, bogie: 'single', peakPos: 3.02, peakNeg: -4.16, defect: false },
-      { id: 15, x: 3.56, bogie: 'single', peakPos: 3.48, peakNeg: -4.85, defect: true },
-      { id: 16, x: 3.80, bogie: 'single', peakPos: 2.25, peakNeg: -2.95, defect: false }
-    ];
+    async function setup3DViewer(project) {
+      const widget3d = document.getElementById('article-3d-widget');
+      const mv = document.getElementById('project-model-viewer');
+      const container = document.getElementById('step-three-container');
+      const fallback = document.getElementById('model-3d-fallback');
+      const loading = document.getElementById('model-3d-loading');
+      const filenameEl = document.getElementById('model-3d-filename');
 
-    function evalRailPulse(t, axle, isUMP) {
-      const dt = t - axle.x;
-      if (dt < -0.045 || dt > 0.22) return 0;
-
-      const scale = isUMP ? 1.0 : 0.72;
-      const delay = isUMP ? 0 : 0.022;
-      const u = dt - delay;
-
-      const negWidth = isUMP ? 0.011 : 0.014;
-      const negPulse = axle.peakNeg * scale * Math.exp(-Math.pow((u + 0.008) / negWidth, 2));
-
-      let posPulse = 0;
-      if (u > 0) {
-        const rise = 1 - Math.exp(-u / (isUMP ? 0.007 : 0.011));
-        const decay = Math.exp(-u / (isUMP ? 0.032 : 0.042));
-        posPulse = axle.peakPos * scale * 1.38 * rise * decay;
+      if (!project.model3d) {
+        widget3d.classList.add('hidden');
+        mv.removeAttribute('src');
+        return;
       }
 
-      const defectRipple = (axle.defect && isUMP && u > -0.01 && u < 0.05)
-        ? 0.28 * Math.sin(u * 380) * Math.exp(-Math.abs(u) / 0.025)
-        : 0;
+      widget3d.classList.remove('hidden');
+      document.getElementById('article-3d-title').textContent = project.model3d.title[currentLang];
+      document.getElementById('article-3d-subtitle').textContent = project.model3d.subtitle[currentLang];
+      filenameEl.textContent = project.model3d.file;
 
-      return negPulse + posPulse + defectRipple;
+      loading.classList.add('hidden');
+      container.classList.add('hidden');
+      mv.classList.add('hidden');
+      fallback.classList.remove('hidden');
+
+      const candidates = [project.model3d.file, project.model3d.altFile].filter(Boolean);
+
+      try {
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        if (!isHttp) return;
+
+        for (const candidate of candidates) {
+          const resolvedUrl = new URL(candidate, window.location.href).href;
+          const headRes = await fetch(resolvedUrl, { method: 'HEAD' });
+          if (headRes.ok) {
+            if (candidate.toLowerCase().endsWith('.step') || candidate.toLowerCase().endsWith('.stp')) {
+              const fileRes = await fetch(resolvedUrl);
+              const buf = await fileRes.arrayBuffer();
+              await loadStepBufferIntoViewer(buf, null);
+            } else {
+              loadGlbUrlIntoViewer(resolvedUrl);
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        // Mantiene el panel informativo si aún no se ha subido el archivo CAD al repositorio
+      }
+    }
+
+    /* =====================================================================
+       SIMULACIÓN FERROVIARIA (16 EJES) + GRÁFICA AMBIENTAL
+       ===================================================================== */
+    const RAIL_AXLES = [
+      { id: 1, x: 42,  amp: 3.85, neg: -5.1, bogie: 'double', defect: false },
+      { id: 2, x: 64,  amp: 3.92, neg: -4.2, bogie: 'double', defect: false },
+      { id: 3, x: 122, amp: 3.55, neg: -5.1, bogie: 'double', defect: false },
+      { id: 4, x: 144, amp: 3.78, neg: -4.3, bogie: 'double', defect: false },
+      { id: 5, x: 196, amp: 2.30, neg: -3.1, bogie: 'single', defect: false },
+      { id: 6, x: 252, amp: 3.12, neg: -4.4, bogie: 'single', defect: false },
+      { id: 7, x: 324, amp: 2.84, neg: -4.05, bogie: 'single', defect: false },
+      { id: 8, x: 394, amp: 2.86, neg: -4.1, bogie: 'single', defect: false },
+      { id: 9, x: 468, amp: 2.84, neg: -4.05, bogie: 'single', defect: false },
+      { id: 10, x: 540, amp: 2.86, neg: -4.05, bogie: 'single', defect: false },
+      { id: 11, x: 616, amp: 3.04, neg: -4.35, bogie: 'single', defect: false },
+      { id: 12, x: 688, amp: 3.02, neg: -4.4, bogie: 'single', defect: false },
+      { id: 13, x: 760, amp: 3.01, neg: -4.35, bogie: 'single', defect: false },
+      { id: 14, x: 832, amp: 3.02, neg: -4.32, bogie: 'single', defect: false },
+      { id: 15, x: 906, amp: 3.45, neg: -4.95, bogie: 'single', defect: true  },
+      { id: 16, x: 964, amp: 2.25, neg: -3.02, bogie: 'single', defect: false }
+    ];
+
+    function evalRailSignal(t, isUmp) {
+      let val = 0;
+      const delay = isUmp ? 0 : 6.2;
+      const scalePos = isUmp ? 1.0 : 0.72;
+      const scaleNeg = isUmp ? 1.0 : 0.68;
+      const tau = isUmp ? 6.5 : 8.5;
+
+      for (let i = 0; i < RAIL_AXLES.length; i++) {
+        const a = RAIL_AXLES[i];
+        const dt = t - (a.x + delay);
+
+        if (dt > -9 && dt <= 0) {
+          const u = (dt + 9) / 9;
+          val += a.neg * scaleNeg * Math.sin(Math.PI * u) * Math.pow(u, 1.4);
+        } else if (dt > 0 && dt < 42) {
+          const rise = 1 - Math.exp(-dt / 1.35);
+          const decay = Math.exp(-dt / tau);
+          const ripple = isUmp ? (1 + 0.06 * Math.sin(dt * 1.9) * Math.exp(-dt / 12)) : 1;
+          val += a.amp * scalePos * rise * decay * ripple;
+        }
+      }
+
+      const noise = isUmp ? Math.sin(t * 2.7) * 0.025 : Math.sin(t * 1.9) * 0.012;
+      return val + noise;
     }
 
     function selectRailMode(mode) {
@@ -2237,224 +2678,189 @@
       if (mode === 'double') selectedAxle = 2;
       else if (mode === 'single') selectedAxle = 8;
       else if (mode === 'defect') selectedAxle = 15;
+      renderRailVibrationChart();
+    }
 
-      ['all', 'double', 'single', 'defect'].forEach(m => {
+    function selectRailAxle(axleId) {
+      selectedAxle = axleId;
+      const axle = RAIL_AXLES.find(a => a.id === axleId);
+      if (axle) {
+        if (axle.defect) railMode = 'defect';
+        else if (axle.bogie === 'double') railMode = 'double';
+        else railMode = 'single';
+      }
+      renderRailVibrationChart();
+    }
+
+    function renderRailVibrationChart() {
+      const trainSvg = document.getElementById('rail-train-svg');
+      const waveSvg = document.getElementById('rail-waveform-svg');
+      const zoomSvg = document.getElementById('rail-zoom-svg');
+      if (!trainSvg || !waveSvg || !zoomSvg) return;
+
+      const modes = ['all', 'double', 'single', 'defect'];
+      modes.forEach(m => {
         const btn = document.getElementById(`rail-btn-${m}`);
         if (!btn) return;
-        if (m === mode) {
+        if (m === railMode) {
           btn.className = "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-slate-900 text-white transition-colors";
         } else {
           btn.className = "px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-400 transition-colors";
         }
       });
 
-      renderRailTrainSVG();
-      renderRailWaveformSVG();
-      renderRailDiagnosisCard();
-    }
+      const trainX = (rawX) => 45 + (rawX / 1000) * 740;
+      const coaches = [
+        { x1: 62, x2: 162, nose: true },
+        { x1: 174, x2: 392, nose: false },
+        { x1: 404, x2: 622, nose: false },
+        { x1: 634, x2: 812, nose: false }
+      ];
 
-    function selectAxlePoint(axleId) {
-      selectedAxle = axleId;
-      const ax = RAIL_AXLES_DATA.find(a => a.id === axleId);
-      if (ax) {
-        if (ax.defect) railMode = 'defect';
-        else if (ax.bogie === 'double') railMode = 'double';
-        else railMode = 'single';
-      }
-      selectRailMode(railMode);
-    }
+      let trainHtml = `<line x1="35" y1="62" x2="805" y2="62" stroke="#CBD5E1" stroke-width="2" />`;
+      coaches.forEach(c => {
+        if (c.nose) {
+          trainHtml += `
+            <path d="M ${c.x1} 52 Q ${c.x1 + 4} 28 ${c.x1 + 26} 28 L ${c.x2} 28 L ${c.x2} 52 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="${c.x1 + 10}" y1="43" x2="${c.x2}" y2="43" stroke="#E11D48" stroke-width="2.2"/>
+          `;
+        } else {
+          trainHtml += `
+            <rect x="${c.x1}" y="28" width="${c.x2 - c.x1}" height="24" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="${c.x1}" y1="43" x2="${c.x2}" y2="43" stroke="#E11D48" stroke-width="2.2"/>
+          `;
+        }
+      });
 
-    function renderRailTrainSVG() {
-      const svg = document.getElementById('rail-train-svg');
-      if (!svg) return;
-
-      const mapX = (t) => 48 + (t / 4.0) * 740;
-
-      let carsHTML = `
-        <line x1="20" y1="54" x2="800" y2="54" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M56 44 L76 22 L152 22 L152 44 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-        <line x1="64" y1="36" x2="150" y2="36" stroke="#E11D48" stroke-width="2.5"/>
-        <rect x="164" y="22" width="182" height="22" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-        <line x1="166" y1="36" x2="344" y2="36" stroke="#E11D48" stroke-width="2.5"/>
-        <rect x="366" y="22" width="182" height="22" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-        <line x1="368" y1="36" x2="546" y2="36" stroke="#E11D48" stroke-width="2.5"/>
-        <rect x="568" y="22" width="194" height="22" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-        <line x1="570" y1="36" x2="760" y2="36" stroke="#E11D48" stroke-width="2.5"/>
-      `;
-
-      const wheelsHTML = RAIL_AXLES_DATA.map(ax => {
-        const cx = mapX(ax.x);
-        const isSelected = ax.id === selectedAxle;
-        const fill = ax.defect ? '#E11D48' : (isSelected ? '#0284C7' : '#334155');
-        const ring = isSelected || ax.defect
-          ? `<circle cx="${cx}" cy="49" r="8" fill="none" stroke="${ax.defect ? '#E11D48' : '#0284C7'}" stroke-width="1.5" stroke-dasharray="2 2"/>`
-          : '';
-
-        return `
-          <g onclick="selectAxlePoint(${ax.id})" class="cursor-pointer">
-            ${ring}
-            <circle cx="${cx}" cy="49" r="4.2" fill="${fill}" />
-            <text x="${cx}" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="${isSelected || ax.defect ? '700' : '500'}" fill="${ax.defect ? '#E11D48' : (isSelected ? '#0284C7' : '#475569')}">
-              ${ax.id}
-            </text>
+      RAIL_AXLES.forEach(a => {
+        const cx = trainX(a.x);
+        const isSel = a.id === selectedAxle;
+        const fill = a.defect ? '#E11D48' : (a.bogie === 'double' ? '#0284C7' : '#334155');
+        trainHtml += `
+          <g onclick="selectRailAxle(${a.id})" class="cursor-pointer">
+            ${isSel ? `<circle cx="${cx}" cy="58" r="9" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="2 2"/>` : ''}
+            <circle cx="${cx}" cy="58" r="${isSel ? 5 : 3.8}" fill="${fill}" />
+            <text x="${cx}" y="77" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#E11D48' : '#475569'}">${a.id}</text>
           </g>
         `;
-      }).join('');
+      });
+      trainSvg.innerHTML = trainHtml;
 
-      svg.innerHTML = carsHTML + wheelsHTML;
-    }
-
-    function renderRailWaveformSVG() {
-      const svg = document.getElementById('rail-waveform-svg');
-      if (!svg) return;
-
-      const W = 860, H = 270;
-      const padL = 42, padR = 18, padT = 18, padB = 34;
+      const W = 860, H = 270, padL = 42, padR = 20, padT = 20, padB = 34;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const yMin = -5.8, yMax = 4.5;
-
-      const mapX = (t) => padL + (t / 4.0) * plotW;
+      const mapX = (t) => padL + (t / 1000) * plotW;
       const mapY = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+      const yZero = mapY(0);
 
-      let gridHTML = '';
+      let gridHtml = '';
       [-4, -2, 0, 2, 4].forEach(val => {
         const y = mapY(val);
-        gridHTML += `
-          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${val === 0 ? '#64748B' : '#E2E8F0'}" stroke-width="${val === 0 ? '1.3' : '1'}" stroke-dasharray="${val === 0 ? '' : '3 3'}"/>
-          <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${val}</text>
+        gridHtml += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${val === 0 ? '#64748B' : '#E2E8F0'}" stroke-width="${val === 0 ? '1.3' : '1'}" stroke-dasharray="${val === 0 ? '' : '3 3'}" />
+          <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#64748B">${val}</text>
         `;
       });
 
-      let highlightsHTML = '';
+      let highlightBands = '';
       if (railMode === 'all' || railMode === 'double') {
-        const x1 = mapX(0.06), x2 = mapX(0.64);
-        highlightsHTML += `
-          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#0284C7" fill-opacity="0.07" stroke="#0284C7" stroke-opacity="0.45" stroke-dasharray="4 3"/>
-          <text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0369A1">BOGIE DOBLE</text>
+        const x1 = mapX(24), x2 = mapX(162);
+        highlightBands += `
+          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-dasharray="4 3" />
+          <text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#0369A1">BOGIE DOBLE</text>
         `;
       }
       if (railMode === 'all' || railMode === 'single') {
-        const x1 = mapX(0.70), x2 = mapX(3.38);
-        highlightsHTML += `
-          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#10B981" fill-opacity="0.06" stroke="#10B981" stroke-opacity="0.45" stroke-dasharray="4 3"/>
-          <text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">BOGIE EJE SIMPLE</text>
+        const x1 = mapX(376), x2 = mapX(416);
+        highlightBands += `
+          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-dasharray="4 3" />
+          <text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#047857">BOGIE EJE SIMPLE</text>
         `;
       }
       if (railMode === 'all' || railMode === 'defect') {
-        const x1 = mapX(3.46), x2 = mapX(3.68);
-        const yNormalPeak = mapY(3.02);
-        const yDefectPeak = mapY(3.48);
-        highlightsHTML += `
-          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-opacity="0.55" stroke-dasharray="4 3"/>
-          <line x1="${mapX(3.25)}" y1="${yNormalPeak}" x2="${mapX(3.66)}" y2="${yNormalPeak}" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="2 2"/>
-          <line x1="${mapX(3.48)}" y1="${yDefectPeak}" x2="${mapX(3.66)}" y2="${yDefectPeak}" stroke="#E11D48" stroke-width="1.5"/>
-          <text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#BE123C">RUEDA DEFORMADA</text>
+        const x1 = mapX(888), x2 = mapX(932);
+        const yNorm = mapY(3.02), yDef = mapY(3.45);
+        highlightBands += `
+          <rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${plotH}" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-dasharray="4 3" />
+          <line x1="${mapX(826)}" y1="${yNorm}" x2="${mapX(928)}" y2="${yNorm}" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="2 2" />
+          <line x1="${mapX(895)}" y1="${yDef}" x2="${mapX(928)}" y2="${yDef}" stroke="#E11D48" stroke-width="1.4" />
+          <text x="${(x1 + x2) / 2 - 12}" y="${padT + 14}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#BE123C">RUEDA DEFORMADA</text>
         `;
       }
 
-      const steps = 650;
-      let ptsUMP = [];
-      let ptsCom = [];
-
-      for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * 4.0;
-        let vUMP = 0.025 * Math.sin(i * 1.7);
-        let vCom = 0.015 * Math.cos(i * 1.3);
-
-        for (let a = 0; a < RAIL_AXLES_DATA.length; a++) {
-          vUMP += evalRailPulse(t, RAIL_AXLES_DATA[a], true);
-          vCom += evalRailPulse(t, RAIL_AXLES_DATA[a], false);
-        }
-
-        ptsUMP.push(`${mapX(t).toFixed(1)},${mapY(vUMP).toFixed(1)}`);
-        ptsCom.push(`${mapX(t).toFixed(1)},${mapY(vCom).toFixed(1)}`);
+      const umpPts = [];
+      const comPts = [];
+      for (let t = 0; t <= 1000; t += 2) {
+        umpPts.push(`${mapX(t).toFixed(1)},${mapY(evalRailSignal(t, true)).toFixed(1)}`);
+        comPts.push(`${mapX(t).toFixed(1)},${mapY(evalRailSignal(t, false)).toFixed(1)}`);
       }
 
-      const axleLabelsHTML = RAIL_AXLES_DATA.map(ax => {
-        const cx = mapX(ax.x);
-        return `
-          <text x="${cx}" y="${H - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="${ax.defect ? '700' : '500'}" fill="${ax.defect ? '#E11D48' : '#334155'}">
-            ${ax.id}
-          </text>
+      let axleLabels = '';
+      RAIL_AXLES.forEach(a => {
+        const x = mapX(a.x);
+        const isSel = a.id === selectedAxle;
+        axleLabels += `
+          <text x="${x}" y="${H - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#E11D48' : '#475569'}">${a.id}</text>
         `;
-      }).join('');
+      });
 
-      svg.innerHTML = `
-        ${gridHTML}
-        ${highlightsHTML}
-        <polyline fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linejoin="round" points="${ptsCom.join(' ')}" />
-        <polyline fill="none" stroke="#E11D48" stroke-width="1.85" stroke-linejoin="round" points="${ptsUMP.join(' ')}" />
-        ${axleLabelsHTML}
+      waveSvg.innerHTML = `
+        ${gridHtml}
+        ${highlightBands}
+        <polyline fill="none" stroke="#0284C7" stroke-width="1.75" stroke-linejoin="round" points="${comPts.join(' ')}" />
+        <polyline fill="none" stroke="#E11D48" stroke-width="2" stroke-linejoin="round" points="${umpPts.join(' ')}" />
+        ${axleLabels}
       `;
-    }
 
-    function renderRailDiagnosisCard() {
+      const selObj = RAIL_AXLES.find(a => a.id === selectedAxle) || RAIL_AXLES[14];
       const badgeEl = document.getElementById('rail-diag-badge');
-      const tagEl = document.getElementById('rail-diag-axle-tag');
+      const axleTagEl = document.getElementById('rail-diag-axle-tag');
       const titleEl = document.getElementById('rail-diag-title');
       const descEl = document.getElementById('rail-diag-desc');
       const zoomLabel = document.getElementById('rail-zoom-label');
-      const zoomSvg = document.getElementById('rail-zoom-svg');
 
-      let tStart = 0.05, tEnd = 0.65;
+      let tStart = selObj.x - 24;
+      let tEnd = selObj.x + 34;
 
-      if (railMode === 'double') {
-        badgeEl.textContent = 'BOGIE DE EJE DOBLE';
-        badgeEl.className = 'px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-[11px] font-semibold uppercase';
-        tagEl.textContent = 'Ejes 1–2 y 3–4 (Cabeza tractora)';
-        titleEl.textContent = 'Identificación de bogies de doble eje por proximidad de impulsos';
-        descEl.textContent = 'La separación temporal reducida entre pares de picos consecutivos permite distinguir automáticamente los bogies de eje doble del vehículo motor frente a los ejes simples remolcados.';
-        zoomLabel.textContent = 'Ejes 1–4';
-        tStart = 0.06; tEnd = 0.64;
-      } else if (railMode === 'single') {
-        badgeEl.textContent = 'BOGIE DE EJE SIMPLE';
-        badgeEl.className = 'px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[11px] font-semibold uppercase';
-        tagEl.textContent = `Eje seleccionado: #${selectedAxle}`;
-        titleEl.textContent = 'Firma limpia y equidistante de ejes simples en vagones';
-        descEl.textContent = 'En los ejes simples (5 al 14), cada paso de rueda genera un pulso limpio con amplitud constante (~3.0 V en UMP) y tiempo de recuperación rápido, evidenciando una rodadura sin defectos.';
-        zoomLabel.textContent = `Eje #${selectedAxle}`;
-        const ax = RAIL_AXLES_DATA.find(a => a.id === selectedAxle) || RAIL_AXLES_DATA[7];
-        tStart = ax.x - 0.12; tEnd = ax.x + 0.18;
-      } else if (railMode === 'defect') {
-        badgeEl.textContent = 'ALERTA · RUEDA DEFORMADA';
-        badgeEl.className = 'px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 font-mono text-[11px] font-semibold uppercase';
-        tagEl.textContent = 'Anomalía detectada en Eje #15';
-        titleEl.textContent = 'Detección temprana de plano o deformación en banda de rodadura';
-        descEl.textContent = 'El eje 15 presenta un incremento brusco de amplitud tanto en el impacto negativo (-4.85 V) como en el rebote positivo (+3.48 V) respecto a los ejes adyacentes, permitiendo localizar con exactitud la rueda defectuosa.';
-        zoomLabel.textContent = 'Ejes 14–16 (Pico en #15)';
-        tStart = 3.20; tEnd = 3.92;
+      if (railMode === 'double' || selObj.bogie === 'double') {
+        badgeEl.className = "px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-[11px] font-semibold uppercase";
+        badgeEl.textContent = "BOGIE DE EJE DOBLE";
+        axleTagEl.textContent = `Ejes 1–2 y 3–4 · Eje seleccionado: #${selObj.id}`;
+        titleEl.textContent = "Doble impulso acoplado de alta frecuencia en cabeza tractora";
+        descEl.textContent = "La proximidad entre los dos ejes del bogie doble produce dos picos consecutivos muy próximos. La Unidad de Monitoreo Piezoeléctrico (UMP) resuelve ambos impactos sin solapamiento amortiguado, permitiendo distinguir la configuración del bogie.";
+        tStart = 25; tEnd = 92;
+        zoomLabel.textContent = "BOGIE DOBLE (EJES 1–2)";
+      } else if (railMode === 'defect' || selObj.defect) {
+        badgeEl.className = "px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 font-mono text-[11px] font-semibold uppercase";
+        badgeEl.textContent = "ALERTA · RUEDA DEFORMADA";
+        axleTagEl.textContent = `Eje #15 · Sobrepico detectado (+14.3% sobre media de ejes simples)`;
+        titleEl.textContent = "Detección de plano / deformación en banda de rodadura (Eje 15)";
+        descEl.textContent = "Mientras los ejes simples sanos (6 a 14) mantienen una amplitud estable en torno a 3.0 V, el eje 15 genera un sobrepico característico por impacto periódico en el carril. La mayor sensibilidad de la UMP permite alertar de defectos incipientes antes de que sean críticos.";
+        tStart = 885; tEnd = 945;
+        zoomLabel.textContent = "IMPACTO ANÓMALO · EJE 15";
       } else {
-        badgeEl.textContent = 'DIAGNÓSTICO GLOBAL · 16 EJES';
-        badgeEl.className = 'px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 font-mono text-[11px] font-semibold uppercase';
-        tagEl.textContent = 'UMP vs Dispositivo Comercial';
-        titleEl.textContent = 'Mayor sensibilidad, ancho de banda y relación señal-ruido con la UMP';
-        descEl.textContent = 'La Unidad de Monitoreo Piezoeléctrico (curva roja) capta los 16 ejes con mayor amplitud de pico y menor retardo que el sensor comercial (curva azul), permitiendo contar ejes, clasificar bogies y aislar el defecto del eje 15.';
-        zoomLabel.textContent = 'Detalle Eje #15';
-        tStart = 3.44; tEnd = 3.74;
+        badgeEl.className = "px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[11px] font-semibold uppercase";
+        badgeEl.textContent = "BOGIE DE EJE SIMPLE";
+        axleTagEl.textContent = `Ejes 5–14 y 16 · Eje seleccionado: #${selObj.id}`;
+        titleEl.textContent = "Firma individual limpia y conteo preciso de paso por eje";
+        descEl.textContent = "Cada eje simple genera un pulso bifásico limpio (compresión inicial negativa seguida de rebote positivo) perfectamente separado en el tiempo, permitiendo contar con exactitud los 16 ejes del tren y calcular su velocidad de paso.";
+        zoomLabel.textContent = `FIRMA INDIVIDUAL · EJE ${selObj.id}`;
       }
 
-      const W = 320, H = 120;
-      const yMin = -5.5, yMax = 4.5;
-      const mapX = (t) => 10 + ((t - tStart) / (tEnd - tStart)) * (W - 20);
-      const mapY = (v) => 10 + ((yMax - v) / (yMax - yMin)) * (H - 20);
-
-      let ptsUMP = [], ptsCom = [];
-      for (let i = 0; i <= 140; i++) {
-        const t = tStart + (i / 140) * (tEnd - tStart);
-        let vU = 0, vC = 0;
-        for (let a = 0; a < RAIL_AXLES_DATA.length; a++) {
-          vU += evalRailPulse(t, RAIL_AXLES_DATA[a], true);
-          vC += evalRailPulse(t, RAIL_AXLES_DATA[a], false);
-        }
-        ptsUMP.push(`${mapX(t).toFixed(1)},${mapY(vU).toFixed(1)}`);
-        ptsCom.push(`${mapX(t).toFixed(1)},${mapY(vC).toFixed(1)}`);
+      const zW = 320, zH = 120;
+      const zMapX = (t) => 12 + ((t - tStart) / (tEnd - tStart)) * (zW - 24);
+      const zMapY = (v) => 12 + ((4.4 - v) / (4.4 - (-5.6))) * (zH - 24);
+      const zUmp = [];
+      const zCom = [];
+      for (let t = tStart; t <= tEnd; t += 0.6) {
+        zUmp.push(`${zMapX(t).toFixed(1)},${zMapY(evalRailSignal(t, true)).toFixed(1)}`);
+        zCom.push(`${zMapX(t).toFixed(1)},${zMapY(evalRailSignal(t, false)).toFixed(1)}`);
       }
-
       zoomSvg.innerHTML = `
-        <line x1="10" y1="${mapY(0)}" x2="${W - 10}" y2="${mapY(0)}" stroke="#CBD5E1" stroke-width="1"/>
-        <polyline fill="none" stroke="#0284C7" stroke-width="1.8" points="${ptsCom.join(' ')}" />
-        <polyline fill="none" stroke="#E11D48" stroke-width="2.2" points="${ptsUMP.join(' ')}" />
+        <line x1="12" y1="${zMapY(0)}" x2="${zW - 12}" y2="${zMapY(0)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" />
+        <polyline fill="none" stroke="#0284C7" stroke-width="1.8" points="${zCom.join(' ')}" />
+        <polyline fill="none" stroke="#E11D48" stroke-width="2.2" points="${zUmp.join(' ')}" />
       `;
     }
 
@@ -2463,99 +2869,73 @@
       if (!svg) return;
 
       const baseTemp = 19 + Math.random() * 6;
-      const baseHum = 48 + Math.random() * 18;
-      const phase = Math.random() * Math.PI;
+      const ampTemp = 3.2 + Math.random() * 2.5;
+      const baseHum = 52 + Math.random() * 14;
 
-      const temps = [];
-      const hums = [];
+      const points = [];
       for (let h = 0; h < 24; h++) {
-        const wave = Math.sin(((h - 6) / 24) * Math.PI * 2 + phase * 0.25);
-        const tVal = +(baseTemp + 4.2 * wave + (Math.random() - 0.5) * 0.9).toFixed(1);
-        const hVal = Math.min(92, Math.max(28, +(baseHum - 11 * wave + (Math.random() - 0.5) * 2.5).toFixed(1)));
-        temps.push(tVal);
-        hums.push(hVal);
+        const temp = +(baseTemp + ampTemp * Math.sin(((h - 8) / 24) * Math.PI * 2) + (Math.random() - 0.5) * 0.7).toFixed(1);
+        const hum = Math.min(92, Math.max(28, +(baseHum - ampTemp * 2.3 * Math.sin(((h - 8) / 24) * Math.PI * 2) + (Math.random() - 0.5) * 2.4).toFixed(0)));
+        points.push({ hour: `${String(h).padStart(2, '0')}:00`, temp, hum });
       }
 
-      const avgTemp = (temps.reduce((a, b) => a + b, 0) / 24).toFixed(1);
-      const avgHum = (hums.reduce((a, b) => a + b, 0) / 24).toFixed(1);
+      const temps = points.map(p => p.temp);
+      const hums = points.map(p => p.hum);
+      document.getElementById('env-stat-temp').textContent = `Temp: ${Math.min(...temps)}°C – ${Math.max(...temps)}°C`;
+      document.getElementById('env-stat-hum').textContent = `Humedad: ${Math.min(...hums)}% – ${Math.max(...hums)}%`;
 
-      document.getElementById('env-stat-temp').textContent = `Temp. media: ${avgTemp} °C`;
-      document.getElementById('env-stat-hum').textContent = `Humedad media: ${avgHum} %`;
+      const W = 860, H = 240, padL = 46, padR = 46, padT = 24, padB = 34;
+      const pW = W - padL - padR;
+      const pH = H - padT - padB;
 
-      const W = 860, H = 240;
-      const padL = 48, padR = 48, padT = 24, padB = 34;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const mapX = (i) => padL + (i / 23) * plotW;
-      const mapTempY = (t) => padT + ((35 - t) / (35 - 10)) * plotH;
-      const mapHumY = (h) => padT + ((100 - h) / (100 - 20)) * plotH;
+      const mapX = (i) => padL + (i / 23) * pW;
+      const mapYTemp = (t) => padT + ((35 - t) / (35 - 10)) * pH;
+      const mapYHum = (h) => padT + ((100 - h) / (100 - 20)) * pH;
 
       let grid = '';
-      for (let g = 0; g <= 4; g++) {
-        const y = padT + (g / 4) * plotH;
-        const tLabel = (35 - (g / 4) * 25).toFixed(0);
-        const hLabel = (100 - (g / 4) * 80).toFixed(0);
+      [15, 20, 25, 30].forEach(tVal => {
+        const y = mapYTemp(tVal);
         grid += `
-          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-          <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E11D48">${tLabel}°</text>
-          <text x="${W - padR + 8}" y="${y + 3}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0284C7">${hLabel}%</text>
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3" />
+          <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#E11D48">${tVal}°</text>
         `;
-      }
+      });
+      [30, 50, 70, 90].forEach(hVal => {
+        const y = mapYHum(hVal);
+        grid += `<text x="${W - padR + 8}" y="${y + 3}" text-anchor="start" font-family="JetBrains Mono" font-size="10" fill="#0284C7">${hVal}%</text>`;
+      });
 
-      const tempPts = temps.map((t, i) => `${mapX(i).toFixed(1)},${mapTempY(t).toFixed(1)}`);
-      const humPts = hums.map((h, i) => `${mapX(i).toFixed(1)},${mapHumY(h).toFixed(1)}`);
+      const tempLine = points.map((p, i) => `${mapX(i).toFixed(1)},${mapYTemp(p.temp).toFixed(1)}`).join(' ');
+      const humLine = points.map((p, i) => `${mapX(i).toFixed(1)},${mapYHum(p.hum).toFixed(1)}`).join(' ');
 
-      const areaPts = `${padL},${padT + plotH} ${tempPts.join(' ')} ${W - padR},${padT + plotH}`;
-
-      let markers = '';
-      for (let i = 0; i < 24; i++) {
-        const cx = mapX(i);
-        const cyT = mapTempY(temps[i]);
-        const cyH = mapHumY(hums[i]);
-        const hourStr = `${String(i).padStart(2, '0')}:00`;
-
-        if (i % 3 === 0 || i === 23) {
-          markers += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748B">${hourStr}</text>`;
+      let dotsAndLabels = '';
+      points.forEach((p, i) => {
+        const x = mapX(i);
+        if (i % 3 === 0) {
+          dotsAndLabels += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#64748B">${p.hour}</text>`;
         }
-
-        markers += `
-          <g>
-            <title>${hourStr} — Temp: ${temps[i]} °C | Humedad: ${hums[i]} %</title>
-            <circle cx="${cx}" cy="${cyT}" r="3.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
-            <circle cx="${cx}" cy="${cyH}" r="3.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
-          </g>
+        dotsAndLabels += `
+          <circle cx="${x}" cy="${mapYTemp(p.temp)}" r="3.2" fill="#E11D48">
+            <title>${p.hour} · Temp: ${p.temp}°C · Hum: ${p.hum}%</title>
+          </circle>
+          <circle cx="${x}" cy="${mapYHum(p.hum)}" r="3" fill="#0284C7">
+            <title>${p.hour} · Temp: ${p.temp}°C · Hum: ${p.hum}%</title>
+          </circle>
         `;
-      }
+      });
 
       svg.innerHTML = `
         ${grid}
-        <polygon points="${areaPts}" fill="#E11D48" fill-opacity="0.06"/>
-        <polyline fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round" points="${humPts.join(' ')}" />
-        <polyline fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linejoin="round" points="${tempPts.join(' ')}" />
-        ${markers}
+        <polyline fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 2" points="${humLine}" />
+        <polyline fill="none" stroke="#E11D48" stroke-width="2.4" points="${tempLine}" />
+        ${dotsAndLabels}
       `;
     }
 
     /* =====================================================================
-       VISTA COMPLETA DE ARTÍCULO DE PROYECTO + RUTAS POR URL (?proyecto=<id>)
+       GESTIÓN DE ARTÍCULOS Y RUTAS DIRECTAS POR URL (?proyecto=<id>)
        ===================================================================== */
-    function updateBrowserUrlForProject(projectId) {
-      if (!window.history || !window.history.pushState) return;
-      try {
-        const url = new URL(window.location.href);
-        if (projectId) {
-          url.searchParams.set('proyecto', projectId);
-        } else {
-          url.searchParams.delete('proyecto');
-        }
-        window.history.pushState({ projectId: projectId || null }, '', url.toString());
-      } catch (e) {
-        // Ignorar en entornos sin historial mutable
-      }
-    }
-
-    function openArticleView(projectId, updateUrl = true) {
+    function openArticleView(projectId, pushHistory = true) {
       const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
       if (!project) return;
 
@@ -2563,8 +2943,11 @@
       document.getElementById('portfolio-main-view').classList.add('hidden');
       document.getElementById('article-full-view').classList.remove('hidden');
 
-      if (updateUrl) {
-        updateBrowserUrlForProject(projectId);
+      if (pushHistory) {
+        try {
+          const newUrl = `?proyecto=${encodeURIComponent(projectId)}`;
+          window.history.pushState({ proyecto: projectId }, '', newUrl);
+        } catch (e) {}
       }
 
       renderNavigation();
@@ -2572,13 +2955,16 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeArticleView(scrollToProjects = true, updateUrl = true) {
+    function closeArticleView(scrollToProjects = true, pushHistory = true) {
       activeArticleId = null;
       document.getElementById('article-full-view').classList.add('hidden');
       document.getElementById('portfolio-main-view').classList.remove('hidden');
 
-      if (updateUrl) {
-        updateBrowserUrlForProject(null);
+      if (pushHistory) {
+        try {
+          const cleanUrl = window.location.pathname;
+          window.history.pushState({}, '', cleanUrl);
+        } catch (e) {}
       }
 
       renderNavigation();
@@ -2681,11 +3067,29 @@
         ? 'SECCIONES DEL PROYECTO'
         : 'PROJECT SECTIONS';
 
-      document.getElementById('article-toc-list').innerHTML = sections.map(sec => `
+      const tocLinks = sections.map(sec => `
         <a href="#sec-${sec.id}" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition-colors">
           ${sec.title[currentLang]}
         </a>
-      `).join('');
+      `);
+
+      if (project.liveWebDemo) {
+        tocLinks.push(`
+          <a href="#article-webdemo-widget" class="block px-3 py-2 rounded-lg text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors">
+            ${currentLang === 'es' ? 'Ventana Web Funcional' : 'Functional Web Window'}
+          </a>
+        `);
+      }
+
+      if (project.model3d) {
+        tocLinks.push(`
+          <a href="#article-3d-widget" class="block px-3 py-2 rounded-lg text-xs font-medium text-sky-700 hover:bg-sky-50 transition-colors">
+            ${currentLang === 'es' ? 'Modelo CAD 3D Interactivo' : 'Interactive 3D CAD Model'}
+          </a>
+        `);
+      }
+
+      document.getElementById('article-toc-list').innerHTML = tocLinks.join('');
 
       document.getElementById('article-other-heading').textContent = currentLang === 'es'
         ? 'OTROS PROYECTOS'
@@ -2750,6 +3154,7 @@
         </div>
       `).join('');
 
+      setupWebDemoViewer(project);
       setup3DViewer(project);
 
       const widgetEl = document.getElementById('article-interactive-widget');
@@ -2766,7 +3171,7 @@
       const telemetryEl = document.getElementById('article-telemetry-widget');
       if (project.hasTelemetryCharts) {
         telemetryEl.classList.remove('hidden');
-        selectRailMode('all');
+        renderRailVibrationChart();
         renderEnvHistoryChart();
       } else {
         telemetryEl.classList.add('hidden');
@@ -2784,16 +3189,23 @@
       `).join('');
     }
 
-    function getProjectIdFromUrl() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const byQuery = params.get('proyecto');
-        if (byQuery && PORTFOLIO_DATA.projects.some(p => p.id === byQuery)) {
-          return byQuery;
-        }
-      } catch (e) {}
-      return null;
+    function checkUrlRouteOnLoad() {
+      const params = new URLSearchParams(window.location.search);
+      const proyectoSlug = params.get('proyecto');
+      if (proyectoSlug && PORTFOLIO_DATA.projects.some(p => p.id === proyectoSlug)) {
+        openArticleView(proyectoSlug, false);
+      }
     }
+
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      const proyectoSlug = params.get('proyecto');
+      if (proyectoSlug && PORTFOLIO_DATA.projects.some(p => p.id === proyectoSlug)) {
+        openArticleView(proyectoSlug, false);
+      } else if (activeArticleId) {
+        closeArticleView(false, false);
+      }
+    });
 
     function renderAll() {
       renderNavigation();
@@ -2805,21 +3217,9 @@
       renderFooter();
     }
 
-    window.addEventListener('popstate', () => {
-      const targetId = getProjectIdFromUrl();
-      if (targetId) {
-        openArticleView(targetId, false);
-      } else if (activeArticleId) {
-        closeArticleView(false, false);
-      }
-    });
-
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
-      const initialProject = getProjectIdFromUrl();
-      if (initialProject) {
-        openArticleView(initialProject, false);
-      }
+      checkUrlRouteOnLoad();
     });
   </script>
 </body>
