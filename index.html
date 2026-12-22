@@ -166,54 +166,6 @@
         }
       },
 
-      /* Nodos interactivos de la arquitectura del TFG */
-      schematicNodes: [
-        {
-          id: "sensors",
-          code: "STAGE 01 · INPUT",
-          title: { es: "Sensores y Señales", en: "Sensors & Signals" },
-          short: { es: "Entradas analógicas y digitales", en: "Analog & digital inputs" },
-          specs: {
-            es: "Captación simultánea de múltiples canales físicos (temperatura, tensión, corriente, estado digital) con etapas de protección y filtrado frente a ruido industrial.",
-            en: "Simultaneous acquisition of multiple physical channels (temperature, voltage, current, digital state) with protection and filtering stages against industrial noise."
-          },
-          tags: ["ADC Multicanal", "Acondicionamiento", "Sensórica"]
-        },
-        {
-          id: "mcu",
-          code: "STAGE 02 · CORE",
-          title: { es: "Unidad MCU & Datalogger", en: "MCU & Datalogger Unit" },
-          short: { es: "Muestreo, timestamp y buffer", en: "Sampling, timestamp & buffer" },
-          specs: {
-            es: "Gestión determinista de tiempos de muestreo mediante microcontrolador, sellado temporal (RTC/NTP) y almacenamiento local seguro para evitar pérdida de datos.",
-            en: "Deterministic sampling interval management via microcontroller, time-stamping (RTC/NTP), and reliable local buffering to prevent data loss."
-          },
-          tags: ["Firmware Embebido", "RTC / Timestamp", "Memoria Local"]
-        },
-        {
-          id: "iot",
-          code: "STAGE 03 · TELEMETRY",
-          title: { es: "Telemetría IoT", en: "IoT Telemetry" },
-          short: { es: "Conectividad inalámbrica segura", en: "Secure wireless connectivity" },
-          specs: {
-            es: "Empaquetado ligero de tramas de datos y transmisión periódica hacia el servidor remoto mediante protocolos estándar IoT con reconexión automática.",
-            en: "Lightweight data frame packaging and periodic transmission to the remote server over standard IoT protocols with automatic reconnection."
-          },
-          tags: ["Wi-Fi / MQTT / HTTP", "JSON Payload", "Auto-Recovery"]
-        },
-        {
-          id: "web",
-          code: "STAGE 04 · CLOUD UI",
-          title: { es: "Página Web Remota", en: "Remote Web Dashboard" },
-          short: { es: "Monitorización y exportación", en: "Monitoring & data export" },
-          specs: {
-            es: "Interfaz web accesible desde cualquier navegador para visualizar curvas históricas, estado de canales en tiempo real y descarga de registros para análisis.",
-            en: "Browser-accessible web interface to visualize historical trends, real-time channel status, and log downloads for further analysis."
-          },
-          tags: ["Dashboard Web", "Gráficas en Vivo", "Exportación CSV"]
-        }
-      ],
-
       /* Franja de métricas clave */
       metrics: [
         {
@@ -238,7 +190,95 @@
         }
       ],
 
-      /* Proyectos y TFG (Cada objeto genera su propia URL compartible ?proyecto=<id>) */
+      /* ===================================================================
+         PLANTILLA UNIVERSAL DE ARTÍCULOS (PORTFOLIO_DATA.projects)
+         Para crear un nuevo artículo, copia y pega este bloque dentro de
+         `projects: [ ... ]` y rellena solo los módulos que necesites:
+
+         {
+           id: "slug-unico-url",           // Genera la URL: ?proyecto=slug-unico-url
+           featured: false,                // true = tarjeta grande arriba | false = tarjeta en cuadrícula
+           accent: "blue",                 // "crimson" (rojo UGR) o "blue" (azul ingeniería)
+           date: "ENE 2027",
+           readTime: { es: "4 min lectura", en: "4 min read" },
+           coverImage: "mi-portada.jpg",   // Imagen de portada (y respaldo si no hay 3D)
+           svgType: "iot",                 // Icono respaldo: "iot" | "pylon" | "dam"
+           badge: { es: "CATEGORÍA · UGR", en: "CATEGORY · UGR" },
+           gradeBadge: null,               // Opcional: { es: "NOTA: 9.5", en: "GRADE: 9.5" }
+           title: { es: "Título en español", en: "Title in English" },
+           summary: { es: "Resumen breve...", en: "Short summary..." },
+
+           // MÓDULO OPCIONAL 1: Modelo 3D interactivo (.glb) en la cabecera
+           model3d: {
+             file: "mi-modelo.glb",
+             poster: "",
+             alt: { es: "Modelo 3D", en: "3D Model" }
+           },
+
+           // MÓDULO OPCIONAL 2: Enlaces rápidos (GitHub, Memoria PDF, Vídeo...)
+           links: [
+             { label: { es: "Repositorio GitHub", en: "GitHub Repo" }, url: "https://github.com/pablolfz", style: "dark" },
+             { label: { es: "Memoria PDF", en: "Report PDF" }, url: "memoria.pdf", style: "light" }
+           ],
+
+           // MÓDULO OPCIONAL 3: Franja de 2 a 4 indicadores clave
+           projectStats: [
+             { value: "100%", label: { es: "Dato 1", en: "Stat 1" }, sub: { es: "Detalle", en: "Detail" } }
+           ],
+
+           // MÓDULO OPCIONAL 4: Diagrama interactivo por etapas propio de este artículo
+           architectureTitle: { es: "Arquitectura del sistema", en: "System architecture" },
+           architectureNodes: [
+             {
+               id: "etapa-1",
+               code: "STAGE 01 · INPUT",
+               title: { es: "Etapa 1", en: "Stage 1" },
+               short: { es: "Subtítulo", en: "Subtitle" },
+               specs: { es: "Descripción técnica de la etapa.", en: "Technical description." },
+               tags: ["Tag 1", "Tag 2"]
+             }
+           ],
+
+           // MÓDULO OPCIONAL 5: Ventana web interactiva embebida (iframe)
+           liveWebDemo: {
+             url: "https://...",
+             title: { es: "Demo Web", en: "Web Demo" },
+             subtitle: { es: "Descripción", en: "Description" }
+           },
+
+           // SECCIONES DEL ARTÍCULO (Añade tantas como quieras)
+           sections: [
+             {
+               id: "introduccion",
+               eyebrow: { es: "01 · INTRODUCCIÓN", en: "01 · INTRODUCTION" },
+               title: { es: "Título de sección", en: "Section title" },
+               paragraphs: {
+                 es: ["Párrafo 1...", "Párrafo 2..."],
+                 en: ["Paragraph 1...", "Paragraph 2..."]
+               },
+               image: "foto-seccion.jpg",                        // Opcional: imagen única
+               imageCaption: { es: "Pie de foto", en: "Caption" },
+               gallery: [                                        // Opcional: galería de varias fotos
+                 { src: "img1.jpg", caption: { es: "Vista 1", en: "View 1" } },
+                 { src: "img2.jpg", caption: { es: "Vista 2", en: "View 2" } }
+               ],
+               cards: [                                          // Opcional: tarjetas técnicas
+                 { title: { es: "Clave A", en: "Key A" }, desc: { es: "Detalle A", en: "Detail A" } }
+               ],
+               codeBlock: {                                      // Opcional: bloque de código
+                 language: "C++ · EMBEDDED",
+                 code: "void setup() {\n  Serial.begin(115200);\n}"
+               }
+             }
+           ],
+
+           highlights: {
+             es: ["Resultado clave 1", "Resultado clave 2"],
+             en: ["Key outcome 1", "Key outcome 2"]
+           },
+           tags: ["Electrónica", "UGR"]
+         }
+         =================================================================== */
       projects: [
         {
           id: "tfg-multidatalogger",
@@ -248,8 +288,69 @@
           readTime: { es: "5 min lectura", en: "5 min read" },
           coverImage: "tfg.jpg",
           svgType: "iot",
-          hasInteractiveArchitecture: true,
           hasTelemetryCharts: true,
+          architectureTitle: {
+            es: "Arquitectura por etapas del Multi-datalogger IoT",
+            en: "Stage-by-stage architecture of the IoT Multi-Datalogger"
+          },
+          architectureNodes: [
+            {
+              id: "sensors",
+              code: "STAGE 01 · INPUT",
+              title: { es: "Sensores y Señales", en: "Sensors & Signals" },
+              short: { es: "Entradas analógicas y digitales", en: "Analog & digital inputs" },
+              specs: {
+                es: "Captación simultánea de múltiples canales físicos (temperatura, tensión, corriente, estado digital) con etapas de protección y filtrado frente a ruido industrial.",
+                en: "Simultaneous acquisition of multiple physical channels (temperature, voltage, current, digital state) with protection and filtering stages against industrial noise."
+              },
+              tags: ["ADC Multicanal", "Acondicionamiento", "Sensórica"]
+            },
+            {
+              id: "mcu",
+              code: "STAGE 02 · CORE",
+              title: { es: "Unidad MCU & Datalogger", en: "MCU & Datalogger Unit" },
+              short: { es: "Muestreo, timestamp y buffer", en: "Sampling, timestamp & buffer" },
+              specs: {
+                es: "Gestión determinista de tiempos de muestreo mediante microcontrolador, sellado temporal (RTC/NTP) y almacenamiento local seguro para evitar pérdida de datos.",
+                en: "Deterministic sampling interval management via microcontroller, time-stamping (RTC/NTP), and reliable local buffering to prevent data loss."
+              },
+              tags: ["Firmware Embebido", "RTC / Timestamp", "Memoria Local"]
+            },
+            {
+              id: "iot",
+              code: "STAGE 03 · TELEMETRY",
+              title: { es: "Telemetría IoT", en: "IoT Telemetry" },
+              short: { es: "Conectividad inalámbrica segura", en: "Secure wireless connectivity" },
+              specs: {
+                es: "Empaquetado ligero de tramas de datos y transmisión periódica hacia el servidor remoto mediante protocolos estándar IoT con reconexión automática.",
+                en: "Lightweight data frame packaging and periodic transmission to the remote server over standard IoT protocols with automatic reconnection."
+              },
+              tags: ["Wi-Fi / MQTT / HTTP", "JSON Payload", "Auto-Recovery"]
+            },
+            {
+              id: "web",
+              code: "STAGE 04 · CLOUD UI",
+              title: { es: "Página Web Remota", en: "Remote Web Dashboard" },
+              short: { es: "Monitorización y exportación", en: "Monitoring & data export" },
+              specs: {
+                es: "Interfaz web accesible desde cualquier navegador para visualizar curvas históricas, estado de canales en tiempo real y descarga de registros para análisis.",
+                en: "Browser-accessible web interface to visualize historical trends, real-time channel status, and log downloads for further analysis."
+              },
+              tags: ["Dashboard Web", "Gráficas en Vivo", "Exportación CSV"]
+            }
+          ],
+          links: [
+            {
+              label: { es: "Dashboard Web en Vivo ↗", en: "Live Web Dashboard ↗" },
+              url: "https://pablolfz.github.io/ESP32-DASHBOARD-TFG-DEMO/",
+              style: "primary"
+            },
+            {
+              label: { es: "Perfil GitHub", en: "GitHub Profile" },
+              url: "https://github.com/pablolfz",
+              style: "light"
+            }
+          ],
           liveWebDemo: {
             url: "https://pablolfz.github.io/ESP32-DASHBOARD-TFG-DEMO/",
             localFile: "tfg-web.html",
@@ -954,6 +1055,9 @@
             <p id="article-view-summary" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-4xl"></p>
 
             <div id="article-view-tags" class="flex flex-wrap gap-2 pt-1"></div>
+
+            <!-- Botones de acción opcionales del artículo (GitHub, PDF, Demo externa...) -->
+            <div id="article-view-links" class="hidden flex flex-wrap gap-2.5 pt-2"></div>
           </div>
 
           <div class="lg:col-span-5">
@@ -983,7 +1087,7 @@
     </div>
 
     <!-- Franja de indicadores del proyecto -->
-    <div class="bg-white border-b border-slate-200">
+    <div id="article-view-stats-wrap" class="bg-white border-b border-slate-200">
       <div class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div id="article-view-stats" class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200"></div>
       </div>
@@ -1253,7 +1357,7 @@
           </div>
 
           <!-- Bloque resumen de resultados clave -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 lg:p-7 shadow-xs">
+          <div id="article-highlights-box" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 lg:p-7 shadow-xs">
             <h3 id="article-keys-heading" class="font-display font-bold text-lg text-slate-900 mb-4">
               Puntos clave y resultados obtenidos
             </h3>
@@ -1349,9 +1453,9 @@
       </div>
       <div class="p-6 space-y-5 text-sm text-slate-600 leading-relaxed">
         <div>
-          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Nuevos artículos y URLs automáticas</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">1. Plantilla universal para nuevos artículos</h3>
           <p>
-            Cada entrada del array <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">PORTFOLIO_DATA.projects</code> genera automáticamente su propia URL directa usando su campo <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">id</code>. Por ejemplo, si añades un proyecto con <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">id: "brazo-robotico"</code>, podrás compartir directamente <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">https://pablolfz.github.io/?proyecto=brazo-robotico</code>.
+            Todo el sistema de artículos funciona como una plantilla reutilizable dentro de <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-rose-600">PORTFOLIO_DATA.projects</code>. Copia el bloque comentado de plantilla, asígnale un <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">id</code> único (por ejemplo <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs">"control-motor-bldc"</code>) y obtendrás automáticamente su URL propia (<code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-sky-700">?proyecto=control-motor-bldc</code>), índice lateral navegable, visor 3D opcional, galerías, bloques de código y diagramas interactivos.
           </p>
         </div>
 
@@ -1398,6 +1502,12 @@
     let activeArticleId = null;
     let railMode = 'all';
     let selectedAxle = 15;
+    let activeWebDemoUrl = '';
+
+    function getFeaturedArchitectureNodes() {
+      const featured = PORTFOLIO_DATA.projects.find(p => p.featured && p.architectureNodes && p.architectureNodes.length > 0);
+      return featured ? featured.architectureNodes : [];
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1472,7 +1582,12 @@
     function renderSchematic() {
       const container = document.getElementById('schematic-container');
       if (!container) return;
-      const nodes = PORTFOLIO_DATA.schematicNodes;
+      const nodes = getFeaturedArchitectureNodes();
+      if (!nodes.length) return;
+
+      if (!nodes.some(n => n.id === selectedNodeId)) {
+        selectedNodeId = nodes[0].id;
+      }
 
       container.innerHTML = nodes.map((node, index) => {
         const isActive = node.id === selectedNodeId;
@@ -1507,7 +1622,10 @@
       selectedNodeId = id;
       renderSchematic();
       if (activeArticleId) {
-        renderArticleSchematicWidget();
+        const activeProj = PORTFOLIO_DATA.projects.find(p => p.id === activeArticleId);
+        if (activeProj) {
+          renderArticleSchematicWidget(activeProj);
+        }
       }
     }
 
@@ -1878,8 +1996,11 @@
     }
 
     function fallbackCopy(text, successMsg) {
-      const tempInput = document.createElement('input');
+      const tempInput = document.createElement('textarea');
       tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
@@ -1889,6 +2010,17 @@
         showToast(text);
       }
       document.body.removeChild(tempInput);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      fallbackCopy(text, successMsg);
+    }
+
+    function copyCodeSnippet(btnEl) {
+      const codeEl = btnEl.closest('.code-block-wrapper')?.querySelector('code');
+      if (!codeEl) return;
+      const msg = currentLang === 'es' ? 'Código copiado al portapapeles' : 'Code copied to clipboard';
+      copyTextToClipboard(codeEl.textContent, msg);
     }
 
     function copyEmail() {
@@ -1935,6 +2067,199 @@
       const modal = document.getElementById('guide-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    /* =====================================================================
+       VENTANA WEB FUNCIONAL EMBEBIDA (IFRAME + DEMO INTEGRADA INTERACTIVA)
+       ===================================================================== */
+    function getBuiltInDemoSrcdoc() {
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-mono text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>ESP32-S3 MULTI-DATALOGGER · TELEMETRÍA EN VIVO</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold text-white mt-1">Panel de Supervisión Remota (Demo Integrada)</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-net" onclick="toggleNetwork()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold">
+          Wi-Fi: CONECTADO
+        </button>
+        <button onclick="downloadCsv()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-mono text-xs font-semibold">
+          Exportar CSV ↓
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400">CH0 · TEMP. PROCESO</div>
+        <div id="val-ch0" class="text-2xl font-bold text-rose-400 mt-1">24.6 °C</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400">CH1 · TENSIÓN BUS</div>
+        <div id="val-ch1" class="text-2xl font-bold text-sky-400 mt-1">24.02 V</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400">CH2 · CORRIENTE</div>
+        <div id="val-ch2" class="text-2xl font-bold text-amber-400 mt-1">1.84 A</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] font-mono text-slate-400">BUFFER LOCAL SD</div>
+        <div id="val-buf" class="text-2xl font-bold text-emerald-400 mt-1">0 tramas</div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+        <span>OSCILOGRAMA MULTICANAL EN TIEMPO REAL</span>
+        <span id="clock-lbl">--:--:--</span>
+      </div>
+      <svg id="live-svg" viewBox="0 0 760 190" class="w-full h-44 bg-slate-950 rounded-lg border border-slate-800"></svg>
+    </div>
+  </div>
+  <script>
+    let online = true;
+    let buffered = 0;
+    const history = Array.from({length: 36}, (_, i) => ({
+      t: new Date(Date.now() - (35 - i) * 1000).toLocaleTimeString(),
+      temp: +(24 + Math.sin(i * 0.3) * 1.4).toFixed(2),
+      volt: +(24 + Math.cos(i * 0.25) * 0.25).toFixed(2)
+    }));
+
+    function toggleNetwork() {
+      online = !online;
+      const btn = document.getElementById('btn-net');
+      if (online) {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold';
+        btn.textContent = 'Wi-Fi: CONECTADO (Sincronizado)';
+        buffered = 0;
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-semibold';
+        btn.textContent = 'Wi-Fi: OFFLINE (Guardando en SD)';
+      }
+      document.getElementById('val-buf').textContent = buffered + ' tramas';
+    }
+
+    function downloadCsv() {
+      const rows = ['Timestamp,Temp_C,Volt_V', ...history.map(r => r.t + ',' + r.temp + ',' + r.volt)].join('\\n');
+      const blob = new Blob([rows], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'multidatalogger_iot_log.csv';
+      a.click();
+    }
+
+    function tick() {
+      const last = history[history.length - 1];
+      const temp = +(last.temp + (Math.random() - 0.48) * 0.35).toFixed(2);
+      const volt = +(24 + (Math.random() - 0.5) * 0.18).toFixed(2);
+      const curr = +(1.8 + (Math.random() - 0.5) * 0.14).toFixed(2);
+      const nowStr = new Date().toLocaleTimeString();
+
+      history.push({ t: nowStr, temp, volt });
+      if (history.length > 36) history.shift();
+
+      if (!online) buffered++;
+      document.getElementById('val-buf').textContent = buffered + ' tramas';
+      document.getElementById('clock-lbl').textContent = nowStr;
+
+      if (online) {
+        document.getElementById('val-ch0').textContent = temp.toFixed(1) + ' °C';
+        document.getElementById('val-ch1').textContent = volt.toFixed(2) + ' V';
+        document.getElementById('val-ch2').textContent = curr.toFixed(2) + ' A';
+        const pts = history.map((d, idx) => {
+          const x = 15 + (idx / 35) * 730;
+          const y = 165 - ((d.temp - 20) / 10) * 140;
+          return x.toFixed(1) + ',' + Math.max(15, Math.min(175, y)).toFixed(1);
+        }).join(' ');
+        document.getElementById('live-svg').innerHTML =
+          '<line x1="15" y1="95" x2="745" y2="95" stroke="#1e293b" stroke-dasharray="4 4"/>' +
+          '<polyline fill="none" stroke="#f43f5e" stroke-width="2.5" points="' + pts + '"/>';
+      }
+    }
+    setInterval(tick, 1100);
+    tick();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function setupWebDemoViewer(project) {
+      const widget = document.getElementById('article-webdemo-widget');
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const input = document.getElementById('webdemo-url-input');
+      const badge = document.getElementById('webdemo-status-badge');
+
+      if (!project.liveWebDemo) {
+        widget.classList.add('hidden');
+        iframe.removeAttribute('src');
+        iframe.removeAttribute('srcdoc');
+        return;
+      }
+
+      widget.classList.remove('hidden');
+      document.getElementById('article-webdemo-title').textContent = project.liveWebDemo.title[currentLang];
+      document.getElementById('article-webdemo-subtitle').textContent = project.liveWebDemo.subtitle[currentLang];
+
+      const targetUrl = project.liveWebDemo.url || '';
+      activeWebDemoUrl = targetUrl;
+      if (input) input.value = targetUrl || 'https://multidatalogger-iot.ugr.es/dashboard';
+
+      if (targetUrl) {
+        iframe.removeAttribute('srcdoc');
+        iframe.src = targetUrl;
+        if (badge) badge.textContent = '● WEB EN VIVO';
+      } else {
+        loadBuiltInWebDemo();
+      }
+    }
+
+    function loadBuiltInWebDemo() {
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const input = document.getElementById('webdemo-url-input');
+      const badge = document.getElementById('webdemo-status-badge');
+      activeWebDemoUrl = '';
+      if (input) input.value = 'https://multidatalogger-iot.ugr.es/dashboard (Demo Local)';
+      if (badge) badge.textContent = '● DEMO INTEGRADA';
+      iframe.removeAttribute('src');
+      iframe.srcdoc = getBuiltInDemoSrcdoc();
+    }
+
+    function navigateWebDemoUrl() {
+      const input = document.getElementById('webdemo-url-input');
+      const iframe = document.getElementById('tfg-webdemo-iframe');
+      const badge = document.getElementById('webdemo-status-badge');
+      if (!input || !iframe) return;
+      let url = input.value.trim();
+      if (!url) return;
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+        input.value = url;
+      }
+      activeWebDemoUrl = url;
+      iframe.removeAttribute('srcdoc');
+      iframe.src = url;
+      if (badge) badge.textContent = '● URL EXTERNA';
+    }
+
+    function openWebDemoNewTab() {
+      if (activeWebDemoUrl) {
+        window.open(activeWebDemoUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        const blob = new Blob([getBuiltInDemoSrcdoc()], { type: 'text/html' });
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      }
     }
 
     /* =====================================================================
@@ -2334,10 +2659,14 @@
       }
     }
 
-    function renderArticleSchematicWidget() {
+    function renderArticleSchematicWidget(project) {
       const nodesContainer = document.getElementById('article-schematic-nodes');
-      if (!nodesContainer) return;
-      const nodes = PORTFOLIO_DATA.schematicNodes;
+      if (!nodesContainer || !project || !project.architectureNodes) return;
+      const nodes = project.architectureNodes;
+
+      if (!nodes.some(n => n.id === selectedNodeId)) {
+        selectedNodeId = nodes[0].id;
+      }
 
       nodesContainer.innerHTML = nodes.map((node, index) => {
         const isActive = node.id === selectedNodeId;
@@ -2366,6 +2695,13 @@
       document.getElementById('article-sch-tags').innerHTML = activeNode.tags.map(tag => `
         <span class="px-2.5 py-1 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-700">${tag}</span>
       `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     function renderArticleFullView(projectId) {
@@ -2400,9 +2736,29 @@
       document.getElementById('article-view-title').textContent = project.title[currentLang];
       document.getElementById('article-view-summary').textContent = project.summary[currentLang];
 
-      document.getElementById('article-view-tags').innerHTML = project.tags.map(tag => `
+      document.getElementById('article-view-tags').innerHTML = (project.tags || []).map(tag => `
         <span class="px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 font-mono text-xs font-medium">${tag}</span>
       `).join('');
+
+      // Botones opcionales del artículo (GitHub, PDF, Demo externa...)
+      const linksEl = document.getElementById('article-view-links');
+      if (project.links && project.links.length > 0) {
+        linksEl.classList.remove('hidden');
+        linksEl.innerHTML = project.links.map(lnk => {
+          const isPrimary = lnk.style === 'primary';
+          const cls = isPrimary
+            ? 'bg-rose-600 hover:bg-rose-700 text-white border-rose-600'
+            : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200';
+          return `
+            <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border font-mono text-xs font-semibold transition-colors ${cls}">
+              <span>${lnk.label[currentLang]}</span>
+            </a>
+          `;
+        }).join('');
+      } else {
+        linksEl.classList.add('hidden');
+        linksEl.innerHTML = '';
+      }
 
       const coverEl = document.getElementById('article-view-cover');
       if (project.coverImage) {
@@ -2411,15 +2767,23 @@
       }
 
       const stats = project.projectStats || [];
-      document.getElementById('article-view-stats').innerHTML = stats.map(s => `
-        <div class="py-6 px-4 sm:px-6">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">${s.value}</div>
-          <div class="font-semibold text-xs sm:text-sm text-slate-800 mt-1">${s.label[currentLang]}</div>
-          <div class="text-xs text-slate-500 mt-0.5">${s.sub[currentLang]}</div>
-        </div>
-      `).join('');
+      const statsWrap = document.getElementById('article-view-stats-wrap');
+      if (stats.length > 0) {
+        statsWrap.classList.remove('hidden');
+        document.getElementById('article-view-stats').innerHTML = stats.map(s => `
+          <div class="py-6 px-4 sm:px-6">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">${s.value}</div>
+            <div class="font-semibold text-xs sm:text-sm text-slate-800 mt-1">${s.label[currentLang]}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${s.sub[currentLang]}</div>
+          </div>
+        `).join('');
+      } else {
+        statsWrap.classList.add('hidden');
+      }
 
       const sections = project.sections || [];
+      const hasArch = Array.isArray(project.architectureNodes) && project.architectureNodes.length > 0;
+
       document.getElementById('article-toc-heading').textContent = currentLang === 'es'
         ? 'SECCIONES DEL PROYECTO'
         : 'PROJECT SECTIONS';
@@ -2434,6 +2798,30 @@
         tocLinks.push(`
           <a href="#article-webdemo-widget" class="block px-3 py-2 rounded-lg text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors">
             ${currentLang === 'es' ? 'Ventana Web Funcional' : 'Functional Web Window'}
+          </a>
+        `);
+      }
+
+      if (hasArch) {
+        tocLinks.push(`
+          <a href="#article-interactive-widget" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition-colors">
+            ${currentLang === 'es' ? 'Arquitectura Interactiva' : 'Interactive Architecture'}
+          </a>
+        `);
+      }
+
+      if (project.hasTelemetryCharts) {
+        tocLinks.push(`
+          <a href="#article-telemetry-widget" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition-colors">
+            ${currentLang === 'es' ? 'Gráficas y Telemetría' : 'Charts & Telemetry'}
+          </a>
+        `);
+      }
+
+      if (project.highlights && project.highlights[currentLang]?.length) {
+        tocLinks.push(`
+          <a href="#article-highlights-box" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition-colors">
+            ${currentLang === 'es' ? 'Resultados Clave' : 'Key Outcomes'}
           </a>
         `);
       }
@@ -2490,6 +2878,21 @@
             </figure>
           ` : ''}
 
+          ${sec.gallery && sec.gallery.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              ${sec.gallery.map(item => `
+                <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col justify-between">
+                  <img src="${item.src}" alt="${item.caption ? item.caption[currentLang] : sec.title[currentLang]}" class="w-full h-56 object-contain bg-white" />
+                  ${item.caption ? `
+                    <figcaption class="px-3 py-2 font-mono text-[11px] text-slate-500 border-t border-slate-200/80 bg-white text-center">
+                      ${item.caption[currentLang]}
+                    </figcaption>
+                  ` : ''}
+                </figure>
+              `).join('')}
+            </div>
+          ` : ''}
+
           ${sec.cards ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               ${sec.cards.map(c => `
@@ -2500,6 +2903,18 @@
               `).join('')}
             </div>
           ` : ''}
+
+          ${sec.codeBlock ? `
+            <div class="code-block-wrapper rounded-xl overflow-hidden border border-slate-800 bg-slate-950 text-slate-100">
+              <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-rose-400 uppercase">${sec.codeBlock.language || 'CODE'}</span>
+                <button onclick="copyCodeSnippet(this)" class="font-mono text-[11px] text-slate-300 hover:text-white px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 transition-colors">
+                  ${currentLang === 'es' ? 'Copiar' : 'Copy'}
+                </button>
+              </div>
+              <pre class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-slate-200"><code>${escapeHtml(sec.codeBlock.code)}</code></pre>
+            </div>
+          ` : ''}
         </div>
       `).join('');
 
@@ -2507,12 +2922,12 @@
       setup3DViewer(project);
 
       const widgetEl = document.getElementById('article-interactive-widget');
-      if (project.hasInteractiveArchitecture) {
+      if (hasArch) {
         widgetEl.classList.remove('hidden');
-        document.getElementById('article-widget-title').textContent = currentLang === 'es'
-          ? 'Arquitectura por etapas del Multi-datalogger IoT'
-          : 'Stage-by-stage architecture of the IoT Multi-Datalogger';
-        renderArticleSchematicWidget();
+        document.getElementById('article-widget-title').textContent = project.architectureTitle
+          ? project.architectureTitle[currentLang]
+          : (currentLang === 'es' ? 'Arquitectura interactiva del sistema' : 'Interactive system architecture');
+        renderArticleSchematicWidget(project);
       } else {
         widgetEl.classList.add('hidden');
       }
@@ -2526,16 +2941,23 @@
         telemetryEl.classList.add('hidden');
       }
 
-      document.getElementById('article-keys-heading').textContent = currentLang === 'es'
-        ? 'Puntos clave y resultados obtenidos'
-        : 'Key engineering highlights & outcomes';
+      const highlightsBox = document.getElementById('article-highlights-box');
+      const hlList = project.highlights ? project.highlights[currentLang] : [];
+      if (hlList && hlList.length > 0) {
+        highlightsBox.classList.remove('hidden');
+        document.getElementById('article-keys-heading').textContent = currentLang === 'es'
+          ? 'Puntos clave y resultados obtenidos'
+          : 'Key engineering highlights & outcomes';
 
-      document.getElementById('article-view-highlights').innerHTML = project.highlights[currentLang].map(item => `
-        <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200/80">
-          <span class="text-rose-600 font-mono font-bold mt-0.5">✓</span>
-          <span>${item}</span>
-        </li>
-      `).join('');
+        document.getElementById('article-view-highlights').innerHTML = hlList.map(item => `
+          <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200/80">
+            <span class="text-rose-600 font-mono font-bold mt-0.5">✓</span>
+            <span>${item}</span>
+          </li>
+        `).join('');
+      } else {
+        highlightsBox.classList.add('hidden');
+      }
     }
 
     function checkUrlRouteOnLoad() {
